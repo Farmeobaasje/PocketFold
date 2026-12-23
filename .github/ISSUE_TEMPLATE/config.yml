@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to play, and solutions to common problems
+    url: https://github.com/Farmeobaasje/PocketFold/blob/main/docs/playing.md#problems
+    about: Look here first when a game stutters, has no sound or does not start.

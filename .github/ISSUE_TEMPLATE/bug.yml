@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach or link to games, BIOS files or firmware.
+  - type: textarea
+    id: what
+    attributes:
+      label: What goes wrong?
+      description: What did you do, what did you expect, and what happened? A screenshot helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [Not about one system, GB or GBC, GBA, NES, SNES, DS, 3DS, PSP, PS Vita]
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Only the name. Leave empty if it happens in every game.
+  - type: dropdown
+    id: where
+    attributes:
+      label: How do you use PocketFold?
+      options: [Online, Installed on Windows, Installed on Mac or Linux, On my own web server]
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "For example: Galaxy Z Fold6, Chrome 143"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PocketFold version
+      description: Shown at the top of the Options page.
+      placeholder: "10.25"

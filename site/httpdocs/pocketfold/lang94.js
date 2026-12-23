@@ -1,5 +1,7 @@
 (()=>{
 const dict={
+ "Star Chime downloaden…": ["Downloading Star Chime…", "Descargando Star Chime…", "Star Chime wird heruntergeladen…"],
+ "Star Chime downloaden is mislukt. Controleer je verbinding en probeer het opnieuw.": ["Star Chime could not be downloaded. Check your connection and try again.", "No se pudo descargar Star Chime. Comprueba tu conexión e inténtalo de nuevo.", "Star Chime konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut."],
  "Log in om PocketFold te beheren.": ["Sign in to manage PocketFold.", "Inicia sesión para administrar PocketFold.", "Melde dich an, um PocketFold zu verwalten."],
  "Bezoekers": ["Visitors", "Visitantes", "Besucher"],
  "bezoekers": ["visitors", "visitantes", "Besucher"],

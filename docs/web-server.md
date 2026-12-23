@@ -6,7 +6,7 @@ You need web hosting with **HTTPS** and **PHP 8.0 or newer**. A database is not 
 
 ## Install
 
-1. Download [PocketFold-Website.zip](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Website.zip) (51 MB) and unzip it. All emulators are included.
+1. Download [PocketFold-Website.zip](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Website.zip) (64 MB) and unzip it. All emulators are included.
 2. Upload `httpdocs/pocketfold` to the public folder of your site. That folder is often called `httpdocs`, `public_html` or `www`.
 3. Upload `foldgba-private` **next to** the public folder, not inside it. PHP must be able to write to it.
 4. Open `https://your-site.example/pocketfold/`. The app works right away, without signing in.

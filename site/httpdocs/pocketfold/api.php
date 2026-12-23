@@ -277,6 +277,7 @@ if (isset($file) && $status === 200) {
     header('Cache-Control: no-cache');
     header('ETag: "'.$tag.'"');
     if (str_contains($_SERVER['HTTP_IF_NONE_MATCH'] ?? '', $tag)) { http_response_code(304); exit; }
+    if (pathinfo($file, PATHINFO_EXTENSION) === 'zip') header('Content-Length: '.filesize($file));
     readfile($file); exit;
 }
 if ($image !== null && $status === 200) { header('Content-Type: '.$image[0]); echo $image[1]; }

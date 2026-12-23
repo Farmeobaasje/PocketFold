@@ -25,6 +25,34 @@ try{recent=JSON.parse(localStorage.getItem('pf-recent')||'{}')||{};$('online').c
 art.toggle($('online').checked);
 function remember(id){recent[id]=Date.now();try{localStorage.setItem('pf-recent',JSON.stringify(recent))}catch{}}
 function node(tag,cls,value){const el=document.createElement(tag);el.className=cls;if(value!=null)el.textContent=value;return el}
+// Star Chime staat bij iedereen klaar. Het spel wordt pas gedownload als iemand het start,
+// en staat daarna net als elk ander spel op het apparaat zelf.
+const included={id:'c018308a7db096de662cd2e2d5c729dd71bcb4f71b01755a5a519b39c5ef27e4',name:'Star Chime.gba',size:33554432,addedAt:0};
+const fileURL=name=>'api.php?route=file&name=src/'+name;
+let includedArt;
+const isRemoved=()=>{try{return localStorage.getItem('pf-star-chime')==='weg'}catch{return false}};
+const setRemoved=on=>{try{if(on)localStorage.setItem('pf-star-chime','weg');else localStorage.removeItem('pf-star-chime')}catch{}};
+async function loadArt(r){
+ if(r.id!==included.id)return art.load(r);
+ const own=await db.get('settings','pf:art:'+r.id).catch(()=>null);if(own?.box)return own;
+ includedArt??=fetch(fileURL('star-chime.webp')).then(x=>x.ok?x.blob():null).catch(()=>null);
+ const box=await includedArt;return box?{box}:null;
+}
+async function romBytes(id){
+ const own=await store.getRomBytes(id);if(own||id!==included.id)return own;
+ const res=await fetch(fileURL('star-chime.zip')).catch(()=>null);
+ if(!res?.ok)throw Error('Star Chime downloaden is mislukt. Controleer je verbinding en probeer het opnieuw.');
+ const total=Number(res.headers.get('content-length'))||0,reader=res.body.getReader(),parts=[];
+ let got=0,shown=-1;
+ try{
+  while(true){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;
+   const pct=total?Math.min(100,Math.floor(got/total*20)*5):0;if(pct!==shown){shown=pct;say(window.foldText('Star Chime downloaden…')+(total?' '+pct+'%':''))}}
+ }catch{throw Error('Star Chime downloaden is mislukt. Controleer je verbinding en probeer het opnieuw.')}
+ const {name,bytes}=await readGame(new File(parts,'star-chime.zip'));
+ // Is de opslag vol, dan kan het spel nog wel gewoon starten.
+ try{await store.addRom(name,bytes);navigator.storage?.persist?.().catch(()=>{})}catch{}
+ return bytes;
+}
 function tile(r){
  const frame=node('span','art'),initials=node('b','initials',title(r.name).slice(0,2).toUpperCase());
  frame.style.setProperty('--tone',parseInt(r.id.slice(0,3),16)%360);frame.append(initials);return frame;
@@ -35,7 +63,7 @@ function coverURL(id,blob){
 }
 function releaseArt(id){if(urls.has(id))URL.revokeObjectURL(urls.get(id));urls.delete(id)}
 async function drawArt(frame,r,rev,hero=false){
- const v=await art.load(r);
+ const v=await loadArt(r);
  if(rev!==revision||!frame.isConnected)return;
  if(!v?.box){
    if(hero){const shot=await db.get('settings','pf:shot:'+r.id).catch(()=>null);if(shot&&rev===revision){const img=new Image();img.alt='';img.src=coverURL('shot:'+r.id,shot);frame.replaceChildren(img);frame.classList.add('shot')}}
@@ -91,12 +119,13 @@ $('art-retry').onclick=guard(async()=>{
 $('delete-game').onclick=guard(async()=>{
  const id=actionId;if(id===running||!confirm(window.foldText('Game en opgeslagen voortgang verwijderen?')))return;
  $('game-actions').close();await store.removeRom(id);await art.set(id,null);await db.delete('settings','pf:shot:'+id);
- releaseArt(id);releaseArt('shot:'+id);delete recent[id];await render()
+ releaseArt(id);releaseArt('shot:'+id);delete recent[id];if(id===included.id)setRemoved(true);await render()
 });
 async function render(){
  const rev=++revision;
  const roms=(await store.listRoms()).filter(r=>!retiredDemos.has(r.id));
  if(rev!==revision)return;
+ if(!isRemoved()&&!roms.some(r=>r.id===included.id))roms.push(included);
  const order=$('sort').value;
  const time=r=>order==='added'?r.addedAt:recent[r.id]||0;
  if(order!=='az')roms.sort((a,b)=>time(b)-time(a)||b.addedAt-a.addedAt);
@@ -333,14 +362,14 @@ async function addGame(f){
  const result=$('file-result');result.textContent='Bestand controleren…';
  try{
   const {name,bytes}=await readGame(f);
-  const m=await store.addRom(name,bytes);if(retiredDemos.has(m.id)){await render();result.textContent='Open een .gba- of .zip-bestand om te beginnen.';return}chosen=m.id;$('search-rom').value='';
+  const m=await store.addRom(name,bytes);if(retiredDemos.has(m.id)){await render();result.textContent='Open een .gba- of .zip-bestand om te beginnen.';return}chosen=m.id;if(m.id===included.id)setRemoved(false);$('search-rom').value='';
   navigator.storage?.persist?.().catch(()=>{});await render();
   result.textContent='';say('Klaar om te spelen.');$('play-now').hidden=false;
  }catch(e){result.textContent=e.name==='QuotaExceededError'?'Onvoldoende opslag op dit apparaat.':e.message+' Probeer een lokaal .gba-bestand.';}
 }
 $('play-now').onclick=()=>$('start-game').click();
 $('rom-input').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await addGame(f)};
-$('start-game').onclick = guard(async () => { if(!chosen)return; showPanel('player'); if (settings.autoFull && (table.checked || isTouch() || settings.split==='on') && (!running || running === chosen)) fs.enter(); if (running) { if (running !== chosen) { await saveSram(); location.search = '?rom=' + chosen; } else remember(running); return; } $('start-game').disabled=true; say('Game laden…'); const auto = await store.loadAuto(chosen); await engine.start({ container: $('screen'), rom: await store.getRomBytes(chosen), id: chosen, save: await store.loadSram(chosen), colors: settings.colors, rewind:prefs['history-mode'] }); $('rewind').hidden=!prefs['history-mode'];running = chosen;remember(running);if(view!=='player'||open)engine.setPaused(true); applyVolume(); engine.setFilter(settings.filter); if (auto) engine.loadState(auto); say(auto ? 'Je gaat verder waar je was.' : 'Veel plezier!'); render(); });
+$('start-game').onclick = guard(async () => { if(!chosen)return; showPanel('player'); if (settings.autoFull && (table.checked || isTouch() || settings.split==='on') && (!running || running === chosen)) fs.enter(); if (running) { if (running !== chosen) { await saveSram(); location.search = '?rom=' + chosen; } else remember(running); return; } $('start-game').disabled=true; say('Game laden…'); const auto = await store.loadAuto(chosen); await engine.start({ container: $('screen'), rom: await romBytes(chosen), id: chosen, save: await store.loadSram(chosen), colors: settings.colors, rewind:prefs['history-mode'] }); $('rewind').hidden=!prefs['history-mode'];running = chosen;remember(running);if(view!=='player'||open)engine.setPaused(true); applyVolume(); engine.setFilter(settings.filter); if (auto) engine.loadState(auto); say(auto ? 'Je gaat verder waar je was.' : 'Veel plezier!'); render(); });
 $('fs-retry').onclick=$('restore-full').onclick=async()=>{const req=fs.enter();menu(false);await req;if(!fs.clean())say('Chrome houdt de balk zichtbaar. Kies Meer → App installeren.')};
 $('enter-play').onclick = () => fs.enter(); $('exit-play').onclick = () => fs.exit(); $('rotate').onclick = async () => { if (!await fs.rotate()) say('Gebruik de draaiknop van je telefoon.'); };
 $('mute').onclick = async () => { settings = await store.setSettings({ muted: !settings.muted }); $('mute').setAttribute('aria-pressed', settings.muted); applyVolume(); };

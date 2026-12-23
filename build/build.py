@@ -10,12 +10,17 @@ extra=root/'extra'
 mascots=next(p for p in (extra/'mascots.json',Path('mascots.json')) if p.exists())
 
 # ---- voorkeuren, menu en Skins-pagina
+# Alleen skins waarvan de plaat er is, in site/ of extra/. Heeft een console er geen, dan blijft de hele lijst staan.
+skins=json.loads(Path('skins/skins.json').read_text())
+def present(files,entries):
+ there=[x for x in entries if any((p/f"foldgba-private/app-v8/src/pf123/{files}-{x['id']}.webp").exists() for p in (extra,root/'site'))]
+ return there or entries
+skins['skins']={k:present('ds' if k=='nds' else k,v) for k,v in skins['skins'].items()}
+skins['portret']={k:v if k=='maten' else present(k+'-portret',v) for k,v in skins['portret'].items()}
 # id en naam van elke skin per console, voor de Skins-pagina
-names={k:[[x['id'],x['name']] for x in v] for k,v in json.loads(Path('skins/skins.json').read_text())['skins'].items()}
-zelda=[['hyrule','Zelda · Hyrule'],['termina','Zelda · Termina'],['twilight','Zelda · Twilight'],['sheikah','Zelda · Sheikah']]
-names.update({'nds':zelda,'3ds':zelda})
+names={k:[[x['id'],x['name']] for x in v] for k,v in skins['skins'].items()}
 # 10.23: portretskins voor telefoons zonder vouwscherm
-portret=json.loads(Path('skins/skins.json').read_text())['portret']
+portret=skins['portret']
 s=Path('base/preferences.js').read_text()
 s=s[:s.index(' #pf105-nav{')]+s[s.index(' #pf105-off{'):]
 s=s.replace(' `;document.head.append(style);',Path('common.css').read_text()+Path('hud.css').read_text()+Path('skins-page.css').read_text()+Path('portret.css').read_text()+' `;document.head.append(style);')
@@ -38,12 +43,11 @@ assert "buzz-" in s
 preferences=(Path("screen.js").read_text()+Path("plaat.js").read_text()+"(function(){\n"+Path("vibration.js").read_text()+s+"\n})();\n"+Path("mascot.js").read_text())
 
 # ---- speler voor PSP en Vita, en de module voor GB t/m 3DS
-def portret(kinds):
- d=json.loads(Path('skins/skins.json').read_text())['portret']
- return {'maten':{k:v for k,v in d['maten'].items() if k=='alle' or k in kinds},**{k:d[k] for k in kinds}}
+def portret_for(kinds):
+ return {'maten':{k:v for k,v in portret['maten'].items() if k=='alle' or k in kinds},**{k:portret[k] for k in kinds}}
 s=Path('base/player.mjs').read_text().replace('PocketFold 10.4','PocketFold 10.23').replace('metric("PocketFold", "10.4")','metric("PocketFold", "10.23")')
 i=s.index('function adjust()');j=s.index('addEventListener("resize", adjust);',i)
-s=s[:i]+Path('adjust.js').read_text().replace('PORTRET_LIST',json.dumps(portret(('psp','vita')),ensure_ascii=False))+s[j:]
+s=s[:i]+Path('adjust.js').read_text().replace('PORTRET_LIST',json.dumps(portret_for(('psp','vita')),ensure_ascii=False))+s[j:]
 shell="""
 // PocketFold 10.23. The three authenticated player routes share a single shell.
 for(const sheet of document.styleSheets) sheet.disabled=true;
@@ -97,7 +101,7 @@ fx=json.dumps([Path(f'hh/scalefx/scalefx-pass{i}.glsl').read_text() for i in ran
 u=Path('hh/upscale.js').read_text();assert u.count('SCALEFX_SOURCES')==1
 r=Path('hh/retro.js').read_text();assert r.count('SKIN_LIST')==1
 u=u.replace('SCALEFX_SOURCES',fx)
-r=r.replace('SKIN_LIST',json.dumps({**json.loads(Path('skins/skins.json').read_text()),'portret':portret(('gb','nes','snes','nds','3ds'))},ensure_ascii=False,separators=(',',':')))
+r=r.replace('SKIN_LIST',json.dumps({**skins,'portret':portret_for(('gb','nes','snes','nds','3ds'))},ensure_ascii=False,separators=(',',':')))
 handheld=('// PocketFold 10.23 · GB, GBC, NES, SNES, DS en 3DS\n'+Path('screen.js').read_text()+Path('plaat.js').read_text()+f+'\n'+u+'\n'+r+'\n'+m)
 
 # ---- samenstellen

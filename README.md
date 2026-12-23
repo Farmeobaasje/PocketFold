@@ -41,7 +41,7 @@ To update, replace the same folders. `state.json` in `foldgba-private` holds you
 
 ## Artwork
 
-Skins with well-known game characters are not in this repository, because others own the rights. The app still lists them, and shows an empty background when the image is missing. Put your own images in `extra/foldgba-private/app-v8/src/` under the same names.
+Skins with well-known game characters are not in this repository, because others own the rights. The Rode Zon skins, made for this project, cover the consoles that would otherwise have none. The build only lists skins that have an image; the GBA Fold skins are the exception, those are always listed. Put your own images in `extra/foldgba-private/app-v8/src/pf123/` under the ids in `src/skins/skins.json`.
 
 ## Licenses
 

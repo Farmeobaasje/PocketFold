@@ -36,9 +36,25 @@
   "snes": [
    {"id": "smw", "file": "smw.png", "name": "Super Mario World · Dinosaur Land", "glow": "#ffe45c", "bg": "#17181c", "screen": [71, 207, 1918, 909], "half": 400, "wide": [71, 260, 1918, 909]},
    {"id": "dkc", "file": "donkeykong.png", "name": "Donkey Kong Country · Jungle Fever", "glow": "#ffd27a", "bg": "#170e08", "screen": [436, 207, 1553, 909]},
-   {"id": "yoshi", "file": "yoshi.png", "name": "Yoshi's Island · Crayon", "glow": "#a8ffb0", "bg": "#121a12", "half": 520, "wide": [98, 101, 1916, 909]}
+   {"id": "yoshi", "file": "yoshi.png", "name": "Yoshi's Island · Crayon", "glow": "#a8ffb0", "bg": "#121a12", "half": 520, "wide": [98, 101, 1916, 909]},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ],
+  "nds": [
+   {"id": "hyrule", "file": "hyrule.png", "name": "Zelda · Hyrule", "glow": "#ffe680", "bg": "#12170f"},
+   {"id": "termina", "file": "termina.png", "name": "Zelda · Termina", "glow": "#eaa8ff", "bg": "#15121b"},
+   {"id": "twilight", "file": "twilight.png", "name": "Zelda · Twilight", "glow": "#98f5d6", "bg": "#131214"},
+   {"id": "sheikah", "file": "sheikah.png", "name": "Zelda · Sheikah", "glow": "#7eeaff", "bg": "#151a1c"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ],
+  "3ds": [
+   {"id": "hyrule", "file": "hyrule.png", "name": "Zelda · Hyrule", "glow": "#ffe680", "bg": "#12170f"},
+   {"id": "termina", "file": "termina.png", "name": "Zelda · Termina", "glow": "#eaa8ff", "bg": "#15121b"},
+   {"id": "twilight", "file": "twilight.png", "name": "Zelda · Twilight", "glow": "#98f5d6", "bg": "#131214"},
+   {"id": "sheikah", "file": "sheikah.png", "name": "Zelda · Sheikah", "glow": "#7eeaff", "bg": "#151a1c"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
   ]
- } ,"portret": {
+ },
+ "portret": {
   "maten": {
    "alle": {"w": 1530, "h": 2720, "scherm": [32, 89, 1492, 1146], "rails": [200, 1040], "scharnier": 1250, "menu": [556, 1361, 180, 131], "fast": [974, 1361, 180, 131], "k": [1, 1, 1.12, 1.2]},
    "gba": {"k": [1, 1.125, 1.2, 1.2], "open": 1300, "dpad": [320, 1990, 485, 428], "a": [1341, 1924, 223, 199], "b": [1096, 2100, 223, 199], "l": [245, 1360, 334, 131], "r": [1285, 1360, 334, 131], "select": [600, 2513, 289, 133], "start": [930, 2513, 289, 133]},
@@ -54,14 +70,36 @@
    {"id": "bleach", "file": "bleach.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
    {"id": "blue", "file": "blue.png", "name": "Blue Exorcist · Demon Flame", "glow": "#6cc8ff", "bg": "#080f1a"},
    {"id": "kaisen", "file": "kaisen.png", "name": "Jujutsu Kaisen · Cursed Energy", "glow": "#c18bff", "bg": "#0d0b12"},
-   {"id": "onepiece", "file": "onepiece.png", "name": "One Piece · Pirate Boat", "glow": "#ffd479", "bg": "#1d1009"}
+   {"id": "onepiece", "file": "onepiece.png", "name": "One Piece · Pirate Boat", "glow": "#ffd479", "bg": "#1d1009"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
   ],
-  "gb": [{"id": "bleach", "file": "gb.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
-  "nes": [{"id": "bleach", "file": "nes.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
-  "snes": [{"id": "bleach", "file": "snes.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
-  "nds": [{"id": "bleach", "file": "ds.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
-  "3ds": [{"id": "bleach", "file": "3ds.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
-  "psp": [{"id": "bleach", "file": "psp.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
-  "vita": [{"id": "bleach", "file": "vita.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}]
+  "gb": [
+   {"id": "bleach", "file": "gb.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ],
+  "nes": [
+   {"id": "bleach", "file": "nes.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ],
+  "snes": [
+   {"id": "bleach", "file": "snes.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ],
+  "nds": [
+   {"id": "bleach", "file": "ds.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ],
+  "3ds": [
+   {"id": "bleach", "file": "3ds.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ],
+  "psp": [
+   {"id": "bleach", "file": "psp.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ],
+  "vita": [
+   {"id": "bleach", "file": "vita.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
+   {"id": "rode-zon", "file": "rode-zon.png", "name": "Rode Zon", "glow": "#ffdba6", "bg": "#06161c"}
+  ]
  }
 }

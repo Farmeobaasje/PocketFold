@@ -45,15 +45,9 @@ const GLOW = {
   up: [287, 1376, 108, 124], down: [287, 1584, 108, 124], left: [183, 1480, 124, 108], right: [391, 1480, 124, 108],
 };
 const FAB = { menu: [1668, 1797, 108], fast: [1816, 1797, 108] };
-const THEMES = [
-  ['hyrule', 'Zelda · Hyrule', '#ffe680', '#12170f'],
-  ['termina', 'Zelda · Termina', '#eaa8ff', '#15121b'],
-  ['twilight', 'Zelda · Twilight', '#98f5d6', '#131214'],
-  ['sheikah', 'Zelda · Sheikah', '#7eeaff', '#151a1c'],
-];
-const themeList = (kind) => RETRO[kind] ? retroThemes(kind) : THEMES.map(([id, name, glow, base]) => {
+const themeList = (kind) => RETRO[kind] ? retroThemes(kind) : SKINS.skins[kind].map(({ id, name, glow, bg }) => {
   const f = (kind === 'nds' ? 'ds-' : '3ds-') + id;
-  return { id, name, glow, base, url: api('src/pf123/' + f + '.webp'), mini: api('src/pf123/' + f + '-mini.webp') };
+  return { id, name, glow, base: bg, url: api('src/pf123/' + f + '.webp'), mini: api('src/pf123/' + f + '-mini.webp') };
 });
 const GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.03 2.34 2.34 0 0 0 0 3.84 2.34 2.34 0 0 1-2.33 4.03 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.03 2.34 2.34 0 0 0 0-3.84 2.34 2.34 0 0 1 2.33-4.03 2.34 2.34 0 0 0 3.32-1.91"/><circle cx="12" cy="12" r="3"/></svg>';
 

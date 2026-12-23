@@ -18,7 +18,7 @@ Do not attach or link to games, BIOS files or firmware. The name of the game is 
 
 Good to know:
 
-- `installer/server.ps1` and `installer/server.py` do the same work. Change both.
+- `installer/portable/Server.cs`, `installer/server.ps1` and `installer/server.py` give the same answers. Change them together.
 - Texts in the app exist in four languages. If you cannot translate a new text, say so in the pull request.
 - Emulator cores do not belong in the repository. See [Emulator cores](engines/README.md).
 

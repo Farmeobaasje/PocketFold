@@ -25,4 +25,6 @@
 | Azahar | 3DS | GPL-2.0-or-later |
 | [Vita3K](https://github.com/Vita3K/Vita3K) | PS Vita | GPL-2.0-or-later |
 
+The portable Windows version also contains the [Microsoft WebView2](https://www.nuget.org/packages/Microsoft.Web.WebView2) loader and libraries (BSD-3-Clause, `licenses/WEBVIEW2-LICENSE.txt` in the download). The WebView2 engine itself is part of Windows.
+
 Online covers come from [libretro-thumbnails](https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance) and the [libretro-database](https://github.com/libretro/libretro-database).

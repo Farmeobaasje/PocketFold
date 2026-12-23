@@ -2,6 +2,9 @@ PocketFold for your computer
 ============================
 
 Windows
+  There is also a portable version with its own window, without installation:
+  https://github.com/Farmeobaasje/PocketFold#install
+  To install this version:
   1. Unzip this whole zip.
   2. Double-click "Install PocketFold.bat".
      If Windows shows a blue warning, choose "More info", then "Run anyway".

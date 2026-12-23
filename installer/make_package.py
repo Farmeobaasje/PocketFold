@@ -1,9 +1,12 @@
-"""Makes the two downloads: PocketFold-Computer.zip (one-click version) and PocketFold-Website.zip (to upload to a web host).
+"""Makes the downloads: PocketFold-Portable.zip (Windows program), PocketFold-Computer.zip (Mac, Linux and the Windows installer)
+and PocketFold-Website.zip (to upload to a web host).
 usage: python3 installer/make_package.py OUTPUT_FOLDER
-Needs PHP on the command line and the emulator cores in extra/. Own artwork in extra/ is never packed."""
+Needs PHP and mcs (Mono) on the command line, and the emulator cores in extra/. Own artwork in extra/ is never packed."""
 from pathlib import Path
 import hashlib, json, re, shutil, subprocess, sys, tempfile, zipfile
 here = Path(__file__).resolve().parent; root = here.parent
+sys.path.insert(0, str(here / 'portable')); sys.dont_write_bytecode = True
+import build as portable
 out = Path(sys.argv[1]).resolve(); out.mkdir(parents=True, exist_ok=True)
 
 def pack(folder, target):
@@ -47,3 +50,8 @@ with tempfile.TemporaryDirectory() as tmp:
     answers = {'site': {'title': 'PocketFold', 'tagline': 'Jouw GBA-games. Klap open en speel.', 'defaults': {}, 'skin': None}}
     (app / 'local.json').write_text(json.dumps({'base': public.name, 'private': str(private.relative_to(site).as_posix()), 'csp': csp, 'files': files, 'types': types, 'answers': {k: json.dumps(v) for k, v in answers.items()}}, indent=1))
     pack(pc, out / 'PocketFold-Computer.zip')
+
+    win = Path(tmp) / 'portable/PocketFold'; shutil.copytree(licenses, win / 'licenses'); portable.build(win)
+    shutil.copytree(site, win / 'app/site'); shutil.copy(app / 'local.json', win / 'app')
+    shutil.copy(here / 'portable/READ ME.txt', win)
+    pack(win, out / 'PocketFold-Portable.zip')

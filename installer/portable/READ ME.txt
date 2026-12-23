@@ -1,0 +1,26 @@
+PocketFold for Windows, portable
+================================
+
+Start
+  1. Unzip this whole zip, for example to your documents or a USB stick.
+  2. Open the PocketFold folder and double-click "PocketFold".
+     If Windows shows a blue warning, choose "More info", then "Run anyway".
+  There is nothing to install.
+
+Playing
+  Star Chime, a game by the maker of PocketFold, is ready to play under GBA.
+  For other games you need your own files: choose a console, click "+ File" and pick one.
+
+Your games and saves
+  They are in the folder "Data", next to the program. Copy the whole PocketFold folder
+  to make a backup or to move to another computer. Close PocketFold before you copy.
+
+Update
+  Unzip the new version over the old folder and replace the files. "Data" stays.
+
+Remove
+  Delete the PocketFold folder. This also deletes your games and saves in "Data".
+
+Licenses
+  See the "licenses" folder. The SNES emulator (Snes9x) is for non-commercial use only.
+  Source code and help: https://github.com/Farmeobaasje/PocketFold

@@ -28,7 +28,7 @@ body:
     id: where
     attributes:
       label: How do you use PocketFold?
-      options: [Online, Installed on Windows, Installed on Mac or Linux, On my own web server]
+      options: [Online, Portable on Windows, Installed on Windows, Mac or Linux, On my own web server]
     validations:
       required: true
   - type: input

@@ -2,7 +2,7 @@
 
 PocketFold uses emulators made by others. This page says where each one comes from and how to make it again.
 
-**You only want to play?** The [downloads](../README.md#install-with-one-click) already include everything.
+**You only want to play?** The [downloads](../README.md#install) already include everything.
 
 **You want to build PocketFold?** Copy the cores from the website download with one command. See [Development](../docs/development.md#get-the-emulator-cores).
 

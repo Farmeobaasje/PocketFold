@@ -54,6 +54,20 @@ Open `http://localhost:8000/pocketfold/`, with the slash at the end. On Mac and 
 python3 installer/make_package.py OUTPUT_FOLDER
 ```
 
-This needs PHP and all cores in `extra/`. It makes `PocketFold-Computer.zip` and `PocketFold-Website.zip`. Your own artwork in `extra/` is never packed. The downloads are on the `download` branch, so the main branch stays small.
+This needs PHP, the C# compiler of Mono (`mcs`, on Ubuntu the package `mono-mcs`) and all cores in `extra/`. Your own artwork in `extra/` is never packed. It makes three files:
 
-The computer version has no PHP. `installer/server.ps1` (Windows) and `installer/server.py` (Mac and Linux) are two versions of the same small server. Change both when you change one.
+| File | For |
+| --- | --- |
+| `PocketFold-Portable.zip` | Windows: a program with its own window |
+| `PocketFold-Computer.zip` | Mac and Linux, and the older Windows installer |
+| `PocketFold-Website.zip` | your own web server |
+
+The downloads are on the `download` branch, so the main branch stays small.
+
+## The portable program
+
+`installer/portable/` holds the Windows program. `PocketFold.cs` is the window. It uses WebView2, the Edge engine that is part of Windows, and keeps all its data in the folder `Data`. `Server.cs` gives the page its files. It only listens inside the computer, on a free port. The page always sees the address `http://pocketfold.localhost`. Never change that address, because the saves belong to it.
+
+To build only the program: `python3 installer/portable/build.py OUTPUT_FOLDER`.
+
+These versions have no PHP. `Server.cs` (portable), `installer/server.ps1` (Windows installer) and `installer/server.py` (Mac and Linux) give the same answers. Change them together.

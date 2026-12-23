@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://terryvandenende.nl/pocketfold/"><img src="docs/images/button-play.svg" alt="Play online" height="60"></a>
-  <a href="https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Computer.zip"><img src="docs/images/button-download.svg" alt="Download for Windows, Mac and Linux, 64 MB" height="60"></a>
+  <a href="https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Portable.zip"><img src="docs/images/button-download.svg" alt="Download for Windows, portable, 65 MB" height="60"></a>
   <a href="docs/README.md"><img src="docs/images/button-docs.svg" alt="Documentation" height="60"></a>
 </p>
 
@@ -31,7 +31,7 @@ PocketFold plays your own retro games in the browser. Half-fold a foldable phone
 - **Made for the fold.** The picture and the buttons line up with the hinge, and you can adjust them.
 - **Good on every phone.** Portrait skins put the same controls on a phone that does not fold.
 - **Sharp picture.** GB, GBC, NES and SNES games can be upscaled to the full resolution of your screen.
-- **Private.** Games and saves stay in your browser. They are never uploaded.
+- **Private.** Games and saves stay on your own device. They are never uploaded.
 - **Everything you expect.** Save states, fast forward, controllers, keyboard and full screen, plus rewind and backups for GBA.
 - **Four languages.** English, Dutch, Spanish and German.
 
@@ -66,18 +66,18 @@ You can also [make your own skin](docs/skins.md). Templates are included.
 
 You can [play online](https://terryvandenende.nl/pocketfold/) without installing anything. To run PocketFold on your own computer:
 
-**Windows 10 and 11**
+**Windows 10 and 11, portable**
 
-1. Download [PocketFold-Computer.zip](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Computer.zip) (64 MB) and unzip it.
-2. Double-click **Install PocketFold.bat**.
+1. Download [PocketFold-Portable.zip](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Portable.zip) (65 MB) and unzip it.
+2. Open the folder and double-click **PocketFold**.
 
-PocketFold opens in your browser and puts a shortcut on your desktop. The emulators are included.
+PocketFold opens in its own window. There is nothing to install, and the emulators are included. Your games and saves are in the same folder, so you can take everything with you on a USB stick.
 
 **Mac and Linux**
 
-Unzip the same file and run `sh start-mac-linux.sh`. This needs Python 3.
+Download [PocketFold-Computer.zip](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Computer.zip) (64 MB), unzip it and run `sh start-mac-linux.sh`. This needs Python 3 and opens PocketFold in your browser.
 
-More detail, updating and removing: [Install on a computer](docs/install-computer.md). To put it on your own website, see [Install on a web server](docs/web-server.md).
+More detail, updating and moving your saves: [Install on a computer](docs/install-computer.md). To put it on your own website, see [Install on a web server](docs/web-server.md).
 
 ## Screenshots
 
@@ -112,14 +112,14 @@ A recent version of Chrome or Edge. 3DS, PSP and PS Vita need more from the brow
 <summary><b>Where are my games and saves?</b></summary>
 <br>
 
-In the browser of the device you play on. They are gone if you clear the browser data, so [make a backup](docs/playing.md#saves-and-backups) of GBA saves you care about.
+In the Windows version: in the folder `Data`, next to the program. Everywhere else: in the browser of the device you play on. There they are gone if you clear the browser data, so [make a backup](docs/playing.md#saves-and-backups) of GBA saves you care about.
 </details>
 
 <details>
 <summary><b>What does PocketFold send over the internet?</b></summary>
 <br>
 
-Never your games or saves. For GBA covers it can look up artwork online; you can turn that off under **More**. The website version has a visitor counter without cookies. The computer version has no counter.
+Never your games or saves. For GBA covers it can look up artwork online; you can turn that off under **More**. The website version has a visitor counter without cookies. The versions for your own computer have no counter.
 </details>
 
 <details>

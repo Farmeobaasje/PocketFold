@@ -3,6 +3,7 @@
 ## 10.25 (2026-12-23)
 
 - The GBA game Star Chime is included and ready in the library.
+- Portable version for Windows: unzip and play in its own window. Games and saves are in the same folder.
 - One-click installer for Windows, and a start script for Mac and Linux.
 - New documentation with screenshots.
 

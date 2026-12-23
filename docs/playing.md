@@ -6,7 +6,7 @@
 2. Click **+ File** (or **Open ROM**) and pick your game. GB, GBC, GBA, NES, SNES and DS games may be inside a `.zip`.
 3. The game appears in **My library**. Click **Play now**, or click the game.
 
-PocketFold stores the game in this browser, so you add it only once. Use the three dots on a game for its menu.
+PocketFold stores the game on this device, so you add it only once. Use the three dots on a game for its menu.
 
 Some systems ask for more:
 
@@ -61,7 +61,7 @@ There are two kinds of saves:
 - **The save inside the game**, as on the real console. PocketFold keeps it automatically.
 - **Save states**, which you make with **Save state**. These can stop working after an update of the emulator, so also save inside the game.
 
-Everything is in the browser of this device. It is gone if you clear the browser data or remove the browser. For GBA you can make a copy: open **More**, then **Backup**, and choose **Create backup**. **Restore** puts it back, also on another device. The game itself is not in the backup.
+In the portable Windows version, everything is in the folder `Data` next to the program; copy the whole PocketFold folder to make a backup. In all other versions, everything is in the browser of this device. It is gone if you clear the browser data or remove the browser. For GBA you can make a copy: open **More**, then **Backup**, and choose **Create backup**. **Restore** puts it back, also on another device. The game itself is not in the backup.
 
 ![The More page with the backup buttons](images/more.webp)
 
@@ -83,5 +83,5 @@ Everything is in the browser of this device. It is gone if you clear the browser
 | A game stutters | Close other tabs. Choose a lighter picture mode in the options of that system. For 3DS, choose **Fast · 1×** or **Light**. |
 | A DS game shows errors | Choose **DeSmuME** instead of melonDS. |
 | No sound | Tap the screen once; browsers wait for that. Check **Mute** and the volume. |
-| My library is empty | You are in another browser, a private window, or at another web address. Each has its own library. |
+| My library is empty | You are in another browser, a private window, or at another web address. Each has its own library, and so has every copy of the portable version. |
 | 3DS, PSP or PS Vita does not start | Use a recent version of Chrome or Edge. These systems need more memory than the others. |

@@ -1,12 +1,9 @@
 <?php
 declare(strict_types=1);
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') { http_response_code(405); exit; }
-$_GET = ['route' => 'admin/status'];
-ob_start();
-require dirname(__DIR__).'/api.php';
-$auth = json_decode(ob_get_clean(), true);
-if (empty($auth['loggedIn'])) { header('Location: ../index.php', true, 303); exit; }
 header('Content-Type: text/html; charset=utf-8');
+header('Cache-Control: no-cache');
+header('X-Content-Type-Options: nosniff');
 header('Cross-Origin-Opener-Policy: same-origin');
 header('Cross-Origin-Embedder-Policy: require-corp');
 header('Referrer-Policy: no-referrer');

@@ -15,6 +15,13 @@
 <section id="login" hidden><h2>Inloggen</h2>
   <form><label>Wachtwoord<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Inloggen</button></form></section>
 <div id="panel" hidden>
+  <section id="stats"><div class="stat-head"><h2>Bezoekers</h2><button id="stat-refresh" type="button">Vernieuwen</button></div>
+    <div id="stat-tiles"></div>
+    <h3>Bezoekers per dag</h3><p id="stat-tip" data-no-lang role="status"></p>
+    <div class="stat-chart" data-no-lang><span id="stat-max"></span><div id="stat-bars" aria-hidden="true"></div><p><span id="stat-from"></span><span id="stat-to"></span></p></div>
+    <details><summary>Cijfers per dag</summary><table><thead><tr><th>Dag</th><th>Bezoekers</th><th>Geopend</th></tr></thead><tbody id="stat-days" data-no-lang></tbody></table></details>
+    <details><summary>Geopend per console, laatste 30 dagen</summary><table><tbody id="stat-pages" data-no-lang></tbody></table><p>GBA is de startpagina en staat daarom meestal bovenaan.</p></details>
+    <p class="stat-note"><span>Geteld sinds</span> <span id="stat-since" data-no-lang></span>. <span>Elk apparaat telt één keer per dag. Wie hier is ingelogd, telt niet mee. Tellen gaat zonder cookies. IP-adressen staan alleen versleuteld op de server, tot de volgende dag dat er bezoek is.</span></p></section>
   <section><details name="admin-group"><summary>Site</summary><form id="site-form"><label>Naam<input name="title" maxlength="24" required></label><label>Ondertitel<input name="tagline" maxlength="80" required></label>
     <h3>Standaard voor nieuwe spelers</h3>
     <label>Skin<select name="skin"></select></label><img id="chosen-skin" alt="" style="display:block;width:140px;max-width:100%;margin:auto">

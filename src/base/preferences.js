@@ -2,6 +2,8 @@
  const root=document.documentElement;
  const studio=document.getElementById('labBox')!==null;
  const page=studio?location.search.slice(1):'gba';
+ // Bezoekersteller: alleen welke pagina openging. De server bewaart alleen aantallen.
+ fetch(new URL(studio?'../api.php?route=visit':'api.php?route=visit',location.href),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page})}).catch(()=>{});
  const key='pocketfold.emulators.v1', systems={gba:'GBA',psp:'PSP',vita:'PS Vita'};
  let lang='nl';try{lang=localStorage.getItem('foldgba-language')||'nl'}catch{}
  const t=(nl,en,es,de)=>({nl,en,es,de}[lang]||nl);
@@ -68,7 +70,7 @@
     const url=new URL(link.href,location.href);
     if(url.origin!==location.origin)continue;
     if(/\/pf10\/(index\.php)?$/.test(url.pathname))id=url.search.slice(1);
-    else if(studio&&link.closest('header nav')&&url.pathname.endsWith('/foldgba/index.php'))id='gba';
+    else if(studio&&link.closest('header nav')&&url.pathname.endsWith('/index.php'))id='gba';
     else if(link.closest('#pf105-nav'))id='gba';
    }
    if(!['gba','psp','vita','lab'].includes(id))continue;

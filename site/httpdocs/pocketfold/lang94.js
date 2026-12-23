@@ -1,5 +1,23 @@
 (()=>{
 const dict={
+ "Log in om PocketFold te beheren.": ["Sign in to manage PocketFold.", "Inicia sesión para administrar PocketFold.", "Melde dich an, um PocketFold zu verwalten."],
+ "Bezoekers": ["Visitors", "Visitantes", "Besucher"],
+ "bezoekers": ["visitors", "visitantes", "Besucher"],
+ "geopend": ["opened", "abierto", "geöffnet"],
+ "Vernieuwen": ["Refresh", "Actualizar", "Aktualisieren"],
+ "Vandaag": ["Today", "Hoy", "Heute"],
+ "Gisteren": ["Yesterday", "Ayer", "Gestern"],
+ "Laatste 7 dagen": ["Last 7 days", "Últimos 7 días", "Letzte 7 Tage"],
+ "Laatste 30 dagen": ["Last 30 days", "Últimos 30 días", "Letzte 30 Tage"],
+ "Totaal": ["Total", "Total", "Gesamt"],
+ "Bezoekers per dag": ["Visitors per day", "Visitantes por día", "Besucher pro Tag"],
+ "Cijfers per dag": ["Figures per day", "Datos por día", "Zahlen pro Tag"],
+ "Dag": ["Day", "Día", "Tag"],
+ "Geopend": ["Opened", "Abierto", "Geöffnet"],
+ "Geopend per console, laatste 30 dagen": ["Opened per console, last 30 days", "Abierto por consola, últimos 30 días", "Geöffnet pro Konsole, letzte 30 Tage"],
+ "GBA is de startpagina en staat daarom meestal bovenaan.": ["GBA is the start page, so it is usually at the top.", "GBA es la página de inicio, por eso suele estar arriba.", "GBA ist die Startseite und steht daher meist oben."],
+ "Geteld sinds": ["Counted since", "Contado desde", "Gezählt seit"],
+ "Elk apparaat telt één keer per dag. Wie hier is ingelogd, telt niet mee. Tellen gaat zonder cookies. IP-adressen staan alleen versleuteld op de server, tot de volgende dag dat er bezoek is.": ["Each device counts once a day. Anyone signed in here is not counted. Counting uses no cookies. IP addresses are only on the server in encrypted form, until the next day with visitors.", "Cada dispositivo cuenta una vez al día. Quien ha iniciado sesión aquí no cuenta. El recuento no usa cookies. Las direcciones IP solo están cifradas en el servidor, hasta el siguiente día con visitas.", "Jedes Gerät zählt einmal pro Tag. Wer hier angemeldet ist, zählt nicht mit. Gezählt wird ohne Cookies. IP-Adressen liegen nur verschlüsselt auf dem Server, bis zum nächsten Tag mit Besuch."],
  "Taal": [
   "Language",
   "Idioma",

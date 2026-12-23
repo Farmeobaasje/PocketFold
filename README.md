@@ -1,50 +1,60 @@
 # PocketFold
 
-Play your own retro games in the browser, built for foldables and regular phones.
+Play your own retro games in the browser. Made for foldables, and also at home on a regular phone or computer.
 
-**Try PocketFold online: https://terryvandenende.nl/foldgba/**
+![Star Chime on a foldable with the Cosmic skin, and on a phone with the Rode Zon skin](docs/images/hero.webp)
 
-- Systems: GB, GBC, GBA, NES, SNES, DS, 3DS, PSP and PS Vita (the last one is experimental).
-- Games and saves stay on your own device. The server only delivers the app.
-- No games, BIOS files or firmware are included. Use your own files.
-- App languages: English, Dutch, Spanish and German.
+**[Try it online](https://terryvandenende.nl/pocketfold/)** · **[Download for Windows, Mac and Linux](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Computer.zip)** · **[Documentation](docs/)**
 
-This is the source code of version 10.23, with the fixes from the code audit of 23 December 2026. Most code comments are in Dutch.
+## What it does
 
-## Folders
+- Plays nine systems, each with its own touch controls and skins.
+- On a foldable, the game is above the fold and the buttons are below it. On a regular phone you use portrait skins.
+- Games and saves stay on your own device. Nothing is uploaded.
+- Save states, fast forward, rewind (GBA), controller and keyboard support.
+- In English, Dutch, Spanish and German.
 
-| Folder | Contents |
+| System | Files | Emulator |
+| --- | --- | --- |
+| Game Boy, Game Boy Color | `.gb` `.gbc` | mGBA |
+| Game Boy Advance | `.gba` | mGBA |
+| NES | `.nes` | FCEUmm |
+| Super Nintendo | `.sfc` `.smc` | Snes9x |
+| Nintendo DS | `.nds` | melonDS or DeSmuME |
+| Nintendo 3DS (experimental) | decrypted `.3ds` `.cci` `.cxi` `.cia` | Azahar |
+| PSP | `.iso` `.cso` `.pbp` | PPSSPP |
+| PS Vita (experimental) | `.vpk` `.zip` `.pkg` | Vita3K |
+
+PocketFold has no commercial games, BIOS files or firmware. Use your own files. One game is included: **Star Chime**, a GBA game by the maker of PocketFold.
+
+## Install with one click
+
+**Windows**
+
+1. Download [PocketFold-Computer.zip](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Computer.zip) (64 MB) and unzip it.
+2. Double-click **Install PocketFold.bat**.
+
+PocketFold opens in your browser and gets a shortcut on your desktop. All emulators are included, so there is nothing else to download.
+
+**Mac and Linux:** unzip the same file and run `sh start-mac-linux.sh`.
+
+More detail and help with problems: [Install on a computer](docs/install-computer.md).
+
+## Documentation
+
+| I want to | Read |
 | --- | --- |
-| `site/` | Static files, in the same folders as on the server: `httpdocs/foldgba` is public, `foldgba-private` is not |
-| `src/` | Parts that `build/build.py` puts together: menu, Skins page, mascots, player and upscaling |
-| `build/` | Build script and tools for skins and mascots |
-| `engines/` | Where the emulator cores come from, plus the changes to the 3DS and Vita engines |
-| `extra/` | Not in git: put the emulator cores and your own artwork here |
+| install PocketFold on my computer | [Install on a computer](docs/install-computer.md) |
+| add games, save, and change the controls | [How to play](docs/playing.md) |
+| put PocketFold on my own website | [Install on a web server](docs/web-server.md) |
+| make my own skin | [Make a skin](docs/skins.md) |
+| change the code | [Development](docs/development.md) |
+| know where the emulators come from | [Emulator cores](engines/README.md) |
 
-## Build
-
-You need Python 3.9 or newer. `make_skins.py` and `mascot_toevoegen.py` (adds a mascot) also need Pillow.
-
-1. Put the emulator cores in `extra/`. See [engines/README.md](engines/README.md).
-2. Run `python3 build/build.py`. The complete site is then in `dist/`.
-
-## Install
-
-You need a web server with HTTPS and PHP 8.0 or newer.
-
-1. Copy `dist/httpdocs/foldgba` to the public folder of your site, so the app is at `/foldgba/`.
-2. Copy `dist/foldgba-private` next to `httpdocs`, outside the public folder. PHP must be able to write to it.
-3. Put a code of your choice, in CAPITALS, in `foldgba-private/setup-code.txt`.
-4. Open the site, enter the code and choose a password. Then delete `setup-code.txt`.
-
-To update, replace the same folders. `state.json` in `foldgba-private` holds your hashed password and settings: keep that file, and never publish it.
-
-## Artwork
-
-Skins with well-known game characters are not in this repository, because others own the rights. The Rode Zon skins, made for this project, cover the consoles that would otherwise have none. The build only lists skins that have an image; the GBA Fold skins are the exception, those are always listed. Put your own images in `extra/foldgba-private/app-v8/src/pf123/` under the ids in `src/skins/skins.json`.
+![The Skins page](docs/images/skins.webp)
 
 ## Licenses
 
-The emulators are made by their own developers. See [THIRD_PARTY.md](THIRD_PARTY.md). Note that Snes9x may only be used non-commercially.
+The emulators are made by their own developers. See [THIRD_PARTY.md](THIRD_PARTY.md). Snes9x may only be used non-commercially.
 
 PocketFold is not affiliated with Nintendo, Sony or other rights holders. All names belong to their owners.

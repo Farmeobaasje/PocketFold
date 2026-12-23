@@ -1,4 +1,4 @@
-// PocketFold 10.23 · GB, GBC, NES, SNES, DS and 3DS pages. Runs inside the studio shell (pf10/?gb, pf10/?nds and so on).
+// PocketFold 10.24 · GB, GBC, NES, SNES, DS and 3DS pages. Runs inside the studio shell (pf10/?gb, pf10/?nds and so on).
 // 10.19: GB, GBC (mGBA), NES (FCEUmm) and SNES (Snes9x) use the same EmulatorJS as DS; see hh/retro.js and hh/upscale.js.
 // DS: melonDS or DeSmuME through the EmulatorJS that already serves the GBA page.
 // 3DS: the GAEMBOY build of Azahar (GPLv3) in a worker; the game file is read in blocks.
@@ -6,7 +6,7 @@
 // canvas; PocketFold copies the top screen above the fold and the touchscreen below it, between the
 // controls that are drawn on the artwork.
 const VERSION = '118'; // version of the 3DS engine files (server/3ds), unchanged since 10.18
-const RELEASE = '10.23';
+const RELEASE = '10.24';
 const $ = (id) => document.getElementById(id);
 let lang = 'nl';
 try { lang = localStorage.getItem('foldgba-language') || 'nl'; } catch {}
@@ -992,7 +992,7 @@ export async function start(kind) {
     engine.onMeter?.((d) => meter.add(d));
     const themes = themeList(kind), skinKey = 'pf112.skin.' + kind;
     let foldTheme = themes.find((t) => t.id === store.get(skinKey, '')) || themes[0];
-    // 10.23: with the switch on, an upright window shows a portrait skin; lying down keeps the Fold skin
+    // 10.24: with the switch on, an upright window shows a portrait skin; lying down keeps the Fold skin
     const ports = portretThemes(kind), portKey = 'pf122.portret.' + kind;
     let portTheme = ports.find((t) => t.id === store.get(portKey, '')) || ports[0], port = false, theme = foldTheme;
     if (usesPhone()) new Image().src = portTheme.url;

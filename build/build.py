@@ -37,7 +37,7 @@ assert s.count(a)==1;s=s.replace(a,"")
 s=s[:s.index('  const nav=document.createElement')]+s[s.index('  show=()=>{document'):]
 s=s.replace('  show=()=>{document','  if(shelf)shelf.prepend(off);\n  show=()=>{document')
 s=s[:s.index(' function links(){')]+Path('logic.js').read_text().replace('MARKUP',json.dumps(Path('nav.html').read_text(),ensure_ascii=False))+s[s.index(' function update(){'):]
-s=s.replace('if(!studio)new MutationObserver(ms=>','new MutationObserver(ms=>').replace('PocketFold 10.5','PocketFold 10.23')
+s=s.replace('if(!studio)new MutationObserver(ms=>','new MutationObserver(ms=>').replace('PocketFold 10.5','PocketFold 10.24')
 s=s.replace(" update();\n new MutationObserver",Path("feedback.js").read_text()+(Path("hud.js").read_text().replace("SKINS_PAGE",(Path("portret.js").read_text()+Path("skins-page.js").read_text()).replace("PORTRET_LIST",json.dumps(portret,ensure_ascii=False)).replace("SKIN_NAMES",json.dumps(names,ensure_ascii=False)))+Path("hud111.js").read_text()).replace("MASCOT_LIST",json.dumps(json.loads(mascots.read_text()),ensure_ascii=False)).replace("I18N_DICT",json.dumps({r[0]:r[1:] for r in (l.split("\t") for l in Path("studio-i18n.tsv").read_text().split("\n") if l)},ensure_ascii=False))+" update();\n new MutationObserver")
 assert "buzz-" in s
 preferences=(Path("screen.js").read_text()+Path("plaat.js").read_text()+"(function(){\n"+Path("vibration.js").read_text()+s+"\n})();\n"+Path("mascot.js").read_text())
@@ -45,11 +45,11 @@ preferences=(Path("screen.js").read_text()+Path("plaat.js").read_text()+"(functi
 # ---- speler voor PSP en Vita, en de module voor GB t/m 3DS
 def portret_for(kinds):
  return {'maten':{k:v for k,v in portret['maten'].items() if k=='alle' or k in kinds},**{k:portret[k] for k in kinds}}
-s=Path('base/player.mjs').read_text().replace('PocketFold 10.4','PocketFold 10.23').replace('metric("PocketFold", "10.4")','metric("PocketFold", "10.23")')
+s=Path('base/player.mjs').read_text().replace('PocketFold 10.4','PocketFold 10.24').replace('metric("PocketFold", "10.4")','metric("PocketFold", "10.24")')
 i=s.index('function adjust()');j=s.index('addEventListener("resize", adjust);',i)
 s=s[:i]+Path('adjust.js').read_text().replace('PORTRET_LIST',json.dumps(portret_for(('psp','vita')),ensure_ascii=False))+s[j:]
 shell="""
-// PocketFold 10.23. The three authenticated player routes share a single shell.
+// PocketFold 10.24. The three authenticated player routes share a single shell.
 for(const sheet of document.styleSheets) sheet.disabled=true;
 const pfStyle=document.createElement('style');
 pfStyle.textContent=CSSCODE;
@@ -71,9 +71,9 @@ anchor='document\n  .querySelector(\'nav a[href="?\' + kind + \'"]\')'
 assert s.count(anchor)==1,'anchor'
 s=s.replace(anchor,'if(!pfHand){\n'+anchor)
 s=s.replace('let frameCount = 0,','if(vita)$("mode").value="fold";\nlet frameCount = 0,')
-t='document.title = "PocketFold 10.23 · " + (vita ? "PS Vita" : kind.toUpperCase());'
+t='document.title = "PocketFold 10.24 · " + (vita ? "PS Vita" : kind.toUpperCase());'
 assert s.count(t)==1,'title'
-s=s.replace(t,'document.title = "PocketFold 10.23 · " + (vita ? "PS Vita" : kind === "nds" ? "DS" : kind.toUpperCase());')
+s=s.replace(t,'document.title = "PocketFold 10.24 · " + (vita ? "PS Vita" : kind === "nds" ? "DS" : kind.toUpperCase());')
 s=s.replace('el.firstChild.style.transform','el.firstElementChild.style.transform')
 i=s.index('  for (const el of document.querySelectorAll("[data-b],.stick"))')
 j=s.index('  if (touch)',i)
@@ -102,20 +102,26 @@ u=Path('hh/upscale.js').read_text();assert u.count('SCALEFX_SOURCES')==1
 r=Path('hh/retro.js').read_text();assert r.count('SKIN_LIST')==1
 u=u.replace('SCALEFX_SOURCES',fx)
 r=r.replace('SKIN_LIST',json.dumps({**skins,'portret':portret_for(('gb','nes','snes','nds','3ds'))},ensure_ascii=False,separators=(',',':')))
-handheld=('// PocketFold 10.23 · GB, GBC, NES, SNES, DS en 3DS\n'+Path('screen.js').read_text()+Path('plaat.js').read_text()+f+'\n'+u+'\n'+r+'\n'+m)
+handheld=('// PocketFold 10.24 · GB, GBC, NES, SNES, DS en 3DS\n'+Path('screen.js').read_text()+Path('plaat.js').read_text()+f+'\n'+u+'\n'+r+'\n'+m)
 
 # ---- samenstellen
 dist=root/'dist'
 if dist.exists():shutil.rmtree(dist)
 shutil.copytree(root/'site',dist)
-for part in ('httpdocs','foldgba-private'):
- if (extra/part).is_dir():shutil.copytree(extra/part,dist/part,dirs_exist_ok=True)
+# extra/httpdocs/foldgba is de mapnaam van voor 10.24
+for part,to in (('httpdocs/foldgba','httpdocs/pocketfold'),('httpdocs/pocketfold',)*2,('foldgba-private',)*2):
+ if (extra/part).is_dir():shutil.copytree(extra/part,dist/to,dirs_exist_ok=True)
 app=dist/'foldgba-private/app-v8'
 # GPL: de wijzigingen aan de 3DS-motor staan op de server naast de motor zelf
-for f in ('pf-engine.patch','pf-build.sh','pf-prelude.h'):shutil.copy(root/'engines/3ds'/f,dist/'httpdocs/foldgba/pf10/3ds')
+for f in ('pf-engine.patch','pf-build.sh','pf-prelude.h'):shutil.copy(root/'engines/3ds'/f,dist/'httpdocs/pocketfold/pf10/3ds')
 (app/'src/prefs123.mjs').write_text(preferences)
 (app/'src/studio10.mjs').write_text(player)
 (app/'src/handheld123.mjs').write_text(handheld)
+# De GBA-skins staan in skins.mjs: laat ook daar weg waarvan de plaat er niet is
+skins_file=app/'src/skins.mjs';t=skins_file.read_text();a='].map(([id, name, file, wide = false])'
+assert t.count(a)==1,'skins.mjs'
+images=sorted(p.name for p in (app/'src').glob('*.webp'))
+skins_file.write_text(t.replace(a,'].filter(([, , file]) => '+json.dumps(images)+'.includes(file)).map(([id, name, file, wide = false])'))
 missing=[f for f in (root/'engines/files.txt').read_text().split() if not (dist/f).exists()]
 print('Done: dist/')
 if missing:print(f'Note: {len(missing)} emulator files are missing, see engines/README.md:',*missing,sep='\n  ')

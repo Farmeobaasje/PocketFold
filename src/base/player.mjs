@@ -28,32 +28,7 @@ const fault = (e) => {
   else say(t, true);
 };
 addEventListener("unhandledrejection", (e) => fault(e.reason));
-function lock() {
-  leaving = true;
-  document.documentElement.hidden = true;
-  location.replace("../index.php");
-}
-async function check() {
-  try {
-    if (
-      !(
-        await (
-          await fetch("../api.php?route=admin/status", { cache: "no-store" })
-        ).json()
-      ).loggedIn
-    )
-      lock();
-    else document.documentElement.hidden = false;
-  } catch {
-    // Geen verbinding: een spel dat al in beeld is loopt door. Alleen een verborgen pagina gaat op slot.
-    if (document.documentElement.hidden) lock();
-  }
-}
-addEventListener("storage", (e) => {
-  if (e.key === "foldgba-lock") lock();
-});
 addEventListener("pagehide", () => {
-  document.documentElement.hidden = true;
   leaving = true;
   session?.dispose();
 });
@@ -61,10 +36,8 @@ addEventListener("pageshow", (e) => {
   if (e.persisted) location.reload();
 });
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) check();
-  else savePSP?.().catch(fault);
+  if (document.hidden) savePSP?.().catch(fault);
 });
-setInterval(check, 60000);
 document
   .querySelector('nav a[href="?' + kind + '"]')
   .setAttribute("aria-current", "page");

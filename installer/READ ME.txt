@@ -1,0 +1,30 @@
+PocketFold for your computer
+============================
+
+Windows
+  1. Unzip this whole zip.
+  2. Double-click "Install PocketFold.bat".
+     If Windows shows a blue warning, choose "More info", then "Run anyway".
+  PocketFold opens in your browser. Next time, use the shortcut on your desktop.
+  Keep the small PocketFold window open while you play. Close it to stop.
+
+Mac and Linux
+  Open a terminal in this folder and run:  sh start-mac-linux.sh
+  This needs Python 3.
+
+Playing
+  Star Chime, a game by the maker of PocketFold, is ready to play under GBA.
+  For other games you need your own files: choose a console, click "+ File" and pick one.
+
+Good to know
+  Games and saves stay in your browser on this computer. Always use the same browser.
+  Clearing your browser data removes them, so export the saves you want to keep.
+  No internet connection is needed, except for online covers.
+  "Uninstall PocketFold.bat" removes the program. Your saves stay in the browser.
+
+Phones and foldables
+  Open the online version in the browser of your phone. See the link on
+  https://github.com/Farmeobaasje/PocketFold
+
+Licenses
+  See the "licenses" folder. The SNES emulator (Snes9x) is for non-commercial use only.

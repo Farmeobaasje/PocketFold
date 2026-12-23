@@ -1,0 +1,1 @@
+PocketFold for your own website: see docs/web-server.md on https://github.com/Farmeobaasje/PocketFold

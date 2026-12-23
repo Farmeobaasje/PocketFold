@@ -1,5 +1,4 @@
 import {hinge} from './api.php?route=file&name=src/hinge.mjs';
-import { uploader } from './api.php?route=file&name=src/upload.mjs';
 import {profiles,mapped,placeMapped} from './api.php?route=file&name=src/mapped.mjs';
 import {controls} from './api.php?route=file&name=src/mobile.mjs';
 import { createStore } from './api.php?route=file&name=src/storage.mjs'; import { createIdbBackend } from './api.php?route=file&name=src/idb.mjs'; import { engine } from './api.php?route=file&name=src/engine.mjs';
@@ -133,12 +132,6 @@ async function render(){
 const skins = [...skinList(site)];
 function showSkin() { const s = findSkin(skins, settings.skin); root.dataset.skin = s.id; root.dataset.profile=s.profile||(s.id.startsWith('pf')?s.id.slice(2):''); root.dataset.window = s.wide ? 'wide' : 'classic'; root.style.setProperty('--skin', `url("${s.url}")`); const r = $('skins').querySelector(`input[value=${s.id}]`); if (r) r.checked = true; }
 const gallery=skinPicker($('skins'), skins, findSkin(skins, settings.skin).id, pickSkin);
-const uploadState=uploader({onKnown:pickSkin,onSaved(data){
- if(site)Object.assign(site,data);
- skins.splice(0,skins.length,...skinList(data));
- pickSkin('custom');
-}});
-uploadState(!!site?.skin);
 function pickSkin(id) {
  settings={...settings,skin:id};
  gallery.sync(id);showSkin();arrange();
@@ -347,8 +340,6 @@ async function addGame(f){
 }
 $('play-now').onclick=()=>$('start-game').click();
 $('rom-input').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await addGame(f)};
-$('leave').onclick=guard(async()=>{await saveSram();await window.foldLogout()});
-$('manage').onclick=async e=>{e.preventDefault();await saveSram();location.assign('index.php?admin=1')};
 $('start-game').onclick = guard(async () => { if(!chosen)return; showPanel('player'); if (settings.autoFull && (table.checked || isTouch() || settings.split==='on') && (!running || running === chosen)) fs.enter(); if (running) { if (running !== chosen) { await saveSram(); location.search = '?rom=' + chosen; } else remember(running); return; } $('start-game').disabled=true; say('Game laden…'); const auto = await store.loadAuto(chosen); await engine.start({ container: $('screen'), rom: await store.getRomBytes(chosen), id: chosen, save: await store.loadSram(chosen), colors: settings.colors, rewind:prefs['history-mode'] }); $('rewind').hidden=!prefs['history-mode'];running = chosen;remember(running);if(view!=='player'||open)engine.setPaused(true); applyVolume(); engine.setFilter(settings.filter); if (auto) engine.loadState(auto); say(auto ? 'Je gaat verder waar je was.' : 'Veel plezier!'); render(); });
 $('fs-retry').onclick=$('restore-full').onclick=async()=>{const req=fs.enter();menu(false);await req;if(!fs.clean())say('Chrome houdt de balk zichtbaar. Kies Meer → App installeren.')};
 $('enter-play').onclick = () => fs.enter(); $('exit-play').onclick = () => fs.exit(); $('rotate').onclick = async () => { if (!await fs.rotate()) say('Gebruik de draaiknop van je telefoon.'); };

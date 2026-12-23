@@ -1,10 +1,10 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101d32"><title>PocketFold · Inloggen</title>
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101d32"><meta name="robots" content="noindex"><title>PocketFold · Inloggen</title>
 <style>*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#101d32;color:#fff;font:16px/1.5 system-ui;padding:20px}main{width:min(100%,360px)}img{width:65px;border-radius:12px}h1{font-size:36px;margin:12px 0 0;letter-spacing:-1.6px}p{color:#c1d2e7;margin:6px 0 20px}input,button{display:block;width:100%;font:inherit;border-radius:10px;padding:13px;margin:6px 0 18px;border:1px solid #596980;background:#1a2c46;color:white}button{background:#ffcf56;color:#101d32;border:0;font-weight:700;cursor:pointer}#error{color:#ffbcb4}a{color:inherit}[hidden]{display:none}.locale{display:flex;align-items:center;justify-content:center;gap:12px}.locale select{font:inherit;padding:8px;border-radius:8px;background:#fff;color:#10233a}body{grid-template-rows:1fr auto;padding-bottom:0}footer.fg-credits{max-width:640px}</style>
 <link rel="stylesheet" href="credits87.css"><link rel="stylesheet" href="pocket91.css"><script src="lang94.js"></script><script src="retire.js"></script><body class="auth"><main><img src="pocket-192.png" alt=""><h1 data-no-lang>PocketFold</h1><label class="locale">Taal <select data-locale><option value="nl">Nederlands</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select></label><p id="message">Toegang controleren…</p>
 <form hidden><label id="codebox">Installatiecode<input name="code" autocomplete="off"></label>
 <label>Wachtwoord<input name="password" type="password" autocomplete="current-password" maxlength="200" required></label>
 <label id="repeat">Herhaal wachtwoord<input name="repeatpw" type="password" autocomplete="new-password"></label>
-<button>Inloggen</button></form><p id="error" role="alert"></p></main><footer class="fg-credits">
+<button>Inloggen</button></form><p id="error" role="alert"></p><p><a href="index.php">Naar de site</a></p></main><footer class="fg-credits">
 <strong><img alt="" src="pocket-192.png">PocketFold</strong>
 <p>PocketFold gebruikt de mGBA-core via EmulatorJS en RetroArch. Ik heb geen van de emulatorcores zelf ontwikkeld. De rechten liggen bij de oorspronkelijke makers.</p>
 <details><summary>Credits en licenties</summary>
@@ -25,10 +25,10 @@ async function api(action,data){
  const d=await r.json();if(!r.ok)throw Error(d.error||'Verbinding mislukt.');return d
 }
 api('status').then(d=>{
- if(d.loggedIn)return location.replace('index.php');
+ if(d.loggedIn)return location.replace('admin/');
  setup=d.setup;f.code.value=code;document.querySelector('#codebox').hidden=!setup||!!code;document.querySelector('#repeat').hidden=!setup;
  f.repeatpw.required=setup;f.code.required=setup;f.password.autocomplete=setup?'new-password':'current-password';
- message.textContent=setup?'Kies een wachtwoord van minimaal 10 tekens.':'Log in om te spelen en je instellingen te beheren.';
+ message.textContent=setup?'Kies een wachtwoord van minimaal 10 tekens.':'Log in om PocketFold te beheren.';
  submit.textContent=setup?'Wachtwoord maken':'Inloggen';form.hidden=false
 }).catch(e=>message.textContent='Kan de server niet bereiken. '+e.message);
 form.onsubmit=async e=>{
@@ -37,7 +37,7 @@ form.onsubmit=async e=>{
  if(setup&&f.password.value!==f.repeatpw.value)throw Error('De wachtwoorden verschillen.');
  await api(setup?'setup':'login',{password:f.password.value,code:f.code.value});
  if(!(await api('status')).loggedIn)throw Error('Sta cookies toe en open de site via HTTPS.');
- location.replace('index.php'+location.search)
+ location.replace('admin/')
  }catch(e){if(setup)document.querySelector('#codebox').hidden=false;err.textContent=e.message}
  finally{submit.disabled=false}
 };

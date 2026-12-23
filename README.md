@@ -146,6 +146,10 @@ Found a bug or have an idea? [Open an issue](https://github.com/Farmeobaasje/Poc
 
 ## Credits and licenses
 
+PocketFold's own code is free software under the [GNU General Public License, version 3](LICENSE). You may use, change and share it, as long as versions you share stay under the same license.
+
+The license does not cover the game Star Chime, or the skin, mascot and console pictures in `site/foldgba-private/app-v8/src/pf123` and `docs/images`. All rights to those are reserved. Parts by others keep their own licenses.
+
 PocketFold is built on the work of the EmulatorJS, RetroArch, mGBA, FCEUmm, Snes9x, melonDS, DeSmuME, PPSSPP, Azahar and Vita3K developers. Their licenses are in [THIRD_PARTY.md](THIRD_PARTY.md). Snes9x may only be used non-commercially.
 
 PocketFold is not affiliated with Nintendo, Sony or other rights holders. All names belong to their owners.

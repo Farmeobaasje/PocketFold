@@ -22,6 +22,8 @@ Good to know:
 - Texts in the app exist in four languages. If you cannot translate a new text, say so in the pull request.
 - Emulator cores do not belong in the repository. See [Emulator cores](engines/README.md).
 
+By sending a change you agree that it is published under the [license of PocketFold](LICENSE).
+
 ## Share a skin
 
 Follow [Make a skin](docs/skins.md). Only send artwork you made yourself, without characters or logos that belong to others.

@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as tmp:
         (work / 'extra' / name).parent.mkdir(parents=True, exist_ok=True); shutil.copy(source, work / 'extra' / name)
     if 'missing' in subprocess.run([sys.executable, 'build/build.py'], cwd=work, check=True, capture_output=True, text=True).stdout: sys.exit('Emulator files are missing')
     licenses = work / 'licenses'; shutil.copytree(root / 'licenses', licenses)
-    shutil.copy(root / 'THIRD_PARTY.md', licenses); shutil.copy(root / 'engines/README.md', licenses / 'EMULATOR-SOURCES.md')
+    shutil.copy(root / 'LICENSE', licenses / 'POCKETFOLD-LICENSE.txt'); shutil.copy(root / 'THIRD_PARTY.md', licenses); shutil.copy(root / 'engines/README.md', licenses / 'EMULATOR-SOURCES.md')
 
     web = Path(tmp) / 'PocketFold-Website'; shutil.copytree(work / 'dist', web); shutil.copytree(licenses, web / 'licenses')
     shutil.copy(here / 'READ ME website.txt', web / 'READ ME.txt')

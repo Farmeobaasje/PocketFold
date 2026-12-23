@@ -1,0 +1,39 @@
+/* GBA */
+#workspace #shelf #gba-banner{
+  display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:center;
+  gap:20px;position:relative;overflow:hidden;padding:clamp(24px,4vw,36px);
+  margin:0 0 30px;border-radius:22px;border:1px solid #aa86fa3d;
+  background:radial-gradient(ellipse at 86% 20%,#593c916e,transparent 65%),linear-gradient(115deg,#231a42,#191628);
+  color:#f5f4ff;font:15px/1.5 system-ui,sans-serif;
+}
+#gba-banner .gba-label{font:750 11px/1.4 system-ui;letter-spacing:1.55px;color:#b9a2ff;text-transform:uppercase}
+#workspace #shelf #gba-banner .gba-title{margin:5px 0 7px;font:730 clamp(42px,5vw,56px)/1.13 system-ui;letter-spacing:-.055em;color:#f5f4ff}
+#gba-banner .gba-machine{display:block;width:100%;height:auto;transform:rotate(-6deg);filter:drop-shadow(0 15px 9px #08032088);overflow:visible}
+#workspace #shelf #gba-banner #featured{display:flex;flex-flow:column;align-items:flex-start;gap:14px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+#gba-banner #featured::before,#gba-banner #preview-art,#gba-banner #backdrop,#gba-banner #continue,#gba-banner #featured:not([hidden])+.gba-empty{display:none}
+#gba-banner .hero-meta{max-width:100%}
+#workspace #shelf #gba-banner #featured-name,#gba-banner .gba-empty{
+ margin:0;color:#e5defc;font:500 15px/1.4 system-ui;letter-spacing:0;overflow-wrap:anywhere;max-width:41ch
+}
+#workspace #shelf #gba-banner #featured-name{-webkit-line-clamp:2}
+#workspace #shelf #gba-banner #played{font:12px/1.45 system-ui;color:#b9b0d1;margin:4px 0 0}
+#workspace #shelf #gba-banner #play-now{display:inline-flex;gap:8px;align-items:center;padding:10px 17px;font:650 14px/1.4 system-ui;color:white;background:linear-gradient(105deg,#7c47e4,#6134c6);border:1px solid #a983ff99;box-shadow:0 3px 14px #15062d40;border-radius:12px;min-height:42px}
+#workspace #shelf #gba-banner #play-now:hover{border-color:#d6c6ff;filter:brightness(1.12)}
+#workspace #shelf #gba-banner #play-now:focus-visible{outline:2px solid #dacaff;outline-offset:3px}
+#gba-banner .gba-empty span{display:none}
+html:lang(nl) #gba-banner .gba-empty [lang=nl],html:lang(en) #gba-banner .gba-empty [lang=en],html:lang(es) #gba-banner .gba-empty [lang=es],html:lang(de) #gba-banner .gba-empty [lang=de]{display:inline}
+@media(max-width:600px){
+ #workspace #shelf #gba-banner{grid-template-columns:minmax(0,1fr) 41%;gap:10px;padding:22px 18px;margin-bottom:20px;border-radius:17px}
+ #gba-banner .gba-label{font-size:9px;letter-spacing:1px}
+ #workspace #shelf #gba-banner #featured-name,#gba-banner .gba-empty{font-size:13px}
+ #workspace #shelf #gba-banner #played{font-size:11px}
+ #workspace #shelf #gba-banner #play-now{font-size:13px;padding:9px 13px}
+}
+@media(max-width:420px){
+ #workspace #shelf #gba-banner{display:block;padding:21px 17px}
+ #gba-banner .gba-machine{position:absolute;width:40%;right:5%;top:20px}
+ #workspace #shelf #gba-banner .gba-title{margin:4px 0 17px;font-size:38px}
+ #gba-banner .gba-empty{padding-right:8px}
+ #workspace #shelf #gba-banner #featured{gap:10px}
+ #workspace #shelf #gba-banner #played{display:none}
+}

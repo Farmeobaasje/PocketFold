@@ -1,0 +1,10 @@
+# Your own additions: emulator cores and artwork (see engines/README.md)
+/extra/
+# Output of build/build.py
+/dist/
+# Secrets and server data never belong in git
+state.json
+state.lock
+setup-code.txt
+skin-????????????????????????
+.env

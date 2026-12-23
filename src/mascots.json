@@ -1,0 +1,5 @@
+[
+ {"id": "pocket", "name": "Cyber Striker", "files": "pf-", "monster": true},
+ {"id": "skyrider", "name": "Skyrider & Solwing", "files": "skyrider-", "monster": false},
+ {"id": "solwing", "name": "Solwing", "files": "solwing-", "monster": false}
+]

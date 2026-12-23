@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin</title><link rel="icon" href="pocket-192.png"><link rel="stylesheet" href="api.php?route=file&amp;name=src/tokens.css"><link rel="stylesheet" href="api.php?route=file&amp;name=src/page.css"><link rel="stylesheet" href="api.php?route=file&amp;name=src/admin.css">
+<link rel="stylesheet" href="api.php?route=file&amp;name=src/v8.css"><link rel="stylesheet" href="credits87.css"><link rel="stylesheet" href="pocket91.css"><link rel="stylesheet" href="upload92.css"><script src="lang94.js"></script><script src="retire.js"></script></head>
+<body class="admin">
+<header><h1>PocketFold</h1><p><a href="index.php">Naar de site</a></p></header>
+<main><label class="locale">Taal <select data-locale><option value="nl">Nederlands</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select></label>
+<p id="status" role="status"></p>
+<section id="setup" hidden><h2>Wachtwoord maken</h2><p>Dit doe je één keer. De installatiecode staat in de privémap op de server.</p>
+  <form><label>Installatiecode<input name="code" autocomplete="off" required></label>
+  <label>Nieuw wachtwoord (minstens 10 tekens)<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="200" required></label>
+  <label>Herhaal wachtwoord<input name="again" type="password" autocomplete="new-password" required></label><button class="primary">Maken</button></form></section>
+<section id="login" hidden><h2>Inloggen</h2>
+  <form><label>Wachtwoord<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Inloggen</button></form></section>
+<div id="panel" hidden>
+  <section><details name="admin-group"><summary>Site</summary><form id="site-form"><label>Naam<input name="title" maxlength="24" required></label><label>Ondertitel<input name="tagline" maxlength="80" required></label>
+    <h3>Standaard voor nieuwe spelers</h3>
+    <label>Skin<select name="skin"></select></label><img id="chosen-skin" alt="" style="display:block;width:140px;max-width:100%;margin:auto">
+    <label>Beeld<select name="filter"><option value="crisp">Scherp</option><option value="lcd">Lcd-raster</option><option value="crt">Oude tv</option><option value="smooth">Glad</option></select></label>
+    <label>Trillen<select name="haptics"><option value="off">Uit</option><option value="light">Licht</option><option value="medium">Middel</option><option value="strong">Sterk</option></select></label>
+    <label>Knopgrootte<select name="buttonSize"><option>S</option><option>M</option><option>L</option></select></label>
+    <label class="check"><input name="colors" type="checkbox"> Originele kleuren</label><button class="primary">Opslaan</button></form></details></section>
+  <section><details name="admin-group"><summary>Eigen skin</summary><div id="skin-preview"><img alt="Huidige skin"></div><details class="uploader" id="su-panel">
+<summary>Skin uploaden</summary>
+<div class="su-body">
+<p><strong>PNG · JPG · WebP</strong> · <span>Maximaal 4 MB</span></p>
+<p>De tien originele skins van 951 × 1056 px staan al in de galerij. Als je zo’n bestand kiest, selecteert PocketFold de bijbehorende skin.</p><p><strong>Eigen skin</strong></p><p>Gebruik 900 × 926 of 1800 × 1852 px.</p>
+<p>Eén afbeelding met bovenaan het spel en onderaan de bediening. Plaats het midden van het scharnier op 459 px, of 918 px bij dubbele resolutie.</p>
+<p>Kies Breed voor een breed scherm of Klassiek voor een smaller scherm in het midden.</p>
+<div class="row"><button id="su-choose" type="button">Afbeelding kiezen</button><input id="su-file" type="file" hidden accept="image/png,image/jpeg,image/webp,.jpg,.jpeg,.png,.webp"><button id="su-cancel" type="button">Annuleren</button></div>
+<div role="status" aria-live="polite"><b id="su-size"></b> <span id="su-msg"></span></div>
+<div id="su-review" hidden>
+ <div class="su-preview"><img id="su-image" alt="Eigen skin"><span id="su-frame"></span><i></i></div>
+ <div class="su-right">
+ <label>Speelvak <select id="su-mode"><option value="wide">Breed · 855 × 356</option><option value="classic">Klassiek · 441 × 331</option></select></label>
+ <p>Het paarse kader toont het speelvak. De gele lijn hoort midden op het scharnier. Bij dubbele resolutie verdubbelen de maten.</p>
+ <p>De hulplijnen staan alleen in het voorbeeld.</p>
+ <p>De site bewaart één eigen skin voor alle gebruikers. Vervangen verandert die skin voor iedereen.</p>
+ <label class="su-default"><input type="checkbox" id="su-default" checked> Als standaard voor nieuwe spelers instellen</label>
+ <button type="button" disabled id="su-save">Uploaden als standaard</button>
+ </div>
+</div></div></details>
+<button id="skin-reset" hidden>Eigen skin weghalen</button></details></section>
+  <section><details name="admin-group"><summary>Wachtwoord wijzigen</summary><form id="password-form"><label>Huidig wachtwoord<input name="current" type="password" autocomplete="current-password" required></label><label>Nieuw wachtwoord<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="200" required></label><label>Herhaal nieuw wachtwoord<input name="again" type="password" autocomplete="new-password" required></label><button>Wijzigen</button></form></details></section>
+  <button id="logout">Uitloggen</button>
+</div>
+</main><footer class="fg-credits">
+<strong><img alt="" src="pocket-192.png">PocketFold</strong>
+<p>PocketFold gebruikt de mGBA-core via EmulatorJS en RetroArch. Ik heb geen van de emulatorcores zelf ontwikkeld. De rechten liggen bij de oorspronkelijke makers.</p>
+<details><summary>Credits en licenties</summary>
+<ul>
+<li><b>mGBA</b> · <span>Emulatorcore</span><br><a href="https://github.com/mgba-emu/mgba">mGBA</a> · <a href="https://github.com/EmulatorJS/mgba">EmulatorJS/mGBA</a> · <a href="mgba-MPL-2.0.txt">MPL 2.0</a></li>
+<li><b>EmulatorJS 4.2.3</b> · <span>Webinterface voor emulatie</span><br><a href="https://github.com/EmulatorJS/EmulatorJS">EmulatorJS</a> · <a href="EmulatorJS-GPL-3.0.txt">GPL 3.0</a></li>
+<li><b>RetroArch / libretro</b> · <span>Emulatie en beeldfilters</span><br><a href="https://github.com/libretro/RetroArch">RetroArch</a> · <a href="https://github.com/libretro/RetroArch/blob/master/COPYING">GPL 3.0</a> · <a href="https://github.com/libretro/glsl-shaders">GLSL Shaders</a></li>
+<li><b>Press Start 2P &amp; VT323</b> · <span>Lettertypen</span><br>© 2012 The Press Start 2P Project Authors · © 2011 The VT323 Project Authors · <a href="font-licenses.txt">SIL OFL 1.1</a></li>
+<li><b>EmulatorJS</b> · <span>Extra onderdelen</span><br><a href="https://github.com/ethanaobrien/Gamepad">Gamepad · Ethan O’Brien</a> · <a href="https://fontawesome.com/license/free">Font Awesome Free 6.5.1 · © 2023 Fonticons, Inc.</a></li>
+<li><a href="https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance" target="_blank" rel="noopener noreferrer">Libretro Thumbnails</a> · <a href="https://github.com/libretro/libretro-database">Libretro Database / No-Intro</a> · <a href="lucide.txt">Lucide</a></li></ul></details></footer>
+<script src="boot.js" data-entry="admin"></script>
+</body></html>

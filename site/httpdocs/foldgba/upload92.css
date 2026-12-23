@@ -1,0 +1,28 @@
+#workspace #skin-shop .uploader,body.admin #panel .uploader{margin:12px 0 18px;border:1px solid #aa96ff45;border-radius:12px;background:#121928;overflow:hidden}
+#workspace #skin-shop .uploader summary,body.admin #panel .uploader summary{padding:13px 15px;background:#7255d42b;color:#e3ddff;cursor:pointer;font:600 15px/1.35 system-ui;min-height:46px;margin:0}
+.uploader .su-body{padding:14px}
+.uploader .su-body p{margin:0 0 9px;color:#bfcbdf;font:14px/1.5 system-ui}
+.uploader strong{color:#fff}
+.uploader [role=status]{font-size:14px;overflow-wrap:anywhere;line-height:1.55}
+.uploader .row{margin-top:14px}
+.uploader .row+[role=status]:has(#su-msg:not(:empty)){padding:10px 0}
+#su-msg{color:#ffb5a7}
+#su-msg[data-ok=true]{color:#87e8cb}
+#su-review:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;gap:14px}
+.su-preview{width:100%;max-width:380px;position:relative;margin:0 auto}
+.su-preview img{display:block;width:100%;aspect-ratio:900/926;border-radius:8px}
+.su-preview span,.su-preview i{position:absolute;pointer-events:none}
+.su-preview span{background:#a782ff2a;border:2px solid #c9abff;box-shadow:0 0 0 1px #301962}
+.su-preview i{left:0;right:0;top:49.56803456%;border-top:2px dashed #ffdc65;filter:drop-shadow(0 1px 1px #111);transform:translateY(-1px)}
+.uploader label{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px}
+.uploader label.su-default{display:grid;grid-template-columns:auto 1fr}
+.uploader input[type=checkbox]{width:22px;height:22px;accent-color:#966aff}
+#workspace #skin-shop .uploader :is(button,select),body.admin #panel .uploader :is(button,select){min-height:44px;font:550 15px system-ui;max-width:100%;white-space:normal}
+#workspace #skin-shop .uploader #su-choose,body.admin #panel .uploader #su-choose{background:#6041bf}
+#workspace #skin-shop .uploader #su-save,body.admin #panel .uploader #su-save{background:#8955ed;color:white;width:100%}
+#su-save:disabled{opacity:.5}
+.admin #skin-preview{max-width:180px}
+.admin .uploader .su-default{display:none}
+#sheet #su-review:not([hidden]){grid-template-columns:1fr}
+#sheet .su-preview{max-width:220px}
+@media(max-width:620px){#su-review:not([hidden]){grid-template-columns:1fr}.uploader .su-body{padding:10px}.uploader .row{gap:7px}.su-preview{max-width:275px}.uploader .row button{flex:1 1 124px}}

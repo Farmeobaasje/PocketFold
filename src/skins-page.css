@@ -1,0 +1,13 @@
+html.pf110 body #skin-shop .pf119-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+html.pf110 body #skin-shop .pf119-chips button{min-width:58px;min-height:44px;padding:0 14px;border:1px solid #243241!important;border-radius:12px!important;background:#0a1016!important;color:#b8c5d2!important;font:600 14px/1 system-ui,sans-serif;box-shadow:none!important}
+html.pf110 body #skin-shop .pf119-chips button[aria-selected=true]{border-color:#2ee7ff!important;background:#2ee7ff1f!important;color:#e9fdff!important}
+html.pf110 body #skin-shop .pf119-chips button[hidden],html.pf110 body #skin-shop .pf119-skins[hidden]{display:none!important}
+html.pf110 body #skin-shop .pf119-skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+html.pf110 body #skin-shop .pf119-skins button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-width:0;height:auto;padding:8px 8px 10px;border:1px solid #243241!important;border-radius:14px!important;background:#0f161d!important;color:#e6eef5!important;font:600 13px/1.3 system-ui,sans-serif;text-align:center;box-shadow:none!important}
+html.pf110 body #skin-shop .pf119-skins img{display:block;width:100%;height:auto;aspect-ratio:360/370;object-fit:cover;border-radius:9px}
+html.pf110 body #skin-shop .pf119-skins small{visibility:hidden;font-size:12px;font-weight:600;color:#2ee7ff}
+html.pf110 body #skin-shop .pf119-skins button[aria-checked=true]{border-color:#2ee7ff!important;background:#2ee7ff14!important;box-shadow:0 0 16px #2ee7ff2e!important}
+html.pf110 body #skin-shop .pf119-skins button[aria-checked=true] small{visibility:visible}
+html.pf110 body #skin-shop :is(.pf119-chips,.pf119-skins) button:focus-visible{outline:2px solid #2ee7ff;outline-offset:2px}
+@media(max-width:480px){html.pf110 body #skin-shop .pf119-skins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.pf110 body #skin-shop :is(.pf119-chips,.pf119-skins){padding:0!important;border:0!important;background:none!important;box-shadow:none!important}

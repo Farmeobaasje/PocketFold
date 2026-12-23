@@ -1,0 +1,7 @@
+:root {
+  --page: #f4f4f6; --card: #ffffff; --ink: #1d1d22; --muted: #55555f; --line: #c9c9d2;
+  --accent: #534ab7; --on-accent: #ffffff; --danger: #a32d2d;
+  --stage: #111111; --pad: #2c2c2c; --key: #5e5e5e; --on-dark: #efefef;
+  --focus: #d85a30; --radius: 10px; --touch: 48px;
+  --font: system-ui, "Segoe UI", Roboto, sans-serif;
+}

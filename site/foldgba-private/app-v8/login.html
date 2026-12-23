@@ -1,0 +1,44 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101d32"><title>PocketFold · Inloggen</title>
+<style>*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#101d32;color:#fff;font:16px/1.5 system-ui;padding:20px}main{width:min(100%,360px)}img{width:65px;border-radius:12px}h1{font-size:36px;margin:12px 0 0;letter-spacing:-1.6px}p{color:#c1d2e7;margin:6px 0 20px}input,button{display:block;width:100%;font:inherit;border-radius:10px;padding:13px;margin:6px 0 18px;border:1px solid #596980;background:#1a2c46;color:white}button{background:#ffcf56;color:#101d32;border:0;font-weight:700;cursor:pointer}#error{color:#ffbcb4}a{color:inherit}[hidden]{display:none}.locale{display:flex;align-items:center;justify-content:center;gap:12px}.locale select{font:inherit;padding:8px;border-radius:8px;background:#fff;color:#10233a}body{grid-template-rows:1fr auto;padding-bottom:0}footer.fg-credits{max-width:640px}</style>
+<link rel="stylesheet" href="credits87.css"><link rel="stylesheet" href="pocket91.css"><script src="lang94.js"></script><script src="retire.js"></script><body class="auth"><main><img src="pocket-192.png" alt=""><h1 data-no-lang>PocketFold</h1><label class="locale">Taal <select data-locale><option value="nl">Nederlands</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select></label><p id="message">Toegang controleren…</p>
+<form hidden><label id="codebox">Installatiecode<input name="code" autocomplete="off"></label>
+<label>Wachtwoord<input name="password" type="password" autocomplete="current-password" maxlength="200" required></label>
+<label id="repeat">Herhaal wachtwoord<input name="repeatpw" type="password" autocomplete="new-password"></label>
+<button>Inloggen</button></form><p id="error" role="alert"></p></main><footer class="fg-credits">
+<strong><img alt="" src="pocket-192.png">PocketFold</strong>
+<p>PocketFold gebruikt de mGBA-core via EmulatorJS en RetroArch. Ik heb geen van de emulatorcores zelf ontwikkeld. De rechten liggen bij de oorspronkelijke makers.</p>
+<details><summary>Credits en licenties</summary>
+<ul>
+<li><b>mGBA</b> · <span>Emulatorcore</span><br><a href="https://github.com/mgba-emu/mgba">mGBA</a> · <a href="https://github.com/EmulatorJS/mgba">EmulatorJS/mGBA</a> · <a href="mgba-MPL-2.0.txt">MPL 2.0</a></li>
+<li><b>EmulatorJS 4.2.3</b> · <span>Webinterface voor emulatie</span><br><a href="https://github.com/EmulatorJS/EmulatorJS">EmulatorJS</a> · <a href="EmulatorJS-GPL-3.0.txt">GPL 3.0</a></li>
+<li><b>RetroArch / libretro</b> · <span>Emulatie en beeldfilters</span><br><a href="https://github.com/libretro/RetroArch">RetroArch</a> · <a href="https://github.com/libretro/RetroArch/blob/master/COPYING">GPL 3.0</a> · <a href="https://github.com/libretro/glsl-shaders">GLSL Shaders</a></li>
+<li><b>Press Start 2P &amp; VT323</b> · <span>Lettertypen</span><br>© 2012 The Press Start 2P Project Authors · © 2011 The VT323 Project Authors · <a href="font-licenses.txt">SIL OFL 1.1</a></li>
+<li><b>EmulatorJS</b> · <span>Extra onderdelen</span><br><a href="https://github.com/ethanaobrien/Gamepad">Gamepad · Ethan O’Brien</a> · <a href="https://fontawesome.com/license/free">Font Awesome Free 6.5.1 · © 2023 Fonticons, Inc.</a></li>
+<li><a href="https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance" target="_blank" rel="noopener noreferrer">Libretro Thumbnails</a> · <a href="https://github.com/libretro/libretro-database">Libretro Database / No-Intro</a> · <a href="lucide.txt">Lucide</a></li></ul></details></footer>
+
+<script>
+const form=document.querySelector('form'),f=form.elements,err=document.querySelector('#error'),message=document.querySelector('#message'),submit=form.querySelector('button');
+const code=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);
+let setup=false;
+async function api(action,data){
+ const r=await fetch('api.php?route=admin/'+action,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'});
+ const d=await r.json();if(!r.ok)throw Error(d.error||'Verbinding mislukt.');return d
+}
+api('status').then(d=>{
+ if(d.loggedIn)return location.replace('index.php');
+ setup=d.setup;f.code.value=code;document.querySelector('#codebox').hidden=!setup||!!code;document.querySelector('#repeat').hidden=!setup;
+ f.repeatpw.required=setup;f.code.required=setup;f.password.autocomplete=setup?'new-password':'current-password';
+ message.textContent=setup?'Kies een wachtwoord van minimaal 10 tekens.':'Log in om te spelen en je instellingen te beheren.';
+ submit.textContent=setup?'Wachtwoord maken':'Inloggen';form.hidden=false
+}).catch(e=>message.textContent='Kan de server niet bereiken. '+e.message);
+form.onsubmit=async e=>{
+ e.preventDefault();err.textContent='';submit.disabled=true;
+ try{
+ if(setup&&f.password.value!==f.repeatpw.value)throw Error('De wachtwoorden verschillen.');
+ await api(setup?'setup':'login',{password:f.password.value,code:f.code.value});
+ if(!(await api('status')).loggedIn)throw Error('Sta cookies toe en open de site via HTTPS.');
+ location.replace('index.php'+location.search)
+ }catch(e){if(setup)document.querySelector('#codebox').hidden=false;err.textContent=e.message}
+ finally{submit.disabled=false}
+};
+</script></body></html>

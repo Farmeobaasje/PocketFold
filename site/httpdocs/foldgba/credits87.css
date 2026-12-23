@@ -1,0 +1,9 @@
+footer.fg-credits{box-sizing:border-box;width:min(100%,1080px);margin:18px auto 0;padding:20px clamp(14px,4vw,36px) 24px;color:#d9e7f7;background:#10233a;border-top:2px solid #ffcf56;font:14px/1.55 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
+.fg-credits strong{color:#ffcf56;font-size:17px}
+.fg-credits p{max-width:72ch;margin:6px auto 10px;color:inherit}
+.fg-credits details{background:transparent;margin:0 auto;max-width:76ch;color:inherit;border:0}
+.fg-credits summary{padding:10px;background:transparent;cursor:pointer;color:#fff;font:600 15px/1.5 system-ui}
+.fg-credits ul{list-style:none;padding:0;margin:0;text-align:left}
+.fg-credits li{padding:12px 0;border-top:1px solid #435574}
+.fg-credits a{display:inline;padding:0;background:transparent;color:#9be2fc;text-underline-offset:3px;text-decoration:underline}
+.fg-credits a:focus-visible,.fg-credits summary:focus-visible{outline:2px solid #ffcf56}

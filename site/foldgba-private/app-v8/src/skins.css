@@ -1,0 +1,29 @@
+/* --btn knop, --rim rand, --dp d-pad */
+#play-root{--btn:#0b4259;--rim:#8fdcf5;--dp:#0b4259;--base:#42b6db}
+#play-root[data-skin=purple]{--btn:#1d1533;--rim:#b3a2ee;--dp:#a797e0;--base:#433b62}
+#play-root[data-skin=red]{--btn:#470c12;--rim:#ffb9bd;--dp:#3b080d;--base:#a03038}
+#play-root[data-skin=white]{--btn:#2b2f36;--rim:#8c929b;--dp:#2b2f36;--base:#e6e7e8}
+#play-root[data-skin=black]{--btn:#111213;--rim:#9ba0a3;--dp:#8b9093;--base:#333535}
+#play-root[data-skin=chibi]{--btn:#190c0ddd;--rim:#ff6a6f;--dp:#ff5a60;--base:#2b2c2c}
+#play-root[data-skin=anime]{--btn:#170b28dd;--rim:#bd8cff;--dp:#b076ff;--base:#2b2c2c}
+#play-root[data-skin=custom]{--btn:#101114dd;--rim:#fff;--dp:#101114;--base:#222}
+#play-root[data-layout=fold]{background:var(--base)}
+#play-root[data-layout=fold] #controller button,#play-root[data-layout=fold] :is(#fab,#fab-fast){background:var(--btn)!important;color:#fff!important;border:2px solid var(--rim)}
+#play-root[data-layout=fold] #dpad{background:var(--dp)}
+#play-root[data-layout=fold] #controller button.down{background:#fff!important;color:#111!important}
+#skins{border:0;margin:0;padding:0;min-width:0}#skins h3{font:400 24px/1.2 var(--body);margin:20px 0 12px;border-bottom:2px dashed var(--shade)}#skins h3:first-child{margin-top:0}.skin-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+#skins label{position:relative;display:block;border:var(--px) solid var(--ink);background:#fff;cursor:pointer;text-align:center}
+#skins img{display:block;width:100%;height:auto}#skins span{display:block;padding:8px 4px}
+#skins input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#skins label:has(:checked){background:var(--sun);outline:var(--px) solid var(--red)}#skins label:has(:focus-visible){outline:var(--px) solid var(--focus);outline-offset:4px}
+/* Groot scherm */
+#play-root[data-skin=chibired]{--btn:#260608e6;--rim:#ffc4c6;--dp:#2a0608;--base:#c9222b}
+#play-root[data-skin=cosmic]{--btn:#0c1030dd;--rim:#9fb4ff;--dp:#8f9dff;--base:#20264d}
+#play-root[data-skin=dark]{--btn:#150a22dd;--rim:#bd8cff;--dp:#a974f5;--base:#2b2c2c}
+#play-root[data-skin=umbreon]{--btn:#0f1830dd;--rim:#e8d19a;--dp:#e8d19a;--base:#2b3555}
+#play-root[data-skin=venusaur]{--btn:#0f2a1edd;--rim:#e3cf94;--dp:#123324;--base:#2f5544}
+#play-root[data-skin=charizap]{--btn:#1c0d06dd;--rim:#ffab4d;--dp:#ffa23d;--base:#2b2c2c}
+#play-root[data-skin=gengar]{--btn:#160a22dd;--rim:#9be84f;--dp:#b46cff;--base:#2b2c2c}
+#play-root[data-skin=mewtodragonite]{--btn:#15101cdd;--rim:#dcbd82;--dp:#dcbd82;--base:#2b2c2c}
+#play-root[data-skin=dragonball]{--btn:#0d1a3ae6;--rim:#ffd166;--dp:#0d1a3a;--base:#dd5a22}
+#play-root[data-skin=naruto]{--btn:#170f0add;--rim:#ff9a3d;--dp:#ff8a2b;--base:#2b2c2c}

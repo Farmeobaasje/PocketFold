@@ -1,0 +1,67 @@
+{
+ "base": {
+  "all": {"split": 1172, "screen": [71, 91, 1918, 910], "dpad": [283, 1484, 152], "select": [813, 1949, 130, 54], "start": [1177, 1949, 130, 54], "menu": [1770, 1868], "fast": [1884, 1868]},
+  "gb": {"b": [1616, 1485, 62], "a": [1738, 1359, 62]},
+  "gbc": {"b": [1616, 1485, 62], "a": [1738, 1359, 62]},
+  "nes": {"b": [1616, 1485, 78], "a": [1798, 1485, 78]},
+  "snes": {"x": [1702, 1386, 54], "y": [1594, 1484, 54], "a": [1810, 1484, 54], "b": [1702, 1586, 54], "dpad": [283, 1484, 146], "l": [384, 1102, 330, 124], "r": [1606, 1102, 330, 124]}
+ },
+ "skins": {
+  "gb": [
+   {"id": "dmg", "file": "gboldskool.png", "name": "Game Boy · DMG-01", "glow": "#ff7ab8", "bg": "#1b1b1f", "screen": [71, 119, 1918, 910], "dpad": [283, 1484, 145]},
+   {"id": "firered", "file": "Firered.png", "name": "Pokémon · Fire Red", "glow": "#ffb347", "bg": "#1c0c0a", "dpad": [283, 1484, 160], "a": [1738, 1359, 70], "b": [1616, 1485, 70]},
+   {"id": "oceanblue", "file": "oceanblue.png", "name": "Pokémon · Ocean Blue", "glow": "#7fe3ff", "bg": "#0a1826", "wide": [256, 91, 1733, 910], "dpad": [283, 1484, 166], "a": [1738, 1359, 77], "b": [1616, 1485, 77]},
+   {"id": "pikachu", "file": "pikachu.png", "name": "Pokémon · Pikachu", "glow": "#ffe45c", "bg": "#1d1606", "dpad": [283, 1484, 157], "menu": [1770, 1906], "fast": [1884, 1906]},
+   {"id": "rocket", "file": "rocket.png", "name": "Pokémon · Team Rocket", "glow": "#ff5a5a", "bg": "#141216", "dpad": [283, 1484, 168], "a": [1738, 1359, 70], "b": [1616, 1485, 70]},
+   {"id": "donkeykong", "file": "donkey kong.png", "name": "Donkey Kong · 1994", "glow": "#ffcf4d", "bg": "#160d0c", "a": [1738, 1359, 77], "b": [1616, 1485, 77]},
+   {"id": "icarus", "file": "icarus.png", "name": "Kid Icarus · Angel Land", "glow": "#7fdcff", "bg": "#1a1813"}
+  ],
+  "gbc": [
+   {"id": "atomic", "file": "atomic.png", "name": "Game Boy Color · Atomic Purple", "glow": "#d9a8ff", "bg": "#17121d", "a": [1738, 1359, 66], "b": [1616, 1485, 66]},
+   {"id": "grape", "file": "grape.png", "name": "Game Boy Color · Grape", "glow": "#b3a6ff", "bg": "#131126"},
+   {"id": "berry", "file": "pink.png", "name": "Game Boy Color · Berry", "glow": "#ff9ac0", "bg": "#220914", "dpad": [283, 1484, 157]},
+   {"id": "teal", "file": "teal.png", "name": "Game Boy Color · Teal", "glow": "#7ff3ff", "bg": "#062024", "dpad": [283, 1484, 143], "a": [1738, 1359, 53], "b": [1616, 1485, 53]},
+   {"id": "kiwi", "file": "kiwi.png", "name": "Game Boy Color · Kiwi", "glow": "#e2ff7a", "bg": "#131c06", "dpad": [283, 1484, 157]},
+   {"id": "dandelion", "file": "dandelion.png", "name": "Game Boy Color · Dandelion", "glow": "#fff08a", "bg": "#1f1704", "dpad": [283, 1484, 157]},
+   {"id": "crystal", "file": "Crystal Edition.png", "name": "Pokémon · Crystal", "glow": "#9ff4ff", "bg": "#0b1a20", "a": [1738, 1359, 68], "b": [1616, 1485, 68]},
+   {"id": "megaman", "file": "megaman.png", "name": "Mega Man · Xtreme", "glow": "#5ff0ff", "bg": "#0a1422", "dpad": [283, 1484, 157], "a": [1738, 1359, 70], "b": [1616, 1485, 70]},
+   {"id": "rayman", "file": "rayman.png", "name": "Rayman · Magic Forest", "glow": "#ffd98a", "bg": "#0b1812", "a": [1738, 1359, 66], "b": [1616, 1485, 66]}
+  ],
+  "nes": [
+   {"id": "nes85", "file": "nesoldskool.png", "name": "NES · 1985", "glow": "#ff7a6b", "bg": "#151618", "screen": [71, 119, 1918, 910], "dpad": [283, 1484, 163], "b": [1587, 1485, 64], "a": [1786, 1485, 64], "select": [870, 1658, 160, 64], "start": [1117, 1658, 160, 64], "menu": [1716, 1946], "fast": [1836, 1946]},
+   {"id": "smb3", "file": "Raccoon.png", "name": "Super Mario Bros. 3 · Raccoon", "glow": "#ffe066", "bg": "#1c1404", "screen": [295, 184, 1695, 910], "dpad": [283, 1484, 166]},
+   {"id": "zelda", "file": "zelda.png", "name": "The Legend of Zelda · Golden Cartridge", "glow": "#ffe08a", "bg": "#1a1408", "dpad": [283, 1484, 175]},
+   {"id": "tmnt", "file": "tmnt.png", "name": "TMNT · Sewer", "glow": "#9dff6a", "bg": "#0d150e", "dpad": [283, 1484, 172]}
+  ],
+  "snes": [
+   {"id": "smw", "file": "smw.png", "name": "Super Mario World · Dinosaur Land", "glow": "#ffe45c", "bg": "#17181c", "screen": [71, 207, 1918, 909], "half": 400, "wide": [71, 260, 1918, 909]},
+   {"id": "dkc", "file": "donkeykong.png", "name": "Donkey Kong Country · Jungle Fever", "glow": "#ffd27a", "bg": "#170e08", "screen": [436, 207, 1553, 909]},
+   {"id": "yoshi", "file": "yoshi.png", "name": "Yoshi's Island · Crayon", "glow": "#a8ffb0", "bg": "#121a12", "half": 520, "wide": [98, 101, 1916, 909]}
+  ]
+ } ,"portret": {
+  "maten": {
+   "alle": {"w": 1530, "h": 2720, "scherm": [32, 89, 1492, 1146], "rails": [200, 1040], "scharnier": 1250, "menu": [556, 1361, 180, 131], "fast": [974, 1361, 180, 131], "k": [1, 1, 1.12, 1.2]},
+   "gba": {"k": [1, 1.125, 1.2, 1.2], "open": 1300, "dpad": [320, 1990, 485, 428], "a": [1341, 1924, 223, 199], "b": [1096, 2100, 223, 199], "l": [245, 1360, 334, 131], "r": [1285, 1360, 334, 131], "select": [600, 2513, 289, 133], "start": [930, 2513, 289, 133]},
+   "gb": {"open": 1314, "dpad": [318, 1990, 417, 428], "a": [1341, 1924, 198, 199], "b": [1097, 2096, 198, 199], "select": [615, 2509, 190, 76], "start": [915, 2509, 190, 76]},
+   "nes": {"open": 1300, "dpad": [319, 1990, 428, 428], "b": [1080, 1990, 168, 167], "a": [1340, 1990, 168, 167], "select": [626, 2513, 180, 76], "start": [904, 2513, 180, 76]},
+   "snes": {"open": 1240, "dpad": [320, 1988, 384, 384], "x": [1212, 1852, 147, 147], "y": [1075, 1988, 147, 147], "a": [1352, 1988, 147, 147], "b": [1212, 2125, 147, 147], "l": [245, 1360, 334, 131], "r": [1285, 1360, 334, 131], "select": [640, 2510, 192, 70], "start": [891, 2510, 192, 70], "schuin": -36},
+   "nds": {"open": 1120, "dpad": [178, 1882, 234, 311], "x": [1352, 1744, 89, 121], "y": [1270, 1869, 89, 121], "a": [1437, 1869, 89, 121], "b": [1352, 1994, 89, 121], "l": [184, 1360, 327, 131], "r": [1345, 1360, 327, 131], "select": [1256, 2322, 67, 79], "start": [1254, 2461, 67, 79], "touch": [380, 1564, 1151, 2525]},
+   "3ds": {"open": 1000, "dpad": [210, 2098, 203, 242], "stick": [210, 1784, 139, 161], "x": [1338, 1712, 90, 103], "y": [1249, 1816, 90, 103], "a": [1428, 1816, 90, 103], "b": [1338, 1918, 90, 103], "l": [312, 1361, 202, 86], "r": [1218, 1361, 202, 86], "select": [548, 2520, 155, 98], "home": [765, 2520, 155, 98], "start": [982, 2520, 155, 98], "touch": [403, 1554, 1128, 2197], "zl": [100, 1361, 160, 86], "zr": [1430, 1361, 160, 86], "cstick": [1338, 2120, 150, 150]},
+   "psp": {"open": 1000, "dpad": [316, 1990, 425, 428], "triangle": [1208, 1836, 153, 153], "square": [1055, 1988, 153, 153], "circle": [1360, 1988, 153, 153], "cross": [1208, 2141, 153, 153], "l": [245, 1360, 334, 131], "r": [1285, 1360, 334, 131], "stick0": [314, 2516, 139, 139], "select": [641, 2516, 156, 69], "start": [888, 2516, 156, 69], "sync": [1262, 2516, 330, 92]},
+   "vita": {"open": 1000, "dpad": [225, 1796, 306, 307], "triangle": [1295, 1686, 108, 108], "square": [1186, 1795, 108, 108], "circle": [1404, 1796, 108, 108], "cross": [1295, 1905, 108, 108], "l": [308, 1360, 210, 131], "r": [1221, 1360, 210, 131], "stick0": [306, 2120, 213, 213], "stick1": [1224, 2120, 213, 213], "select": [655, 2506, 148, 62], "start": [875, 2506, 148, 62], "schuin": -36, "pad": [765, 2120, 600, 290]}
+  },
+  "gba": [
+   {"id": "bleach", "file": "bleach.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"},
+   {"id": "blue", "file": "blue.png", "name": "Blue Exorcist · Demon Flame", "glow": "#6cc8ff", "bg": "#080f1a"},
+   {"id": "kaisen", "file": "kaisen.png", "name": "Jujutsu Kaisen · Cursed Energy", "glow": "#c18bff", "bg": "#0d0b12"},
+   {"id": "onepiece", "file": "onepiece.png", "name": "One Piece · Pirate Boat", "glow": "#ffd479", "bg": "#1d1009"}
+  ],
+  "gb": [{"id": "bleach", "file": "gb.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
+  "nes": [{"id": "bleach", "file": "nes.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
+  "snes": [{"id": "bleach", "file": "snes.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
+  "nds": [{"id": "bleach", "file": "ds.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
+  "3ds": [{"id": "bleach", "file": "3ds.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
+  "psp": [{"id": "bleach", "file": "psp.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}],
+  "vita": [{"id": "bleach", "file": "vita.png", "name": "Bleach · Soul Reaper", "glow": "#ff6b57", "bg": "#0e0c0d"}]
+ }
+}

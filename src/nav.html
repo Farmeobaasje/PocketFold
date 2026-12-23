@@ -1,0 +1,93 @@
+<style>
+:host{display:block;color:#e6eef5;font:14px/1.35 system-ui,"Segoe UI",Roboto,sans-serif;--line:#243241;--panel:#0f161d;--mut:#8a9aab;--cy:#2ee7ff;--vi:#8b5cf6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a,button{font:inherit;color:inherit;text-decoration:none;user-select:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:is(a,button):focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.side{position:fixed;z-index:80;left:14px;top:14px;bottom:14px;width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 10px 30px #0006;overflow-y:auto;scrollbar-width:none}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.2px}
+.brand img{width:46px;height:46px;border-radius:13px;box-shadow:0 0 18px #2ee7ff33}
+#tagline,sup{display:none}
+nav{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+#platforms a,#primary button,#gear{position:relative;width:66px;min-height:60px;padding:6px 2px;border:1px solid transparent;border-radius:12px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:550;color:#9aa9b8}
+#platforms a:hover,#primary button:hover,#gear:hover{color:#fff;background:#ffffff08}
+[aria-current=page]{color:#e9fdff!important;background:#2ee7ff14!important;border-color:#2ee7ff99!important;box-shadow:0 0 16px #2ee7ff2e,inset 0 0 12px #2ee7ff12}
+[aria-current=page]::after{content:"";position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.sep{width:44px;height:1px;background:var(--line);margin:8px 0}
+#primary [data-tab=shelf]{display:none}
+.grow{flex:1}
+.top{margin:14px 14px 0 112px;min-height:64px;display:flex;align-items:center;gap:14px;padding:10px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#111a23,#0d141b);box-shadow:0 8px 26px #0005}
+.crumb{flex:1;min-width:0;font-size:19px;color:#8a9aab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:#fff;font-weight:650}
+.safe{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #2a6b4a;border-radius:10px;background:#0f2a1d;color:#a9f5cb;font:600 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.safe svg{width:16px;height:16px;color:#5ef2a0}
+.safe small{display:block;color:#7cc8a0;font-weight:400;font-size:10.5px}
+@media(min-width:900px) and (max-height:1080px){
+ #platforms a,#primary button,#gear{min-height:44px;padding:4px 2px;gap:2px;font-size:11px}
+ #platforms svg,#primary svg,#gear svg{width:19px;height:19px}
+ .side{gap:2px;padding:10px 0 8px}nav{gap:2px}.brand{margin-bottom:4px}.brand img{width:38px;height:38px}.sep{margin:4px 0}
+}
+@media(max-width:899px){
+ .side{position:static;width:auto;margin:10px 10px 0;padding:8px;flex-direction:column;gap:6px;border-radius:14px;overflow:visible}
+ .brand,.sep,.grow{display:none}
+ nav{flex-direction:row;justify-content:center;gap:4px;flex-wrap:nowrap}
+ #platforms a,#primary button,#gear{width:auto;flex:1 1 0;max-width:110px;min-height:42px;flex-direction:row;gap:6px;font-size:13px;padding:0 6px}
+ #primary [data-tab=shelf]{display:flex}
+ [aria-current=page]::after{display:none}
+ #platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+ #platforms a{max-width:none;padding:0 2px;white-space:nowrap}
+ #platforms svg{display:none}
+ #gear{flex:0 0 44px;width:44px}
+ .side{position:relative;left:0;top:0;bottom:auto}#primary{padding-right:48px}.side>nav:last-child{position:absolute;right:8px;bottom:8px;width:44px}
+ .top{margin:10px 10px 0;min-height:54px;padding:8px 12px;border-radius:14px}
+ .top img{display:block}
+ .crumb{font-size:16px}
+}
+@media(max-width:899px){.top .logo{display:block}}
+.top .logo{display:none;width:34px;height:34px;border-radius:10px}
+@media(max-width:420px){#primary button{font-size:12px;gap:4px}#primary svg{display:none}.safe small{display:none}.safe>div{display:none}.safe{padding:9px}.crumb{font-size:15px}}
+@media(max-height:500px) and (orientation:landscape) and (max-width:899px){.side{padding:4px}#platforms a,#primary button,#gear{min-height:34px}.top{min-height:44px;padding:4px 10px}}
+
+.acts{display:flex;align-items:center;gap:8px}.acts[hidden]{display:none}
+.acts svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.find{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#0a1016;color:var(--mut)}
+.find input{width:170px;border:0;outline:0;background:none;color:#e6eef5;font:inherit}
+.find:focus-within{border-color:#2ee7ff99}
+.acts button{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#121b24;color:#e6eef5;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.acts #pf-add{border:0;background:linear-gradient(90deg,#2ee7ff,#8b5cf6);color:#061018}
+.acts button[hidden],.find[hidden]{display:none}
+@media(max-width:1180px){.find input{width:120px}}
+@media(max-width:899px){.find{display:none}.acts button span{display:none}.acts button{padding:0 11px}}
+:host([data-page=lab]) [data-tab=more][aria-current=page]{color:inherit!important;background:none!important;border-color:transparent!important;box-shadow:none!important}
+:host([data-page=lab]) [data-tab=more][aria-current=page]::after{display:none}
+</style>
+<div class="side">
+ <div class="brand"><img alt="">PocketFold<sup>•</sup><small id="tagline"></small></div>
+ <nav id="platforms" aria-label="Emulators">
+  <a data-system="gb"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><rect x="8" y="5" width="8" height="6.5" rx=".8"/><path d="M8.5 16h3M10 14.5v3"/><circle cx="15.8" cy="15" r="1"/><circle cx="13.8" cy="17" r="1"/></svg><span>GB</span></a>
+  <a data-system="gbc"><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v14q0 4-7 4t-7-4V4a2 2 0 0 1 2-2z"/><rect x="8" y="5" width="8" height="6.5" rx="1.6"/><path d="M8.5 15.5h3M10 14v3"/><circle cx="15.8" cy="14.7" r="1"/><circle cx="13.8" cy="16.6" r="1"/></svg><span>GBC</span></a>
+  <a data-system="gba"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="4"/><rect x="8" y="9" width="8" height="6" rx="1"/><path d="M5 12h2M6 11v2M18 11.5h.01"/></svg><span>GBA</span></a>
+  <a data-system="nes"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M5 12h3M6.5 10.5v3M11 13.5h1M13.5 13.5h1"/><circle cx="17" cy="12.5" r=".9"/><circle cx="19.6" cy="12.5" r=".9"/></svg><span>NES</span></a>
+  <a data-system="snes"><svg viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 1 1-3.5 8.6h-3A5 5 0 1 1 7 7z"/><path d="M5.5 12h3M7 10.5v3"/><circle cx="17" cy="10.2" r=".8"/><circle cx="17" cy="13.8" r=".8"/><circle cx="15.2" cy="12" r=".8"/><circle cx="18.8" cy="12" r=".8"/></svg><span>SNES</span></a>
+  <a data-system="nds"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="9" rx="2"/><rect x="5" y="13" width="14" height="9" rx="2"/><rect x="8" y="4" width="8" height="5" rx=".6"/><rect x="9" y="15" width="6" height="4.5" rx=".6"/></svg><span>DS</span></a>
+  <a data-system="3ds"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="9" rx="2"/><rect x="5" y="13" width="14" height="9" rx="2"/><rect x="6.5" y="4" width="11" height="5" rx=".6"/><rect x="9" y="15" width="6" height="4.5" rx=".6"/><circle cx="7" cy="16" r="1.2"/></svg><span>3DS</span></a>
+  <a data-system="psp"><svg viewBox="0 0 24 24"><rect x="1" y="8" width="22" height="8" rx="4"/><rect x="7" y="9.5" width="10" height="5" rx="1"/></svg><span>PSP</span></a>
+  <a data-system="vita"><svg viewBox="0 0 24 24"><rect x="1" y="7" width="22" height="10" rx="5"/><rect x="7" y="9" width="10" height="6" rx="1"/><circle cx="4.5" cy="14" r="1"/><circle cx="19.5" cy="14" r="1"/></svg><span>PS Vita</span></a>
+  <a data-system="lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 10a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3M7.5 15h9"/></svg><span>Lab</span></a>
+ </nav>
+ <div class="sep"></div>
+ <nav id="primary" aria-label="PocketFold">
+  <button data-tab="shelf"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg><span></span></button>
+  <button data-tab="skin-shop"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.4"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="16" cy="10" r="1.4"/><path d="M12 21a3 3 0 0 1 0-6h1.5"/></svg><span></span></button>
+  <button data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span></span></button>
+  <button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span></span></button>
+ </nav>
+ <div class="grow"></div>
+ <nav aria-label="Emulators instellen"><button id="gear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button></nav>
+</div>
+<div class="top" data-pf-top>
+ <img class="logo" alt="">
+ <div class="crumb" id="crumb">PocketFold</div>
+ <div class="acts" hidden><label class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pf-find" type="search"></label><button type="button" id="pf-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span></span></button><button type="button" id="pf-dir"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span></span></button></div><div class="safe"><svg viewBox="0 0 24 24"><path d="M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6zM8 12l3 3 5-6"/></svg><div><span id="local"></span><small id="device"></small></div></div>
+</div>

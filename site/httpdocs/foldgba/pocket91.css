@@ -1,0 +1,212 @@
+:root{color-scheme:dark;--mut:#a2aec3;--line:#ffffff1a;--panel:#1a2130;--tile:#ffffff0b;--hi:linear-gradient(112deg,#713bf2,#934de1 38%,#ffa42e);--ink2:#f4f6ff}
+body.home,body.admin,body.auth{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse 32% 45% at 82% 29%,#372c674a,transparent 90%),radial-gradient(ellipse 34% 50% at 14% 75%,#30245855,transparent 90%),#090b12;color:var(--ink2);font:14px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:stretch}
+body.home>header,body.admin>header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:left;background:#0d1019de;border-bottom:1px solid var(--line);padding:21px 2.5%;min-height:90px;gap:12px}
+.brand,.local,.tools,.finder,.sorter,#tabs button,#workspace #shelf .tools button,#workspace #more .row>:is(a,button,label),.fg-credits strong,#workspace #shelf #play-now{display:flex;align-items:center;gap:8px;justify-content:center}
+.brand{justify-content:flex-start;gap:10px}
+.brand img{width:42px;border-radius:10px}
+.home header h1,.admin header h1,.auth h1{font:720 20px/1.15 system-ui;letter-spacing:-.7px;color:white;text-shadow:none}
+.brand h1:after{content:"";display:inline-block;width:4px;height:4px;vertical-align:top;background:#efa84e;border-radius:50%;margin:2px 0 0 5px}
+.home .brand p{color:var(--mut);margin:3px 0 0;font:11px/1.35 system-ui}
+.local{justify-self:end;padding:7px 11px;border:1px solid #60f2d924;background:#11333785;border-radius:9px;line-height:1.2;font-size:11px}
+.local small{display:block;color:#a6c4c6;margin-top:2px}.local svg{color:#5cdbc0}
+#tabs,#sheet-tabs{display:flex;background:#ffffff0c;box-shadow:inset 0 0 0 1px var(--line);gap:3px;border-radius:28px;margin:0;padding:5px;width:auto}
+.home #tabs button,#workspace #sheet #sheet-tabs button{font:500 13px/1 system-ui;min-height:32px;padding:8px 14px;border:0;border-radius:22px;color:#c5ccda;gap:6px;min-width:0;background:transparent}
+#tabs button svg{width:15px;height:15px}
+.home #tabs button[aria-pressed=true],#workspace #sheet #sheet-tabs button[aria-pressed=true]{color:white;background:linear-gradient(105deg,#673eedb3,#e7993c88);box-shadow:inset 0 0 0 1px #ffcf8d4a}
+.home #tabs button:hover{background-color:#ffffff12}
+.home #workspace,body.admin main{width:min(812px,94%);max-width:unset;padding:0;margin:auto;min-width:0;padding-block:32px}
+#workspace>section:not(#player),#workspace #more section,#workspace #sheet-slot section,body.admin main section,.auth main,#game-actions{border-radius:15px;border:1px solid var(--line);box-shadow:0 12px 40px #0002;background:linear-gradient(112deg,#192130ee,#1e2433df);color:var(--ink2);padding:22px}
+#workspace>section#shelf{padding:0;background:none;box-shadow:none;border:0}
+#workspace h2,body.admin h2{color:var(--ink2);font:680 20px/1.3 system-ui;letter-spacing:-.6px}
+#workspace #shelf h2{font-size:16px;margin-bottom:12px}
+#workspace #shelf #count{color:#c3cddc;font:12px system-ui;background:#1a2130;border-radius:20px;vertical-align:middle;padding:3px 9px;margin-left:5px}
+#workspace #shelf #featured{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:22px;border-radius:15px;padding:22px;margin-bottom:32px;min-height:170px;background:linear-gradient(115deg,#231849,#513947);border:1px solid var(--line);box-shadow:0 12px 32px #0003}
+#backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;z-index:-2;filter:blur(1px)}
+#featured:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090b1233,#090b1299 45%,#090b1260)}
+#preview-art{width:26%;max-width:184px;flex-shrink:0}
+#preview-art .art{height:122px;aspect-ratio:auto;background:#0a0c15a8;box-shadow:0 2px 16px #0006}
+#preview-art img{object-fit:contain}
+.hero-meta{flex:1;min-width:0}
+#workspace #shelf #featured-name{font:750 clamp(18px,2.4vw,25px)/1.16 system-ui;letter-spacing:-.65px;margin:8px 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#continue,#workspace #skins #apply{color:#ffd27c;background:#f79c2526;border:1px solid #ffbd5530;padding:3px 8px;border-radius:7px;font:550 11px system-ui}
+#played{margin:0;color:#d7d4da;font-size:12px}
+#workspace #shelf #play-now{border:1px solid #ffce8366;background:var(--hi);box-shadow:0 0 22px #883bff77;padding:10px 17px;color:white;font-size:14px;min-height:40px}
+#play-now svg{fill:white;width:15px}
+#workspace :is(button,select,.file,#manage):not(#controller *,#fab,#fab-fast,.rom-select),body.admin :is(button,select,.file),#game-actions button{background:#121927;color:var(--ink2);font:500 13px/1.25 system-ui;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:36px}
+#workspace #shelf #choose,#workspace #more #manage,#workspace #sheet-close,.admin button.primary,.auth button{background:linear-gradient(105deg,#703fdf,#523bb5);color:white;border-color:#9673ff70}
+.tools{gap:10px;margin-bottom:14px}
+.finder,.sorter{background:#171d2a;border:1px solid var(--line);border-radius:8px;position:relative;padding-inline:11px;height:36px;color:var(--mut)}
+.finder{flex:1;min-width:0;justify-content:flex-start}
+.finder svg{flex-shrink:0;width:15px}
+#workspace #search-rom{border:0;background:transparent;min-width:0;padding:0;margin:0;color:white;font:13px system-ui}
+.sorter{width:38px;padding:0}
+#workspace #sort{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.sorter:focus-within,.finder:focus-within{outline:2px solid #bba8ff}
+#file-result:empty{display:none}
+#workspace #library{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0;margin:0;overflow:visible;max-height:none}
+#workspace #library:empty{display:none}
+#workspace #library li{position:relative;border-radius:13px;border:1px solid var(--line);padding:11px;background:linear-gradient(145deg,#22293a,#171d29);box-shadow:0 5px 16px #0002}
+#workspace #library li:hover{border-color:#a283ed80}
+#workspace .rom-select{display:block;position:relative;box-shadow:none;border:0;clip-path:none;border-radius:0;padding:0;min-width:0;width:100%;text-align:left;background:transparent;color:var(--ink2);font:600 12px system-ui}
+#workspace .rom-select span,#workspace .art{margin:0;padding:0;background:transparent}
+#workspace .art,#workspace .rom-select .art{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;background:linear-gradient(140deg,hsl(var(--tone) 40% 42%),#191e2a);border-radius:9px;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.art b{font:700 28px system-ui;color:#ffffffb0}
+#workspace .rom-select .art:after{content:"";position:absolute;bottom:7px;right:7px;width:26px;height:26px;border-radius:50%;background:#0009 url(play90.svg) center/12px no-repeat}
+#workspace .rom-select .caption{display:block;width:calc(100% - 19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:9px 0 5px}
+.meta{color:var(--mut);font:11px system-ui}
+#workspace #library .dots{position:absolute;bottom:16px;right:1px;padding:0 8px;min-height:36px;background:none;border:none;color:#b1bbcf;writing-mode:vertical-rl;letter-spacing:1px;font-size:10px}
+#workspace #library-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:44px 12px;border:1px dashed #b798fb54;border-radius:15px;background:#161c2b85;color:#e3def7}
+#library-empty svg{width:38px;height:38px;color:#b59aff}
+#library-empty small,#workspace .hint,#workspace #file-result,#workspace #settings p,#workspace #skin-shop p,#workspace #backup p,#workspace #fold-info,#workspace #no-match,#workspace #status{color:var(--mut);font:13px/1.55 system-ui}
+#game-actions{width:min(355px,92vw);background:#171c29}
+#game-actions::backdrop{background:#000a}
+#game-actions h3{margin:5px 30px 16px 0;overflow-wrap:anywhere}
+#game-actions .dismiss{float:right}
+#game-actions>button{width:100%;margin:4px 0;display:flex;gap:10px;align-items:center}
+#game-actions #delete-game{color:#ff9797}
+#workspace #settings>small{font-size:11px;color:var(--mut);margin-top:-17px}
+#workspace #settings>h2{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:0}
+#workspace #settings label,#workspace #settings .locale,#workspace .online{font:14px/1.4 system-ui;border-color:var(--line);padding:11px;color:#eef2fa}
+#workspace #settings .locale{padding-inline:0}
+#workspace #settings details,#workspace #more details,body.admin #panel details{border:1px solid var(--line);border-radius:10px;background:var(--tile);margin:11px 0 0}
+#workspace #settings summary,#workspace #more summary,body.admin #panel summary{background:none;font:550 14px/1.35 system-ui;color:var(--ink2);padding:12px 14px}
+#workspace #settings summary{display:flex;align-items:center;gap:12px;list-style:none}
+#settings summary span{flex:1}
+#settings summary svg{color:#bac6da;flex-shrink:0}
+#settings summary small{display:block;color:var(--mut);font:12px/1.45 system-ui;margin-top:3px}
+#settings details[open] summary svg:last-child{transform:rotate(90deg)}
+#workspace #settings input,#workspace .online input{accent-color:#966aff}
+#workspace #settings output{color:#cbbeff}
+#workspace #skins .gallery{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px}
+#workspace #skins #large{width:100%;border-radius:9px;display:block}
+#workspace #tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-height:364px;overflow:auto}
+#workspace #skins #tiles button{background:#ffffff0b;padding:6px;border-radius:9px;font-size:12px}
+#workspace #skins #tiles button[aria-pressed=true]{border-color:#f5bd68;background:#f8bc501a}
+#workspace #tiles img{display:block;width:100%;max-width:84px;aspect-ratio:1;object-fit:contain;margin:0 auto 4px}
+#workspace #skins #group{width:100%;background:#242d3e}
+#workspace #skins #star{color:#ffbf49;font-size:21px;padding:4px 10px;background:var(--tile)}
+#workspace #more .online{display:flex;align-items:center;gap:8px;margin-top:10px;padding-left:0}
+#more .hint{margin:0 0 12px}
+#workspace #more .row .file{background:#f6ab39;color:#171421}
+#workspace #sheet,#workspace #sheet-bar{background:#101622;color:var(--ink2)}
+#workspace #sheet-bar{border:0}
+#workspace #sheet-slot #skin-shop,#workspace #sheet-slot #settings{color:var(--ink2)}
+#workspace #sheet #quick [aria-pressed=true]{background:#6547a8}
+#workspace #sheet-tabs{justify-content:space-between}
+#sheet-tabs button{flex:1}
+#workspace #sheet #skins .gallery{grid-template-columns:1fr}
+#workspace #sheet #skins #tiles{max-height:none;overflow:visible}
+#workspace #player{background:#101622}
+#workspace #player #screen:empty:before{color:#c0cce2}
+body footer.fg-credits{background:#0d1019b8;border-top:1px solid var(--line);width:100%;max-width:none;padding:15px 12px;margin:0;font:11px/1.5 system-ui;color:var(--mut)}
+body .fg-credits strong{color:white;font-size:13px;gap:4px}
+body .fg-credits strong img{width:20px;height:20px;border-radius:4px}
+body .fg-credits p{max-width:96ch;margin:5px auto}
+body footer.fg-credits summary{font:500 12px system-ui;color:#cbd4e4;padding:4px}
+body footer.fg-credits details{margin:auto}
+body.auth{padding:0}
+body.auth main{width:min(92%,390px);margin:auto}
+body.auth main>img{width:55px}
+body.auth main input,.auth .locale select,body.admin #panel input:not([type=checkbox]){background:#111723;color:white;border:1px solid #ffffff25;font:16px system-ui;border-radius:8px}
+body.auth button{background:var(--hi)}
+body.admin>header p{text-align:right;grid-column:3}
+body.admin #panel label{color:var(--ink2)}
+@media(max-width:940px){
+ body.home>header{grid-template-columns:1fr auto;padding:13px 4%;gap:12px}
+ #tabs{grid-row:2;grid-column:1/-1;width:min(100%,480px);margin:auto}
+ .home #tabs button{flex:1;padding:8px 3px;min-height:38px}
+ #workspace #library{gap:10px}
+ .home #workspace{padding-block:20px}
+}
+@media(max-width:680px){
+ #workspace #library{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #workspace>section:not(#player,#shelf),#workspace #more section,#workspace #sheet-slot section{padding:14px}
+ #workspace #skins .gallery{display:grid;grid-template-columns:1fr;gap:12px}
+ #workspace #skins .gallery>div:first-child{display:grid;grid-template-columns:100px 1fr;gap:5px 12px;align-items:center}
+ #workspace #skins #large{grid-row:span 2}
+ #workspace #skins #tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:40dvh}
+ .home .brand p{font-size:10px;max-width:200px}
+ #workspace #shelf #featured{display:grid;grid-template-columns:32% 1fr;gap:8px 12px;min-height:140px;padding:13px;margin-bottom:20px}
+ #preview-art{width:100%;grid-row:1/3}
+ #preview-art .art{height:auto;aspect-ratio:1}
+ #preview-art .art.shot{aspect-ratio:1.5}
+ #workspace #shelf #play-now{justify-self:start;min-height:40px;padding:8px 14px}
+ #played{font-size:11px}
+ #workspace #shelf #featured-name{margin:6px 0 3px}
+ #workspace #shelf .tools button,.finder,.sorter{min-height:44px}
+ #workspace #search-rom{font-size:16px}
+ .tools{gap:6px}
+ .local{padding:6px;font-size:10px}
+ .home #tabs button{font-size:12px;gap:4px}
+ #workspace #shelf .tools #choose{font-size:12px;padding:8px}
+ #workspace #library li{padding:9px}
+ #workspace #more .row{gap:6px}
+ #workspace #more .row>:is(a,button,label){min-height:44px}
+}
+@media(max-width:415px){.home #tabs button svg,.local svg{display:none}.local small{display:none}.brand img{width:34px}.home header h1{font-size:18px}.home .brand p{max-width:180px}.home #tabs button{font-size:11px}.finder{padding:6px}.finder svg{display:none}}
+#workspace #featured[hidden],#workspace #library-empty[hidden],#workspace #shelf #play-now[hidden],body #workspace [hidden]{display:none!important}
+#workspace #sheet [data-locale],#workspace #settings select,#workspace #skins select{color:#f3f5ff;background-color:#202737}
+#workspace #settings #fold-info{color:#aab8cb}
+#workspace #shelf #library .rom-select .art{position:relative}
+#workspace #shelf #library .rom-select .art img{object-fit:contain}
+#workspace #shelf .art.shot img{object-fit:cover}
+#workspace #player #quick button{color:white}
+/* PocketFold 9.1 */
+#play-root{--pf-bottom:env(safe-area-inset-bottom,0px);--pf-left:env(safe-area-inset-left,0px);--pf-right:env(safe-area-inset-right,0px)}
+#play-root[data-layout=fold] #controller{padding:0}
+#play-root[data-layout=fold] #controller #dpad{width:var(--mobile-d);height:var(--mobile-d);left:var(--mobile-edge);top:var(--mobile-dy)}
+#play-root[data-layout=fold] #controller :is([data-button=a],[data-button=b]){
+ width:var(--mobile-ab);height:var(--mobile-ab);min-width:0;min-height:0;
+ right:var(--mobile-edge);top:var(--mobile-ay)
+}
+#play-root[data-layout=fold] #controller [data-button=b]{right:calc(var(--mobile-edge) + var(--mobile-ab) + 7px);top:var(--mobile-by)}
+#play-root[data-layout=fold] #controller :is([data-button=start],[data-button=select]){
+ top:var(--mobile-startY);bottom:auto;height:var(--mobile-startH);width:var(--mobile-startW);
+ font-size:clamp(14px,4vw,19px)
+}
+#play-root[data-layout=fold] :is(#fab,#fab-fast){width:66px}
+#play-root[data-layout=fold] #fab:after{font-size:11px;padding:5px 6px}
+#play-root[data-layout=fold] #fab-fast:after{font-size:12px;padding:5px 6px}
+#workspace #play-root #sheet{overscroll-behavior:contain;padding-bottom:max(20px,env(safe-area-inset-bottom));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+body.home>header{padding-top:max(14px,env(safe-area-inset-top));padding-inline:max(3%,env(safe-area-inset-left),env(safe-area-inset-right))}
+.home #workspace,body.admin main{width:min(812px,calc(100% - max(24px,env(safe-area-inset-left) + env(safe-area-inset-right) + 16px)))}
+body footer.fg-credits{padding-bottom:max(15px,env(safe-area-inset-bottom))}
+@media (pointer:coarse),(max-width:940px){
+ .home #tabs button,#workspace #sheet #sheet-tabs button,#workspace #sheet #quick button,#workspace #sheet-bar button,#workspace #settings select,#workspace #skins select,#workspace #more .row>:is(a,button,label),#workspace #shelf .tools #choose,#workspace #shelf #play-now,.finder,.sorter,#game-actions button,#workspace #skins #star{min-height:44px}
+ .sorter{width:44px;min-width:44px}
+ #workspace #shelf #library .dots{min-width:44px;min-height:44px;bottom:2px;right:0;display:grid;place-items:center}
+ #workspace #shelf .rom-select .caption{width:calc(100% - 27px)}
+ #workspace #shelf .rom-select .meta{display:block;width:calc(100% - 26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #workspace #settings input[type=range]{min-height:32px}
+ #workspace #settings label:has(input[type=range]){display:grid;grid-template-columns:1fr auto;gap:4px}
+ #workspace #settings label:has(input[type=range]) output{grid-row:1;grid-column:2}
+ #workspace #settings label input[type=range]{grid-column:1/-1;grid-row:2;width:100%;margin:0}
+ #workspace #settings select,#workspace #search-rom,#workspace #skins select,.auth .locale select{font-size:16px}
+ #workspace #settings summary span{min-width:0;overflow-wrap:anywhere}
+ #workspace #settings summary{padding:12px 9px;gap:8px}
+ #workspace #settings #fold-info{padding:0;margin-inline:8px}
+ #workspace #sheet #sheet-tabs button{min-width:0;padding:5px 3px;font-size:13px}
+ #workspace #sheet #quick{padding:4px;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+ #workspace #settings .locale{clear:both}
+ #workspace #settings>small{float:none;display:block;margin:6px 0}
+ #workspace #settings h2{padding-bottom:8px}
+ #workspace #sheet #sheet-slot section{padding:10px}
+ #workspace #sheet #skins #tiles{grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr))}
+ #workspace #sheet #sheet-bar{padding-top:6px;padding-bottom:6px}
+ #workspace #sheet #sheet-bar button{overflow-wrap:normal}
+ #workspace #sheet #sheet-bar b{font-size:13px}
+ #workspace #sheet #skins #large{max-width:84px}
+}
+@media(max-width:365px){
+ #workspace #skins #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #workspace #shelf .tools{display:grid;grid-template-columns:1fr auto}
+ #workspace #shelf .tools #choose{grid-column:1/-1}
+ #workspace #shelf #library{gap:8px}
+ #workspace #shelf #library li{padding:7px}
+ #workspace #settings select{width:100%;max-width:100%}
+ #workspace #sheet #quick{grid-template-columns:1fr 1fr}
+ #workspace #sheet #sheet-tabs button{font-size:12px}
+ #workspace #sheet #sheet-bar b{display:none}
+ #workspace #sheet #sheet-bar button{width:100%}
+}

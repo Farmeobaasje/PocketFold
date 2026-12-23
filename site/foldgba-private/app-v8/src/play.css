@@ -1,0 +1,43 @@
+#play-root{--k:1;background:var(--stage);color:var(--on-dark);overflow:hidden}#play-root[data-size=S]{--k:.85}#play-root[data-size=L]{--k:1.15}
+#play-root[data-layout=page]{display:flex;flex-direction:column}
+#screen{position:relative;background:#000;aspect-ratio:3/2;min-height:0;overflow:hidden}#ejs-mount,#screen canvas{display:block;width:100%;height:100%}#screen canvas{image-rendering:pixelated}
+#play-root[data-filter=lcd] #screen::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0005 22%,transparent 22%) 0 0/calc(100%/240) 100%,linear-gradient(#0005 22%,transparent 22%) 0 0/100% calc(100%/160)}
+#play-root[data-layout=page] #screen:empty::before{content:"STEEK EEN CARTRIDGE IN";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font:clamp(11px,3vw,16px)/1.8 var(--head);color:#f7c531;animation:blink 1.4s steps(2,jump-none) infinite}@keyframes blink{to{opacity:.35}}@media(prefers-reduced-motion:reduce){#screen::before{animation:none!important}}
+/* Controller */
+#controller{position:relative;background:var(--pad);touch-action:none;user-select:none}
+#controller [data-button]{position:absolute;min-height:0;border:0;box-shadow:none;transform:none!important;padding:0 8px;background:var(--key);color:var(--on-dark);font:19px/1 var(--body);touch-action:none;user-select:none}
+#controller .down,#dpad.down{filter:brightness(1.3)}
+#dpad{position:absolute;left:16px;top:calc(50% - 50px*var(--k));width:calc(130px*var(--k));height:calc(130px*var(--k));background:var(--key);clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
+#controller :is([data-button=a],[data-button=b]){width:calc(64px*var(--k));height:calc(64px*var(--k));border-radius:50%;background:var(--accent);font:16px/1 var(--head)}
+[data-button=a]{right:16px;top:calc(50% - 40px*var(--k))}[data-button=b]{right:calc(16px + 72px*var(--k));top:calc(50% + 4px*var(--k))}
+[data-button=l],[data-button=r]{width:28%;height:40px;top:12px}[data-button=l]{left:16px}[data-button=r]{right:16px}
+[data-button=start],[data-button=select]{width:72px;height:36px;bottom:16px}[data-button=select]{right:calc(50% + 6px)}[data-button=start]{left:calc(50% + 6px)}
+#play-root[data-layout=page] #controller{height:280px}@media(pointer:fine){#play-root[data-layout=page] #controller{display:none}}
+/* Spelstand: alleen game, knoppen en de zwevende knop */
+#play-root:not([data-layout=page]){position:relative;width:100%;height:100%}#play-root.pseudo-fullscreen{position:fixed!important;inset:0;height:100dvh!important;z-index:10}
+:is([data-layout=fold],[data-layout=overlay],[data-layout=desktop]) #screen{position:absolute;z-index:1;left:var(--cx);top:var(--cy);width:var(--game);transform:translate(-50%,-50%) scale(var(--sx),var(--sy))}
+[data-layout=stacked]{display:flex;flex-direction:column}[data-layout=stacked] #controller{flex:1}
+[data-layout=overlay] #controller{position:absolute;inset:0;background:none;opacity:.75;z-index:2}[data-layout=overlay] :is([data-button=l],[data-button=r]){width:96px}[data-layout=desktop] #controller{display:none}
+/* Fold: de skin (900x926) is op y=459, midden in het scharnier, in twee helften verdeeld. */
+[data-layout=fold]{--half:calc(var(--top) + var(--gap)/2);--low:calc(var(--bottom) + var(--gap)/2)}
+[data-layout=fold]::before,[data-layout=fold]::after{content:"";position:absolute;left:0;right:0;background:var(--skin,url(api.php?route=file&name=src/skin.webp)) no-repeat}
+[data-layout=fold]::before{top:0;height:var(--half);background-size:100% calc(var(--half)*926/459)}
+[data-layout=fold]::after{top:var(--half);height:var(--low);background-size:100% calc(var(--low)*926/467);background-position:0 100%}
+[data-layout=fold] #controller{position:absolute;z-index:1;left:0;right:0;top:calc(var(--top) + var(--gap));height:var(--bottom);background:none}
+[data-layout=fold] #dpad{left:5%}[data-layout=fold] [data-button=a]{right:5%}[data-layout=fold] [data-button=b]{right:calc(5% + 72px*var(--k))}
+[data-layout=fold] :is([data-button=l],[data-button=r]){top:13%;width:22%}[data-layout=fold] [data-button=l]{left:5%}[data-layout=fold] [data-button=r]{right:5%}[data-layout=fold] :is([data-button=start],[data-button=select]){bottom:11%}
+/* Zwevende knop */
+#fab,#fab-fast{position:absolute;z-index:6;width:52px;height:52px;min-height:0;padding:0;margin:0;transform:translate(-50%,-50%)!important;border:3px solid #fff;border-radius:50%;background:#10233ae6;color:#fff;box-shadow:none;display:grid;place-items:center;touch-action:none;cursor:grab}
+#fab svg,#fab-fast svg{width:24px;height:24px;pointer-events:none}#play-root:is([data-layout=page],.sheet-open) :is(#fab,#fab-fast){display:none}#play-root #fab-fast[aria-pressed=true]{background:#f7c531!important;color:#10233a!important;border-color:#10233a}#fab-fast:disabled{background:#3b3b3bcc!important;color:#c9c9c9!important}
+#toast{pointer-events:none;position:absolute;z-index:8;left:50%;top:72px;transform:translateX(-50%);max-width:90%;background:#10233a;color:#fff;border:3px solid #f7c531;padding:8px 14px;font:22px/1.2 var(--body)}#play-root[data-layout=page] #toast,#toast:empty{display:none}
+/* Menu */
+#sheet-bar{display:none}#quick{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#quick button{flex:1 1 88px;min-width:0;padding:0 6px;touch-action:manipulation}#rewind{touch-action:none!important;user-select:none}
+#quick button[aria-pressed=true]{background:var(--sun)}#play-root[data-layout=page] :is(#exit-play,#rotate,#next-skin){display:none}
+#play-root:not([data-layout=page]) #sheet{display:none}
+#play-root.sheet-open:not([data-layout=page]) #sheet{display:block;position:absolute;z-index:7;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--cream);color:var(--ink);padding:0 16px 24px;border:var(--px) solid var(--ink)}
+#play-root.sheet-open[data-layout=fold] #sheet{top:calc(var(--top) + var(--gap))}
+#play-root.sheet-open[data-layout=stacked] #sheet{top:var(--shot)}
+#play-root.sheet-open:is([data-layout=overlay],[data-layout=desktop]) #sheet{left:auto;width:min(440px,62%)}
+#play-root:not([data-layout=page]) #sheet-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2;margin:0 -16px;padding:8px 16px;background:var(--ink);color:var(--cream)}
+#sheet-bar b{font:400 16px/1.2 var(--head)}#play-root:not([data-layout=page]) #quick{padding:16px 0}
+#sheet-slot section{border:0;box-shadow:none;padding:0;margin-top:20px;background:none}

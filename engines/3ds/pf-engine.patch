@@ -1,0 +1,1549 @@
+# PocketFold 10.18: wijzigingen op Azahar 11eceda + GAEMBOY 3DS Web 6b6285e (azahar-web/patches toegepast).
+# Toepassen in de map met azahar-web en third_party: patch -p1 < pf-engine.patch
+--- a/azahar-web/frontend/gaemboy3ds_web.cpp
++++ b/azahar-web/frontend/gaemboy3ds_web.cpp
+@@ -6,10 +6,15 @@
+ // needs must come from the pre-allocated pool (see PTHREAD_POOL_SIZE in scripts/build.sh). Page and AudioWorklet talk to the
+ // emulator only through the shared-memory struct returned by gb3ds_state(): frames, stats and the
+ // audio ring are read from it, input is written into it.
++//
++// PocketFold 10.16 adds: per-frame bookkeeping of the shader links (WebShaderFrameEnd), measurements
++// for the page (gb3ds_pf_stats) and an automatic CPU clock (PfGovern). 10.18 splits those
++// measurements into parts (common/pf_timers.h).
+ #include <algorithm>
+ #include <array>
+ #include <atomic>
+ #include <chrono>
++#include <cmath>
+ #include <cstdarg>
+ #include <cstdint>
+ #include <cstdio>
+@@ -32,9 +37,12 @@
+ #include "core/cheats/cheats.h"
+ #include "core/cheats/gateway_cheat.h"
+ #include "core/core.h"
++#include "common/pf_timers.h"
++#include "core/core_timing.h"
+ #include "core/frontend/camera/factory.h"
+ #include "core/hle/service/cam/cam.h"
+ #include "libretro.h"
++#include "video_core/renderer_opengl/gl_shader_util.h"
+ 
+ struct retro_microphone {
+     std::atomic<bool> active{false};
+@@ -43,7 +51,6 @@
+ 
+ namespace OpenGL {
+ extern int g_web_stream_mode; // gl_stream_buffer.cpp
+-extern int g_web_shader_mode; // gl_shader_util.cpp
+ }
+ 
+ namespace {
+@@ -465,12 +472,108 @@
+     StepFrame(nullptr);
+ }
+ 
++// PocketFold 10.16: totals since the start, read by the worker once a second.
++struct PfStats {
++    double frames, total_ms, cpu_ms, gpu_ms, hle_ms, swap_ms, game_frames;
++    double links, skipped_draws, waited, wait_ms, warmup_left, link_ms;
++    double clock, parallel, max_ms, links_busy, use_ms;
++    // 10.18: common/pf_timers.h, in the order of its enum and counters
++    double end_ms; // building shaders after the frame, outside total_ms
++    double part_ms[Common::Pf::PartCount], part_cpu[Common::Pf::PartCount];
++    double sampled_draw, sampled_buffers, sampled_calls;
++    double draws, cpu_draws, cpu_vertices, readbacks, readback_bytes, uploads, upload_bytes, copies,
++        targets, buffer_bytes, surfaces;
++    double configs, texts; // fragment settings used, and the shaders those came down to
++};
++PfStats g_pf{};
++bool g_pf_govern = false;
++double g_pf_base_clock = 100;
++bool g_pf_gl = false;
++
++double g_pf_extra_ms = 0; // the worker's own work per frame: copying and showing the picture
++
++// Lowers the clock of the emulated CPU while its work does not fit in a frame, and raises it again when
++// there is room. A busy game then skips pictures of its own, as it does on a real 3DS, while time, music
++// and input keep running at full speed. Called with averages over a few frames.
++void PfGovern(double frame_ms, double cpu_ms) {
++    constexpr double kTooSlow = 15.6, kTarget = 14.0, kRoom = 13.6, kLowest = 0.4;
++    constexpr int kSettle = 8; // windows (about a second) without a rise after the clock was lowered
++    static int slow_windows = 0, settle = 0;
++    if (!g_pf_govern || g_state.status != 2) {
++        return;
++    }
++    frame_ms += g_pf_extra_ms;
++    double clock = g_pf.clock;
++    if (frame_ms > kTooSlow && cpu_ms > 0.4 * frame_ms) {
++        if (++slow_windows < 2) {
++            return; // a single long frame says nothing about the load
++        }
++        const double room = std::max(kTarget - (frame_ms - cpu_ms), 0.5 * cpu_ms);
++        clock = std::max(g_pf_base_clock * kLowest, clock * room / cpu_ms);
++        settle = kSettle;
++    } else {
++        slow_windows = 0;
++        if (settle > 0) {
++            settle--;
++        } else if (clock < g_pf_base_clock) {
++            // Only when the work would still fit at the higher clock.
++            const double higher = std::min(g_pf_base_clock, clock + 3);
++            if (frame_ms + cpu_ms * (higher / clock - 1) < kRoom) {
++                clock = higher;
++            }
++        }
++    }
++    clock = std::floor(clock);
++    if (clock != g_pf.clock) {
++        g_pf.clock = clock;
++        Settings::values.cpu_clock_percentage = static_cast<int>(clock);
++        Core::System::GetInstance().CoreTiming().UpdateClockSpeed(static_cast<u32>(clock));
++    }
++}
++
++void PfAfterFrame(float ms) {
++    constexpr int kWindow = 8;
++    static int frames = 0;
++    static double sum = 0;
++    if (g_pf_gl) {
++        const double start = Common::Pf::Now();
++        OpenGL::WebShaderFrameEnd();
++        g_pf.end_ms += Common::Pf::Now() - start;
++    }
++    g_pf.frames++;
++    g_pf.total_ms += ms;
++    g_pf.max_ms = std::max<double>(g_pf.max_ms, ms);
++    sum += ms;
++    if (++frames < kWindow) {
++        return;
++    }
++    const auto r = Core::System::GetInstance().GetAndResetPerfStats();
++    // The engine reports averages per emulated frame. What is left of a frame is the emulated CPU
++    // (its own "remaining" time also counts the wait for the next frame).
++    const double gpu = r.time_gpu * 1000, hle = (r.time_hle_svc + r.time_hle_ipc) * 1000;
++    const double swap = r.time_swap * 1000;
++    const double cpu = std::max(0.0, sum / kWindow - gpu - hle - swap);
++    g_pf.cpu_ms += cpu * kWindow;
++    g_pf.gpu_ms += gpu * kWindow;
++    g_pf.hle_ms += hle * kWindow;
++    g_pf.swap_ms += swap * kWindow;
++    if (r.system_fps > 0) {
++        g_pf.game_frames += r.game_fps / r.system_fps * kWindow;
++    }
++    PfGovern(sum / kWindow, cpu);
++    frames = 0;
++    sum = 0;
++}
++
+ void StepFrame(void*) {
+     gb3ds_set_microphone_active(g_microphone.active.load() ? 1 : 0);
+     const auto t0 = clock_t_gb::now();
++    Common::Pf::BeginFrame();
+     retro_run();
++    Common::Pf::EndFrame();
+     const auto t1 = clock_t_gb::now();
+     const float ms = std::chrono::duration<float, std::milli>(t1 - t0).count();
++    PfAfterFrame(ms);
+     g_state.last_frame_ms = ms;
+     g_state.avg_frame_ms =
+         g_state.frames_total == 0 ? ms : g_state.avg_frame_ms * 0.95f + ms * 0.05f;
+@@ -560,6 +663,52 @@
+     return &g_state;
+ }
+ 
++// PocketFold 10.16
++EMSCRIPTEN_KEEPALIVE PfStats* gb3ds_pf_stats() {
++    const auto& s = OpenGL::g_web_shader_stats;
++    g_pf.links = s.linked;
++    g_pf.skipped_draws = s.skipped_draws;
++    g_pf.waited = s.waited;
++    g_pf.wait_ms = s.wait_ms;
++    g_pf.warmup_left = s.warmup_left;
++    g_pf.link_ms = s.link_ms;
++    g_pf.links_busy = s.busy ? 1 : 0;
++    g_pf.use_ms = s.use_ms;
++    g_pf.parallel = g_pf_gl && OpenGL::HasParallelShaderCompile() ? 1 : 0;
++    using namespace Common::Pf;
++    const auto& t = g_timers;
++    std::copy(t.ms.begin(), t.ms.end(), g_pf.part_ms);
++    std::copy(t.outside.begin(), t.outside.end(), g_pf.part_cpu);
++    g_pf.sampled_draw = t.sampled[Draw];
++    g_pf.sampled_buffers = t.sampled[Buffers];
++    g_pf.sampled_calls = t.sampled[Calls];
++    g_pf.draws = t.draws;
++    g_pf.cpu_draws = t.cpu_draws;
++    g_pf.cpu_vertices = t.cpu_vertices;
++    g_pf.readbacks = t.readbacks;
++    g_pf.readback_bytes = t.readback_bytes;
++    g_pf.uploads = t.uploads;
++    g_pf.upload_bytes = t.upload_bytes;
++    g_pf.copies = t.copies;
++    g_pf.targets = t.targets;
++    g_pf.buffer_bytes = t.buffer_bytes;
++    g_pf.surfaces = t.surfaces;
++    g_pf.configs = s.configs;
++    g_pf.texts = s.texts;
++    return &g_pf;
++}
++
++// Prepares known shader programs before the first frame; returns how many are left. The worker calls it
++// with a short pause in between until it returns 0.
++EMSCRIPTEN_KEEPALIVE int gb3ds_pf_prepare() {
++    return g_pf_gl ? static_cast<int>(OpenGL::WebShaderPrepare()) : 0;
++}
++
++// The time the worker itself spends per frame, on average; the governor keeps it free.
++EMSCRIPTEN_KEEPALIVE void gb3ds_pf_extra(double ms) {
++    g_pf_extra_ms = ms;
++}
++
+ EMSCRIPTEN_KEEPALIVE int gb3ds_state_size() {
+     return static_cast<int>(sizeof(SharedState));
+ }
+@@ -727,6 +876,8 @@
+             OpenGL::g_web_shader_mode = 0;
+             std::printf("[gaemboy] shader GL: compilazione sincrona\n");
+         }
++        if (std::strcmp(argv[i], "--shaders=wait") == 0) OpenGL::g_web_shader_wait = true;
++        if (std::strcmp(argv[i], "--pf-govern") == 0) g_pf_govern = true;
+     }
+     DefaultOptions(use_sw);
+     // --opt=key=value overrides any core option (e.g. citra_cpu_clock_percentage=75).
+@@ -741,6 +892,10 @@
+     if (io_selftest) {
+         return RunIoSelfTest(rom);
+     }
++    if (const auto it = g_vars.find("citra_cpu_clock_percentage"); it != g_vars.end()) {
++        g_pf_base_clock = std::atoi(it->second.c_str());
++    }
++    g_pf.clock = g_pf_base_clock;
+ 
+     Camera::RegisterFactory("web", std::make_unique<WebCameraFactory>());
+     Settings::values.camera_name.fill("web");
+@@ -790,6 +945,7 @@
+         }
+         emscripten_webgl_make_context_current(ctx);
+         g_hw_render.context_reset();
++        g_pf_gl = true;
+     }
+     g_state.load_ms =
+         std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - load_start)
+--- a/third_party/azahar-full/src/common/pf_timers.h
++++ b/third_party/azahar-full/src/common/pf_timers.h
+@@ -0,0 +1,113 @@
++// PocketFold 10.18: where the time of a frame goes. Everything between BeginFrame and EndFrame is
++// charged to exactly one part, so the parts add up to the length of the frame. Entering or leaving a
++// part costs one clock read; the two parts that occur several times per draw (Buffers, Calls) are only
++// split off in one frame out of four. Emulation, video and GL calls share one thread, so plain
++// variables are enough.
++#pragma once
++
++#include <array>
++#include "common/common_types.h"
++#ifdef __EMSCRIPTEN__
++#include <emscripten/html5.h>
++#endif
++
++namespace Common::Pf {
++
++enum Part : u32 {
++    Cpu,         // emulated processor, system services and sound
++    Gpu,         // reading the command lists of the 3DS GPU, and what is not listed below
++    Swap,        // putting the two screens together
++    Vertices,    // vertex and geometry shaders run by the interpreter
++    Readback,    // pictures fetched back from the GPU
++    Textures,    // decoding and uploading textures, creating surfaces
++    Copies,      // copies, conversions and clears between surfaces
++    Draw,        // preparing a draw: state, surfaces, vertex data, uniforms
++    Buffers,     // handing vertex, index and uniform data to the browser
++    Calls,       // the draw calls themselves
++    ShaderBuild, // writing shader source and handing it to the browser
++    ShaderWait,  // waiting for a program that is needed now
++    PartCount
++};
++
++struct Timers {
++    std::array<double, PartCount> ms{};      // time of its own per part, all frames
++    std::array<double, PartCount> outside{}; // of which caused by the emulated CPU, not by its GPU
++    std::array<double, PartCount> sampled{}; // of which in frames that split off Buffers and Calls
++    double draws{}, cpu_draws{}, cpu_vertices{}, readbacks{}, readback_bytes{}, uploads{},
++        upload_bytes{}, copies{}, targets{}, buffer_bytes{}, surfaces{};
++    double last{};
++    u32 frame{};
++    Part current = Cpu;
++    bool on = false, fine = false, gpu = false;
++};
++inline Timers g_timers{};
++
++inline double Now() {
++#ifdef __EMSCRIPTEN__
++    return emscripten_performance_now();
++#else
++    return 0;
++#endif
++}
++
++inline void Charge(Timers& t, Part next) {
++    const double now = Now(), spent = now - t.last;
++    t.ms[t.current] += spent;
++    if (!t.gpu) {
++        t.outside[t.current] += spent;
++    }
++    if (t.fine) {
++        t.sampled[t.current] += spent;
++    }
++    t.last = now;
++    t.current = next;
++}
++
++inline void BeginFrame() {
++    auto& t = g_timers;
++    t.on = true;
++    t.gpu = false;
++    t.current = Cpu;
++    t.fine = (t.frame++ & 3) == 0;
++    t.last = Now();
++}
++
++inline void EndFrame() {
++    auto& t = g_timers;
++    Charge(t, Cpu);
++    t.on = t.fine = false;
++}
++
++class Scope {
++public:
++    explicit Scope(Part part, bool wanted = true) : active{wanted && g_timers.on} {
++        if (active) {
++            auto& t = g_timers;
++            before = t.current;
++            before_gpu = t.gpu;
++            Charge(t, part);
++            t.gpu = t.gpu || part == Gpu || part == Swap;
++        }
++    }
++    ~Scope() {
++        if (active) {
++            Charge(g_timers, before);
++            g_timers.gpu = before_gpu;
++        }
++    }
++    Scope(const Scope&) = delete;
++    Scope& operator=(const Scope&) = delete;
++
++private:
++    Part before = Cpu;
++    bool before_gpu = false;
++    bool active;
++};
++
++// For what happens several times per draw.
++class FineScope : public Scope {
++public:
++    explicit FineScope(Part part) : Scope(part, g_timers.fine) {}
++};
++
++} // namespace Common::Pf
+--- a/third_party/azahar-full/src/core/hle/service/gsp/gsp_gpu.cpp
++++ b/third_party/azahar-full/src/core/hle/service/gsp/gsp_gpu.cpp
+@@ -11,6 +11,7 @@
+ #include "common/archives.h"
+ #include "common/bit_field.h"
+ #include "common/hacks/hack_manager.h"
++#include "common/pf_timers.h"
+ #include "common/settings.h"
+ #include "core/core.h"
+ #include "core/core_timing.h"
+@@ -869,7 +870,10 @@
+ 
+         // Decode and execute command
+         system.perf_stats->BeginGPUProcessing();
+-        const Result result = gpu.Execute(command);
++        const Result result = [&] {
++            const Common::Pf::Scope timer(Common::Pf::Gpu);
++            return gpu.Execute(command);
++        }();
+         system.perf_stats->EndGPUProcessing();
+ 
+         // The GSP module stores the error of a failed command and keeps going.
+--- a/third_party/azahar-full/src/video_core/pica/pica_core.cpp
++++ b/third_party/azahar-full/src/video_core/pica/pica_core.cpp
+@@ -5,6 +5,7 @@
+ #include "common/arch.h"
+ #include "common/archives.h"
+ #include "common/microprofile.h"
++#include "common/pf_timers.h"
+ #include "common/scope_exit.h"
+ #include "common/settings.h"
+ #include "core/core.h"
+@@ -1084,6 +1085,8 @@
+     }
+ 
+     // We cannot accelerate the draw, so load and execute the vertex shader for each vertex.
++    Common::Pf::g_timers.cpu_draws++;
++    Common::Pf::g_timers.cpu_vertices += regs.internal.pipeline.num_vertices;
+     LoadVertices(is_indexed);
+ 
+     // Draw emitted triangles.
+@@ -1095,6 +1098,7 @@
+ }
+ 
+ void PicaCore::LoadVertices(bool is_indexed) {
++    const Common::Pf::Scope timer(Common::Pf::Vertices);
+     // Read and validate vertex information from the loaders
+     const auto& pipeline = regs.internal.pipeline;
+     const PAddr base_address = pipeline.vertex_attributes.GetPhysicalBaseAddress();
+--- a/third_party/azahar-full/src/video_core/rasterizer_cache/rasterizer_cache.h
++++ b/third_party/azahar-full/src/video_core/rasterizer_cache/rasterizer_cache.h
+@@ -10,6 +10,7 @@
+ #include "common/alignment.h"
+ #include "common/logging/log.h"
+ #include "common/microprofile.h"
++#include "common/pf_timers.h"
+ #include "common/scope_exit.h"
+ #include "common/settings.h"
+ #include "core/memory.h"
+@@ -1085,6 +1086,9 @@
+ template <class T>
+ void RasterizerCache<T>::UploadSurface(Surface& surface, SurfaceInterval interval) {
+     MICROPROFILE_SCOPE(RasterizerCache_UploadSurface);
++    const Common::Pf::Scope timer(Common::Pf::Textures);
++    Common::Pf::g_timers.uploads++;
++    Common::Pf::g_timers.upload_bytes += static_cast<double>(interval.upper() - interval.lower());
+ 
+     const SurfaceParams load_info = surface.FromInterval(interval);
+     ASSERT(load_info.addr >= surface.addr && load_info.end <= surface.end);
+@@ -1250,6 +1254,9 @@
+ template <class T>
+ void RasterizerCache<T>::DownloadSurface(Surface& surface, SurfaceInterval interval) {
+     MICROPROFILE_SCOPE(RasterizerCache_DownloadSurface);
++    const Common::Pf::Scope timer(Common::Pf::Readback);
++    Common::Pf::g_timers.readbacks++;
++    Common::Pf::g_timers.readback_bytes += static_cast<double>(interval.upper() - interval.lower());
+ 
+     const SurfaceParams flush_info = surface.FromInterval(interval);
+     const u32 flush_start = boost::icl::first(interval);
+@@ -1514,6 +1521,8 @@
+             sentenced.erase(it);
+             return surface_id;
+         }
++        const Common::Pf::Scope timer(Common::Pf::Textures);
++        Common::Pf::g_timers.surfaces++;
+         return slot_surfaces.insert(runtime, params, initial_flags);
+     }();
+     Surface& surface = slot_surfaces[surface_id];
+--- a/third_party/azahar-full/src/video_core/renderer_opengl/gl_rasterizer.cpp
++++ b/third_party/azahar-full/src/video_core/renderer_opengl/gl_rasterizer.cpp
+@@ -8,6 +8,7 @@
+ #include "common/logging/log.h"
+ #include "common/math_util.h"
+ #include "common/microprofile.h"
++#include "common/pf_timers.h"
+ #include "core/loader/loader.h"
+ #include "video_core/pica/pica_core.h"
+ #include "video_core/renderer_opengl/gl_rasterizer.h"
+@@ -527,6 +528,13 @@
+     return Draw(true, is_indexed);
+ }
+ 
++// PocketFold 10.16: a draw whose program is not ready may be left out when it goes to a screen-sized
++// target, which games draw again every frame. Smaller targets are textures that may be drawn once.
++static bool MustDrawNow(const Pica::RegsInternal& regs) {
++    const auto& fb = regs.framebuffer.framebuffer;
++    return fb.GetWidth() * fb.GetHeight() < 240 * 320;
++}
++
+ bool RasterizerOpenGL::AccelerateDrawBatchInternal(bool is_indexed) {
+     const GLenum primitive_mode = MakePrimitiveMode(regs.pipeline.triangle_topology);
+     const auto vertex_array_info = AnalyzeVertexArray(is_indexed);
+@@ -553,7 +561,7 @@
+                      vertex_array_info.vs_input_index_max);
+     vertex_buffer.Unmap(vertex_array_info.vs_input_size);
+ 
+-    if (!curr_shader_manager->ApplyTo(state, accurate_mul, regs.pipeline.num_vertices <= 6)) {
++    if (!curr_shader_manager->ApplyTo(state, accurate_mul, MustDrawNow(regs))) {
+         // Program still compiling in the background: drop this draw instead of stalling.
+         return true;
+     }
+@@ -589,6 +597,7 @@
+         }
+         index_buffer.Unmap(index_buffer_size);
+ 
++        const Common::Pf::FineScope timer(Common::Pf::Calls);
+         glDrawRangeElements(primitive_mode, 0, vertex_array_info.vs_input_index_max - min_idx,
+                             regs.pipeline.num_vertices,
+                             index_u16 ? GL_UNSIGNED_SHORT : GL_UNSIGNED_BYTE,
+@@ -605,6 +614,7 @@
+                                       -static_cast<GLint>(vertex_array_info.vs_input_index_min));
+ #endif
+     } else {
++        const Common::Pf::FineScope timer(Common::Pf::Calls);
+         glDrawArrays(primitive_mode, 0, regs.pipeline.num_vertices);
+     }
+     return true;
+@@ -617,6 +627,8 @@
+ }
+ 
+ bool RasterizerOpenGL::Draw(bool accelerate, bool is_indexed) {
++    const Common::Pf::Scope timer(Common::Pf::Draw);
++    Common::Pf::g_timers.draws++;
+     MICROPROFILE_SCOPE(OpenGL_Drawing);
+     const DebugScope scope(runtime, Common::Vec4f{}, "RasterizerOpenGL::Draw");
+ 
+@@ -711,7 +723,7 @@
+         curr_shader_manager->UseTrivialVertexShader();
+         curr_shader_manager->UseTrivialGeometryShader();
+         const bool program_ready =
+-            curr_shader_manager->ApplyTo(state, accurate_mul, vertex_batch.size() <= 6);
++            curr_shader_manager->ApplyTo(state, accurate_mul, MustDrawNow(regs));
+         state.Apply();
+ 
+         std::size_t max_vertices = 3 * (VERTEX_BUFFER_SIZE / (3 * sizeof(HardwareVertex)));
+@@ -724,6 +736,7 @@
+             std::memcpy(vbo, vertex_batch.data() + base_vertex, vertex_size);
+             vertex_buffer.Unmap(vertex_size);
+ 
++            const Common::Pf::FineScope timer(Common::Pf::Calls);
+             glDrawArrays(GL_TRIANGLES, static_cast<GLint>(offset / sizeof(HardwareVertex)),
+                          static_cast<GLsizei>(vertices));
+         }
+--- a/third_party/azahar-full/src/video_core/renderer_opengl/gl_shader_manager.cpp
++++ b/third_party/azahar-full/src/video_core/renderer_opengl/gl_shader_manager.cpp
+@@ -13,6 +13,7 @@
+ #include <variant>
+ #include <fmt/format.h>
+ #include "common/hash.h"
++#include "common/pf_timers.h"
+ #include "common/settings.h"
+ #include "core/frontend/emu_window.h"
+ #include "video_core/pica/shader_setup.h"
+@@ -172,6 +173,7 @@
+         OGLShaderStage& cached_shader = iter->second;
+         std::optional<std::string> result{};
+         if (new_shader) {
++            const Common::Pf::Scope timer(Common::Pf::ShaderBuild);
+             result = CodeGenerator(config, args...);
+             cached_shader.Create(result->c_str(), ShaderType);
+         }
+@@ -212,6 +214,7 @@
+         const size_t key_hash = key.Hash();
+         auto map_it = shader_map.find(key_hash);
+         if (map_it == shader_map.end()) {
++            const Common::Pf::Scope timer(Common::Pf::ShaderBuild);
+             auto program = Common::HashableString(CodeGenerator(setup, key, extra));
+             if (program.empty()) {
+                 shader_map[key_hash] = nullptr;
+@@ -258,13 +261,66 @@
+     std::unordered_map<u64, OGLShaderStage> shader_cache;
+ };
+ 
++// PocketFold 10.18: the fragment configuration holds settings that never reach the shader text of this
++// renderer (blend mode, texture wrapping, logic op). Every new mix of those used to become a shader and
++// a program of its own, with the same text as one that existed already. Here configurations with the
++// same text share one shader.
++template <typename KeyConfigType, auto CodeGenerator, GLenum ShaderType>
++class SharedShaderCache {
++public:
++    explicit SharedShaderCache(bool separable_) : separable{separable_} {}
++
++    template <typename... Args>
++    std::tuple<u64, GLuint, std::optional<std::string>> Get(const KeyConfigType& config,
++                                                            Args&&... args) {
++        const u64 config_hash = config.Hash();
++        if (const auto it = by_config.find(config_hash); it != by_config.end()) {
++            return {it->second->first, it->second->second.GetHandle(), std::nullopt};
++        }
++        const Common::Pf::Scope timer(Common::Pf::ShaderBuild);
++        std::string text = TrimFragmentSource(CodeGenerator(config, args...));
++        const u64 text_hash = Common::ComputeHash64(text.data(), text.size());
++        const auto [entry, is_new] = by_text.try_emplace(text_hash, separable);
++        by_config.emplace(config_hash, &*entry);
++        g_web_shader_stats.configs++;
++        std::optional<std::string> result{};
++        if (is_new) {
++            g_web_shader_stats.texts++;
++            entry->second.Create(text.c_str(), ShaderType);
++            result = std::move(text);
++        }
++        return {text_hash, entry->second.GetHandle(), std::move(result)};
++    }
++
++    void Inject(const KeyConfigType& key, OGLProgram&& program) {
++        OGLShaderStage stage{separable};
++        stage.Inject(std::move(program));
++        Inject(key, std::move(stage));
++    }
++
++    void Inject(const KeyConfigType& key, OGLShaderStage&& stage) {
++        const auto entry = by_text.emplace(key.Hash(), std::move(stage)).first;
++        by_config.emplace(key.Hash(), &*entry);
++    }
++
++private:
++    bool separable;
++    std::unordered_map<u64, OGLShaderStage> by_text;
++    std::unordered_map<u64, std::pair<const u64, OGLShaderStage>*> by_config;
++};
++
+ using ProgrammableVertexShaders =
+     ShaderDoubleCache<PicaVSConfig, ExtraVSConfig, &GLSL::GenerateVertexShader, GL_VERTEX_SHADER>;
+ 
+ using FixedGeometryShaders =
+     ShaderCache<PicaFixedGSConfig, &GLSL::GenerateFixedGeometryShader, GL_GEOMETRY_SHADER>;
+ 
++#ifdef __EMSCRIPTEN__
++using FragmentShaders =
++    SharedShaderCache<FSConfig, &GLSL::GenerateFragmentShader, GL_FRAGMENT_SHADER>;
++#else
+ using FragmentShaders = ShaderCache<FSConfig, &GLSL::GenerateFragmentShader, GL_FRAGMENT_SHADER>;
++#endif
+ 
+ class ShaderProgramManager::Impl {
+ public:
+@@ -341,6 +397,8 @@
+     // block on the GPU process, so each program is polled at most once per interval).
+     std::unordered_map<GLuint, std::chrono::steady_clock::time_point> pending_programs;
+     std::unordered_set<GLuint> failed_programs;
++    // PocketFold 10.16: programs that found the browser busy with earlier links.
++    std::unordered_set<u64> waiting_programs;
+ #endif
+     OGLPipeline pipeline;
+     ShaderDiskCache disk_cache;
+@@ -464,7 +522,13 @@
+         state.draw.shader_program = 0;
+         state.draw.program_pipeline = impl->pipeline.handle;
+     } else {
++#ifdef __EMSCRIPTEN__
++        // PocketFold 10.18: a program is its two shaders. Configurations that share both also share the
++        // program (there are no geometry shaders here, and shaders are kept until the game ends).
++        const u64 unique_identifier = u64{impl->current.vs} << 32 | impl->current.fs;
++#else
+         const u64 unique_identifier = impl->current.GetConfigHash();
++#endif
+         OGLProgram& cached_program = impl->program_cache[unique_identifier];
+ #ifdef __EMSCRIPTEN__
+         if (g_web_shader_mode == 1) {
+@@ -481,9 +545,21 @@
+                     });
+                 PumpWebShaderWarmup(game_links_pending);
+             }
++            const bool wait = wait_built || g_web_shader_wait;
+             if (cached_program.handle == 0) {
++                const bool waiting = impl->waiting_programs.contains(unique_identifier);
++                if (waiting && !wait && !WebLinkSlotFree()) {
++                    g_web_shader_stats.skipped_draws++;
++                    return false;
++                }
+                 cached_program.handle = LoadProgramDeferred(
+-                    std::array{impl->current.vs, impl->current.gs, impl->current.fs});
++                    std::array{impl->current.vs, impl->current.gs, impl->current.fs}, wait);
++                if (cached_program.handle == 0) {
++                    impl->waiting_programs.insert(unique_identifier);
++                    g_web_shader_stats.skipped_draws++;
++                    return false;
++                }
++                impl->waiting_programs.erase(unique_identifier);
+                 impl->pending_programs.emplace(cached_program.handle,
+                                                std::chrono::steady_clock::time_point{});
+             }
+@@ -492,16 +568,31 @@
+             }
+             if (const auto pending = impl->pending_programs.find(cached_program.handle);
+                 pending != impl->pending_programs.end()) {
+-                // Never block on an unfinished link, whatever the draw size: a brief visual
+-                // fallback is preferred over a gameplay stall.
+-                constexpr std::chrono::milliseconds poll_interval{16};
+-                const auto now = std::chrono::steady_clock::now();
+-                if (now - pending->second < poll_interval) {
+-                    return false;
+-                }
+-                pending->second = now;
+-                if (!IsProgramLinkDone(cached_program.handle)) {
+-                    return false;
++                // Draws to the screen never wait for an unfinished link: something appearing a
++                // moment late is preferred over a stall. Only draws into textures do, because a
++                // game may draw those just once.
++                if (!wait) {
++                    if (HasParallelShaderCompile()) {
++                        constexpr std::chrono::milliseconds poll_interval{16};
++                        const auto now = std::chrono::steady_clock::now();
++                        if (now - pending->second < poll_interval) {
++                            g_web_shader_stats.skipped_draws++;
++                            return false;
++                        }
++                        pending->second = now;
++                    }
++                    if (!IsProgramLinkDone(cached_program.handle)) {
++                        g_web_shader_stats.skipped_draws++;
++                        return false;
++                    }
++                    // The first draw with a program can be as slow as building it, so those are
++                    // spread over frames as well.
++                    if (!WebFirstUseSlotFree(cached_program.handle)) {
++                        g_web_shader_stats.skipped_draws++;
++                        return false;
++                    }
++                } else if (!IsProgramLinkDone(cached_program.handle)) {
++                    g_web_shader_stats.waited++;
+                 }
+                 const bool linked = FinalizeProgram(cached_program.handle,
+                                                     fmt::format("{:016x}", unique_identifier));
+@@ -679,6 +770,7 @@
+ #ifdef __EMSCRIPTEN__
+         impl->pending_programs.clear();
+         impl->failed_programs.clear();
++        impl->waiting_programs.clear();
+ #endif
+         disk_cache.InvalidatePrecompiled();
+         dumps.clear();
+--- a/third_party/azahar-full/src/video_core/renderer_opengl/gl_shader_util.cpp
++++ b/third_party/azahar-full/src/video_core/renderer_opengl/gl_shader_util.cpp
+@@ -7,9 +7,11 @@
+ #include <chrono>
+ #include <cstdint>
+ #include <cstdio>
++#include <cstdlib>
+ #include <deque>
+ #include <fstream>
+ #include <string>
++#include <string_view>
+ #include <unordered_map>
+ #include <unordered_set>
+ #include <vector>
+@@ -19,34 +21,74 @@
+ #endif
+ #include "common/assert.h"
+ #include "common/logging/log.h"
++#include "common/pf_timers.h"
+ #include "video_core/renderer_opengl/gl_shader_util.h"
+ #include "video_core/renderer_opengl/gl_vars.h"
+ 
+ namespace OpenGL {
+ 
+ #ifdef __EMSCRIPTEN__
+-// 1 = async (KHR_parallel_shader_compile, no blocking status queries), 0 = classic sync path.
++// 1 = async (no blocking status queries), 0 = classic sync path.
+ int g_web_shader_mode = 1;
++bool g_web_shader_wait = false;
++WebShaderStats g_web_shader_stats;
+ 
+ namespace {
+ constexpr GLenum GL_COMPLETION_STATUS_KHR = 0x91B1;
+ constexpr char WEB_SHADER_CACHE_PATH[] = "/gaemboy/3ds/saves/web-shader-cache-v1.bin";
+-constexpr char WEB_SHADER_CACHE_TEMP_PATH[] = "/gaemboy/3ds/saves/web-shader-cache-v1.tmp";
+ constexpr std::array<char, 8> WEB_SHADER_CACHE_MAGIC{'G', 'B', '3', 'D', 'S', 'S', 'C', '1'};
+-constexpr std::size_t WEB_SHADER_CACHE_MAX_BYTES = 4 * 1024 * 1024;
+-constexpr std::size_t WEB_SHADER_CACHE_MAX_ENTRIES = 256;
++// PocketFold 10.15: the page sets PF_SHADER_CACHE to a file of the game being played, so every game
++// keeps (and warms up) only its own programs, and the cache holds a whole game's worth of them.
++constexpr std::size_t WEB_SHADER_CACHE_MAX_BYTES = 16 * 1024 * 1024;
++constexpr std::size_t WEB_SHADER_CACHE_MAX_ENTRIES = 1024;
++const std::string& WebShaderCachePath() {
++    static const std::string path = [] {
++        const char* own = std::getenv("PF_SHADER_CACHE");
++        return std::string(own && *own ? own : WEB_SHADER_CACHE_PATH);
++    }();
++    return path;
++}
++const std::string& WebShaderCacheTempPath() {
++    static const std::string path = WebShaderCachePath() + ".tmp";
++    return path;
++}
+ constexpr std::size_t WEB_SHADER_CACHE_MAX_SOURCE_BYTES = 256 * 1024;
+-// Without KHR_parallel_shader_compile a link blocks the calling thread, so only a few programs are
+-// warmed up. With it, every cached program is warmed up in small time-boxed batches.
+-constexpr std::size_t WEB_SHADER_CACHE_SYNC_WARMUP = 4;
++// PocketFold 10.16: hardly any phone browser has KHR_parallel_shader_compile. Without it a link status
++// query blocks until the browser has built the program, so there the links of one frame form a batch
++// with a fence behind it. The fence signals once the browser is past the links; only then are the
++// programs queried, which no longer blocks. The browser builds programs one by one and shows nothing
++// new meanwhile, so a batch holds about as many programs as fit in the times below.
++constexpr double WEB_LINK_BATCH_GAME_MS = 40.0;
++// A new scene can ask for dozens of programs at once. Larger batches then show the picture less often
++// for a moment, but the scene is complete two to three times sooner.
++constexpr double WEB_LINK_BATCH_BACKLOG_MS = 100.0;
++constexpr std::size_t WEB_LINK_BACKLOG = 3;
++constexpr double WEB_LINK_BATCH_START_MS = 80.0;
++constexpr std::size_t WEB_LINK_BATCH_MAX = 8;
++// Many drivers finish a program only when it is drawn with for the first time. First draws are limited
++// to the same times, with a fence behind the frame that had them.
++constexpr std::size_t WEB_FIRST_USE_MAX = 32;
++// Every so many quiet frames a fence measures how long an ordinary frame takes to be reported as done.
++constexpr int WEB_FENCE_PROBE_FRAMES = 32;
++constexpr std::chrono::milliseconds WEB_LINK_FINALIZE_BUDGET{3};
++// Before the game runs (WebShaderPrepare) nothing is on screen yet, so there batches are larger.
++constexpr double WEB_LINK_BATCH_PREPARE_MS = 160.0;
++constexpr std::size_t WEB_LINK_BATCH_PREPARE_MAX = 32;
++constexpr double WEB_LINK_FENCE_DELAY_PREPARE_MS = 6.0;
+ constexpr std::size_t WEB_SHADER_WARMUP_MAX_INFLIGHT = 2;
+ constexpr std::size_t WEB_SHADER_WARMUP_SUBMITS_PER_PUMP = 2;
+ constexpr std::chrono::milliseconds WEB_SHADER_WARMUP_PUMP_INTERVAL{16};
+ constexpr std::chrono::milliseconds WEB_SHADER_WARMUP_PUMP_BUDGET{2};
++// PocketFold 10.15: right after the start more programs are linked at once, so the known ones are
++// ready sooner; after that the warm-up falls back to the gentle pace above.
++constexpr std::size_t WEB_SHADER_WARMUP_START_MAX_INFLIGHT = 6;
++constexpr std::size_t WEB_SHADER_WARMUP_START_SUBMITS_PER_PUMP = 3;
++constexpr std::chrono::seconds WEB_SHADER_WARMUP_START_PHASE{20};
+ 
+ struct WebShaderSource {
+     GLenum type;
+     std::string source;
++    std::string adapted; // still to be compiled; empty once the browser has it
+ };
+ 
+ struct WebShaderProgramSource {
+@@ -67,8 +109,33 @@
+ std::unordered_set<std::string> web_warmup_queued_keys;
+ std::vector<WebWarmupInflight> web_warmup_inflight;
+ std::chrono::steady_clock::time_point web_warmup_last_pump{};
++std::chrono::steady_clock::time_point web_warmup_started{};
+ std::size_t web_warmup_total = 0;
+ std::size_t web_warmup_failed = 0;
++struct WebLinkBatch {
++    std::vector<GLuint> programs;
++    GLsync fence{};
++    std::chrono::steady_clock::time_point submitted{};
++    std::size_t size = 0;
++    bool done = false; // the fence has signalled, the programs are being finalized
++};
++WebLinkBatch web_batch;
++double web_link_ms = 12.0;                       // average time the browser needs for one program
++double web_use_ms = 8.0;                         // the same for the first draw with a program
++double web_fence_ms = 25.0;                      // how long the fence of an ordinary frame takes
++GLsync web_use_fence{};                          // behind the last frame with first draws (or a probe)
++std::chrono::steady_clock::time_point web_use_submitted{};
++std::size_t web_use_count = 0;                   // first draws before that fence, 0 for a probe
++std::size_t web_first_uses = 0;                  // first draws in the current frame
++std::unordered_set<GLuint> web_uses_wanted;      // finished programs held back in this frame
++std::size_t web_uses_backlog = 0;                // the same, counted over the previous frame
++int web_quiet_frames = 0;
++std::unordered_set<u64> web_links_wanted;        // programs that found no room in the batch this frame
++std::unordered_set<u64> web_links_unprepared;    // waiting programs the warm-up does not have
++std::size_t web_links_backlog = 0;               // the same, counted over the previous frame
++bool web_preparing = false;                      // inside WebShaderPrepare
++bool web_prepared = false;                       // WebShaderPrepare has run, the game is on screen
++std::unordered_map<GLuint, bool> web_checked_programs; // link result of programs of finished batches
+ std::vector<WebShaderProgramSource> web_shader_cache_entries;
+ std::size_t web_shader_cache_bytes = WEB_SHADER_CACHE_MAGIC.size();
+ bool web_shader_cache_loaded = false;
+@@ -117,7 +184,7 @@
+ }
+ 
+ void RewriteWebShaderCache() {
+-    std::ofstream file(WEB_SHADER_CACHE_TEMP_PATH, std::ios::binary | std::ios::trunc);
++    std::ofstream file(WebShaderCacheTempPath(), std::ios::binary | std::ios::trunc);
+     if (!file) {
+         LOG_WARNING(Render_OpenGL, "Cannot write web shader cache");
+         return;
+@@ -127,7 +194,7 @@
+         WriteWebShaderCacheEntry(file, entry);
+     }
+     file.close();
+-    if (!file || std::rename(WEB_SHADER_CACHE_TEMP_PATH, WEB_SHADER_CACHE_PATH) != 0) {
++    if (!file || std::rename(WebShaderCacheTempPath().c_str(), WebShaderCachePath().c_str()) != 0) {
+         LOG_WARNING(Render_OpenGL, "Cannot replace web shader cache");
+         return;
+     }
+@@ -176,7 +243,7 @@
+         return;
+     }
+ 
+-    std::ofstream file(WEB_SHADER_CACHE_PATH,
++    std::ofstream file(WebShaderCachePath(),
+                        std::ios::binary |
+                            (web_shader_cache_initialized ? std::ios::app : std::ios::trunc));
+     if (!file) {
+@@ -264,41 +331,158 @@
+ }
+ 
+ bool SubmitWebWarmupProgram(const WebShaderProgramSource& entry);
++
++// PocketFold 10.16: shaders are handed to the browser when a program needs them. A program from the
++// warm-up is complete already, so the shaders the game makes for it are never compiled again.
++void EnsureShaderCompiled(GLuint shader_id) {
++    const auto it = web_shader_sources.find(shader_id);
++    if (it == web_shader_sources.end() || it->second.adapted.empty()) {
++        return;
++    }
++    const GLchar* text = it->second.adapted.c_str();
++    const GLint length = static_cast<GLint>(it->second.adapted.size());
++    glShaderSource(shader_id, 1, &text, &length);
++    glCompileShader(shader_id);
++    it->second.adapted = {};
++}
++
++std::size_t WebLinkBatchLimit(double budget_ms) {
++    return static_cast<std::size_t>(
++        std::clamp(budget_ms / web_link_ms, 1.0, static_cast<double>(WEB_LINK_BATCH_MAX)));
++}
++
++void AddToWebLinkBatch(GLuint program_id) {
++    if (!HasParallelShaderCompile()) {
++        web_batch.programs.push_back(program_id);
++        web_batch.size++;
++    }
++}
+ } // Anonymous namespace
+ 
+-GLuint LoadProgramDeferred(std::span<const GLuint> shaders) {
++bool WebLinkSlotFree() {
++    if (HasParallelShaderCompile()) {
++        return true;
++    }
++    // Links and first draws take turns, first draws going first, so that each can be measured and a
++    // scene that needs both does not add them up in one frame.
++    if (web_first_uses > 0 || web_uses_backlog > 0 || (web_use_fence != nullptr && web_use_count > 0)) {
++        return false;
++    }
++    return web_batch.fence == nullptr && !web_batch.done &&
++           web_batch.programs.size() < WebLinkBatchLimit(web_links_backlog >= WEB_LINK_BACKLOG
++                                                             ? WEB_LINK_BATCH_BACKLOG_MS
++                                                             : WEB_LINK_BATCH_GAME_MS);
++}
++
++bool WebFirstUseSlotFree(GLuint program_id) {
++    const double budget =
++        web_uses_backlog >= WEB_LINK_BACKLOG ? WEB_LINK_BATCH_BACKLOG_MS : WEB_LINK_BATCH_GAME_MS;
++    const auto limit = static_cast<std::size_t>(
++        std::clamp(budget / web_use_ms, 1.0, static_cast<double>(WEB_FIRST_USE_MAX)));
++    const bool links_running = web_batch.fence != nullptr || !web_batch.programs.empty();
++    if (!links_running && (web_use_fence == nullptr || web_use_count == 0) &&
++        web_first_uses < limit) {
++        return true;
++    }
++    web_uses_wanted.insert(program_id);
++    return false;
++}
++
++GLuint LoadProgramDeferred(std::span<const GLuint> shaders, bool force) {
++    const Common::Pf::Scope timer(Common::Pf::ShaderBuild);
++    const bool may_link = force || WebLinkSlotFree();
++    u64 ids = 0;
++    for (const GLuint shader : shaders) {
++        ids = ids * 0x100000001B3ULL ^ shader;
++    }
++    if (!may_link) {
++        // Many draws can wait for the same program; looking it up by its source takes time, so that
++        // happens once per frame, and only while the warm-up may still bring it.
++        const bool first = web_links_wanted.insert(ids).second;
++        const bool warming = !web_warmup_queue.empty() || !web_warmup_inflight.empty();
++        if (!first || (!warming && web_links_unprepared.contains(ids))) {
++            return 0;
++        }
++    }
+     WebShaderProgramSource source;
+     if (GetWebShaderProgramSource(shaders, source)) {
+         const auto preloaded = web_preloaded_programs.find(source.key);
+         if (preloaded != web_preloaded_programs.end()) {
+             const GLuint program_id = preloaded->second;
+             web_preloaded_programs.erase(preloaded);
++            web_links_wanted.erase(ids);
++            web_links_unprepared.erase(ids);
+             return program_id;
+         }
+-        // Requested before the warm-up reached it: this link replaces the queued one.
+-        web_warmup_queued_keys.erase(source.key);
++        if (may_link) {
++            // Requested before the warm-up reached it: this link replaces the queued one.
++            web_warmup_queued_keys.erase(source.key);
++        }
+     }
++    if (!may_link) {
++        web_links_unprepared.insert(ids);
++        return 0;
++    }
++    web_links_unprepared.erase(ids);
+ 
+     const GLuint program_id = glCreateProgram();
+     for (GLuint shader : shaders) {
+         if (shader != 0) {
++            EnsureShaderCompiled(shader);
+             glAttachShader(program_id, shader);
+         }
+     }
+     glLinkProgram(program_id);
++    g_web_shader_stats.linked++;
++    if (!force) {
++        AddToWebLinkBatch(program_id);
++    }
+     if (!source.key.empty()) {
+         web_pending_program_sources.insert_or_assign(program_id, std::move(source));
+     }
+     return program_id;
+ }
+ 
++std::string TrimFragmentSource(std::string_view text) {
++    // The generator writes, per combiner stage and one per line, "color_results_1 = ..", "_2", "_3" and
++    // then "vec3 color_output_N = ..", the only reader; the same for alpha.
++    std::string out;
++    out.reserve(text.size());
++    std::array<std::string_view, 2> held{}; // the lines of operands 2 and 3
++    const auto release = [&](std::string_view reader) {
++        for (std::string_view& line : held) {
++            if (!line.empty() && (reader.empty() || reader.find(line.substr(0, 15)) != reader.npos)) {
++                out.append(line);
++            }
++            line = {};
++        }
++    };
++    while (!text.empty()) {
++        const std::string_view line = text.substr(0, std::min(text.find('\n'), text.size() - 1) + 1);
++        text.remove_prefix(line.size());
++        const bool operand =
++            line.starts_with("color_results_") || line.starts_with("alpha_results_");
++        if (operand && line.size() > 18 && (line[14] == '2' || line[14] == '3') &&
++            line.substr(15, 3) == " = " && held[line[14] - '2'].empty()) {
++            held[line[14] - '2'] = line;
++            continue;
++        }
++        const bool reader = line.starts_with("vec3 color_output_") ||
++                            line.starts_with("float alpha_output_");
++        release(reader ? line : std::string_view{});
++        out.append(line);
++    }
++    release({});
++    return out;
++}
++
+ void LoadWebShaderProgramCache() {
+     if (web_shader_cache_loaded || g_web_shader_mode != 1) {
+         return;
+     }
+     web_shader_cache_loaded = true;
+ 
+-    std::ifstream file(WEB_SHADER_CACHE_PATH, std::ios::binary);
++    std::ifstream file(WebShaderCachePath(), std::ios::binary);
+     if (!file) {
+         return;
+     }
+@@ -346,6 +530,11 @@
+             rewrite_cache = true;
+             break;
+         }
++        // PocketFold 10.18: texts from before 10.18 still have the unused operands.
++        if (std::string trimmed = TrimFragmentSource(entry.fragment); trimmed != entry.fragment) {
++            entry.fragment = std::move(trimmed);
++            rewrite_cache = true;
++        }
+         entry.key = MakeWebShaderProgramKey(entry.vertex, entry.fragment);
+ 
+         const auto duplicate = std::find_if(
+@@ -376,35 +565,18 @@
+         RewriteWebShaderCache();
+     }
+ 
+-    const bool parallel_compile = HasParallelShaderCompile();
+-    const std::size_t max_warmup =
+-        parallel_compile ? web_shader_cache_entries.size() : WEB_SHADER_CACHE_SYNC_WARMUP;
+-    const std::size_t warmup_start = web_shader_cache_entries.size() > max_warmup
+-                                         ? web_shader_cache_entries.size() - max_warmup
+-                                         : 0;
+     // Newest first: the programs seen most recently are the most likely to be needed again.
+-    for (std::size_t i = web_shader_cache_entries.size(); i > warmup_start; --i) {
++    for (std::size_t i = web_shader_cache_entries.size(); i > 0; --i) {
+         const auto& entry = web_shader_cache_entries[i - 1];
+-        if (parallel_compile) {
+-            if (web_warmup_queued_keys.insert(entry.key).second) {
+-                web_warmup_queue.push_back(entry);
+-            }
+-        } else if (SubmitWebWarmupProgram(entry)) {
+-            web_warmup_total++;
+-        } else {
+-            web_warmup_failed++;
++        if (web_warmup_queued_keys.insert(entry.key).second) {
++            web_warmup_queue.push_back(entry);
+         }
+     }
+-    if (parallel_compile) {
+-        web_warmup_total = web_warmup_queue.size();
+-    } else {
+-        // Links are synchronous here and finish before this function returns; draws validate
+-        // them through FinalizeProgram, so nothing needs tracking or pumping afterwards.
+-        web_warmup_inflight.clear();
+-    }
++    web_warmup_total = web_warmup_queue.size();
++    web_warmup_started = std::chrono::steady_clock::now();
+     if (web_warmup_total > 0) {
+-        LOG_INFO(Render_OpenGL, "Warming up {} previously seen web shader programs ({})",
+-                 web_warmup_total, parallel_compile ? "batched" : "synchronous at startup");
++        LOG_INFO(Render_OpenGL, "Warming up {} previously seen web shader programs (batched{})",
++                 web_warmup_total, HasParallelShaderCompile() ? "" : ", fenced");
+     }
+ }
+ 
+@@ -416,7 +588,8 @@
+ 
+ bool IsProgramLinkDone(GLuint program_id) {
+     if (!HasParallelShaderCompile()) {
+-        return true;
++        return std::find(web_batch.programs.begin(), web_batch.programs.end(), program_id) ==
++               web_batch.programs.end();
+     }
+     GLint done = GL_TRUE;
+     glGetProgramiv(program_id, GL_COMPLETION_STATUS_KHR, &done);
+@@ -424,8 +597,23 @@
+ }
+ 
+ bool FinalizeProgram(GLuint program_id, const std::string& debug_name) {
++    const Common::Pf::Scope timer(Common::Pf::ShaderWait);
+     GLint result = GL_FALSE;
+-    glGetProgramiv(program_id, GL_LINK_STATUS, &result);
++    const auto checked = web_checked_programs.find(program_id);
++    const bool was_checked = checked != web_checked_programs.end();
++    if (was_checked && checked->second) {
++        result = GL_TRUE;
++    } else {
++        const auto wait_start = std::chrono::steady_clock::now();
++        glGetProgramiv(program_id, GL_LINK_STATUS, &result);
++        g_web_shader_stats.wait_ms += std::chrono::duration<double, std::milli>(
++                                          std::chrono::steady_clock::now() - wait_start)
++                                          .count();
++        std::erase(web_batch.programs, program_id);
++    }
++    if (was_checked) {
++        web_checked_programs.erase(checked);
++    }
+     if (result != GL_TRUE) {
+         web_pending_program_sources.erase(program_id);
+         GLint length = 0;
+@@ -441,7 +629,10 @@
+         SaveWebShaderProgram(source->second);
+         web_pending_program_sources.erase(source);
+     }
+-    BindWebProgramResources(program_id);
++    if (!was_checked) {
++        BindWebProgramResources(program_id);
++    }
++    web_first_uses++;
+     return true;
+ }
+ 
+@@ -449,6 +640,8 @@
+ bool SubmitWebWarmupProgram(const WebShaderProgramSource& entry) {
+     const GLuint vertex = LoadShader(entry.vertex, GL_VERTEX_SHADER, "web shader cache");
+     const GLuint fragment = LoadShader(entry.fragment, GL_FRAGMENT_SHADER, "web shader cache");
++    EnsureShaderCompiled(vertex);
++    EnsureShaderCompiled(fragment);
+     web_shader_sources.erase(vertex);
+     web_shader_sources.erase(fragment);
+     if (vertex == 0 || fragment == 0) {
+@@ -469,6 +662,7 @@
+     glDeleteShader(fragment);
+     web_preloaded_programs.insert_or_assign(entry.key, program_id);
+     web_warmup_inflight.push_back({entry.key, program_id});
++    AddToWebLinkBatch(program_id);
+     return true;
+ }
+ 
+@@ -485,8 +679,14 @@
+             continue;
+         }
+         GLint result = GL_FALSE;
+-        glGetProgramiv(it->program, GL_LINK_STATUS, &result);
++        if (const auto checked = web_checked_programs.find(it->program);
++            checked != web_checked_programs.end()) {
++            result = checked->second ? GL_TRUE : GL_FALSE; // stays for the draw that will use it
++        } else {
++            glGetProgramiv(it->program, GL_LINK_STATUS, &result);
++        }
+         if (result != GL_TRUE) {
++            web_checked_programs.erase(it->program);
+             GLint length = 0;
+             glGetProgramiv(it->program, GL_INFO_LOG_LENGTH, &length);
+             std::vector<char> log(std::max<GLint>(length, 1));
+@@ -503,14 +703,12 @@
+ } // Anonymous namespace
+ 
+ void PumpWebShaderWarmup(bool game_links_pending) {
+-    // Without KHR_parallel_shader_compile every link blocks, so warm-up never runs mid-render.
+-    if (!HasParallelShaderCompile() ||
+-        (web_warmup_queue.empty() && web_warmup_inflight.empty())) {
++    if (web_warmup_queue.empty() && web_warmup_inflight.empty()) {
+         return;
+     }
+     using Clock = std::chrono::steady_clock;
+     const auto start = Clock::now();
+-    if (start - web_warmup_last_pump < WEB_SHADER_WARMUP_PUMP_INTERVAL) {
++    if (!web_preparing && start - web_warmup_last_pump < WEB_SHADER_WARMUP_PUMP_INTERVAL) {
+         return;
+     }
+     web_warmup_last_pump = start;
+@@ -518,9 +716,31 @@
+     ReapWebWarmupPrograms();
+ 
+     std::size_t submitted = 0;
+-    while (!game_links_pending && !web_warmup_queue.empty() && web_warmup_inflight.size() < WEB_SHADER_WARMUP_MAX_INFLIGHT &&
+-           submitted < WEB_SHADER_WARMUP_SUBMITS_PER_PUMP &&
+-           Clock::now() - start < WEB_SHADER_WARMUP_PUMP_BUDGET) {
++    const bool start_phase =
++        !web_prepared && start - web_warmup_started < WEB_SHADER_WARMUP_START_PHASE;
++    std::size_t max_inflight =
++        start_phase ? WEB_SHADER_WARMUP_START_MAX_INFLIGHT : WEB_SHADER_WARMUP_MAX_INFLIGHT;
++    std::size_t max_submits =
++        start_phase ? WEB_SHADER_WARMUP_START_SUBMITS_PER_PUMP : WEB_SHADER_WARMUP_SUBMITS_PER_PUMP;
++    if (!HasParallelShaderCompile()) {
++        // One batch at a time; during play a single program, which costs at most a late picture.
++        game_links_pending = game_links_pending || web_batch.fence != nullptr || web_batch.done ||
++                             !web_batch.programs.empty();
++        max_submits = start_phase ? WebLinkBatchLimit(WEB_LINK_BATCH_START_MS) : 1;
++        max_inflight = WEB_LINK_BATCH_MAX;
++    }
++    if (web_preparing) {
++        max_submits = HasParallelShaderCompile()
++                          ? WEB_LINK_BATCH_MAX
++                          : std::clamp<std::size_t>(
++                                static_cast<std::size_t>(WEB_LINK_BATCH_PREPARE_MS / web_link_ms), 1,
++                                WEB_LINK_BATCH_PREPARE_MAX);
++        max_inflight = WEB_LINK_BATCH_PREPARE_MAX;
++    }
++    while (!game_links_pending && !web_warmup_queue.empty() &&
++           web_warmup_inflight.size() < max_inflight && submitted < max_submits &&
++           (submitted == 0 || web_preparing ||
++            Clock::now() - start < WEB_SHADER_WARMUP_PUMP_BUDGET)) {
+         WebShaderProgramSource entry = std::move(web_warmup_queue.front());
+         web_warmup_queue.pop_front();
+         if (web_warmup_queued_keys.erase(entry.key) == 0 ||
+@@ -539,6 +759,118 @@
+                  web_warmup_total, web_warmup_failed);
+     }
+ }
++
++void WebShaderFrameEnd() {
++    if (g_web_shader_mode != 1) {
++        return;
++    }
++    g_web_shader_stats.warmup_left =
++        static_cast<u32>(web_warmup_queue.size() + web_warmup_inflight.size());
++    using Clock = std::chrono::steady_clock;
++    const auto now = Clock::now();
++    const auto since = [now](Clock::time_point t) {
++        return std::chrono::duration<double, std::milli>(now - t).count();
++    };
++    const auto signalled = [](GLsync fence) {
++        GLint status = GL_UNSIGNALED;
++        glGetSynciv(fence, GL_SYNC_STATUS, 1, nullptr, &status);
++        return status == GL_SIGNALED;
++    };
++    if (web_use_fence != nullptr && signalled(web_use_fence)) {
++        glDeleteSync(web_use_fence);
++        web_use_fence = nullptr;
++        const double ms = since(web_use_submitted);
++        if (web_use_count == 0) {
++            web_fence_ms = web_fence_ms * 0.8 + std::min(ms, 60.0) * 0.2;
++        } else {
++            const double each =
++                std::max(0.5, ms - web_fence_ms) / static_cast<double>(web_use_count);
++            web_use_ms += (each - web_use_ms) * (each > web_use_ms ? 0.6 : 0.25);
++            g_web_shader_stats.use_ms = static_cast<float>(web_use_ms);
++        }
++    }
++    web_uses_backlog = web_uses_wanted.size();
++    web_uses_wanted.clear();
++    if (!web_preparing) {
++        const bool links_running = web_batch.fence != nullptr || !web_batch.programs.empty();
++        web_quiet_frames = web_first_uses == 0 && !links_running ? web_quiet_frames + 1 : 0;
++        const bool probe = web_use_fence == nullptr && web_quiet_frames >= WEB_FENCE_PROBE_FRAMES;
++        if (web_first_uses > 0 || probe) {
++            if (web_use_fence != nullptr) {
++                glDeleteSync(web_use_fence);
++            }
++            web_use_fence = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
++            web_use_submitted = now;
++            web_use_count = web_first_uses;
++            web_quiet_frames = 0;
++            glFlush();
++        }
++        web_first_uses = 0;
++    }
++    const bool uses_running = web_use_fence != nullptr && web_use_count > 0;
++    g_web_shader_stats.busy = uses_running;
++    if (HasParallelShaderCompile()) {
++        return; // draws pump the warm-up themselves
++    }
++    bool finished_now = false;
++    if (web_batch.fence != nullptr && signalled(web_batch.fence)) {
++        glDeleteSync(web_batch.fence);
++        web_batch.fence = nullptr;
++        web_batch.done = true;
++        finished_now = !web_preparing;
++        const double delay = web_preparing ? WEB_LINK_FENCE_DELAY_PREPARE_MS : web_fence_ms;
++        const double each = std::max(1.0, since(web_batch.submitted) - delay) /
++                            static_cast<double>(std::max<std::size_t>(web_batch.size, 1));
++        web_link_ms += (each - web_link_ms) * (each > web_link_ms ? 0.5 : 0.25);
++        g_web_shader_stats.link_ms = static_cast<float>(web_link_ms);
++    }
++    if (web_batch.done) {
++        // Fetch everything a program needs while no other link is running, so no later query of it
++        // has to wait for one.
++        while (!web_batch.programs.empty() &&
++               (web_preparing || Clock::now() - now < WEB_LINK_FINALIZE_BUDGET)) {
++            const GLuint program_id = web_batch.programs.back();
++            web_batch.programs.pop_back();
++            GLint result = GL_FALSE;
++            glGetProgramiv(program_id, GL_LINK_STATUS, &result);
++            if (result == GL_TRUE) {
++                BindWebProgramResources(program_id);
++            }
++            web_checked_programs.insert_or_assign(program_id, result == GL_TRUE);
++        }
++        if (web_batch.programs.empty()) {
++            web_batch.done = false;
++            web_batch.size = 0;
++        }
++    }
++    // A draw that found no room goes first: the next frame may fill the batch. No link is submitted in
++    // the frame that sees a batch finish, so the picture of that frame can be copied without waiting.
++    PumpWebShaderWarmup(!web_links_wanted.empty() || finished_now || uses_running);
++    web_links_backlog = web_links_wanted.size();
++    web_links_wanted.clear();
++    if (web_batch.fence == nullptr && !web_batch.done && !web_batch.programs.empty()) {
++        web_batch.fence = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
++        web_batch.submitted = now;
++        web_batch.size = web_batch.programs.size();
++        glFlush();
++    }
++    g_web_shader_stats.busy = uses_running || web_batch.fence != nullptr;
++}
++
++unsigned WebShaderPrepare() {
++    if (g_web_shader_mode != 1) {
++        return 0;
++    }
++    web_preparing = true;
++    web_prepared = true;
++    if (HasParallelShaderCompile()) {
++        PumpWebShaderWarmup();
++    } else {
++        WebShaderFrameEnd();
++    }
++    web_preparing = false;
++    return static_cast<unsigned>(web_warmup_queue.size() + web_warmup_inflight.size());
++}
+ #endif
+ 
+ GLuint LoadShader(std::string_view source, GLenum type, const std::string& debug_name) {
+@@ -666,17 +998,20 @@
+         return shader_id;
+     }
+ 
+-    glShaderSource(shader_id, static_cast<GLsizei>(src_arr.size()), src_arr.data(), lengths.data());
+-    web_shader_sources.insert_or_assign(shader_id, WebShaderSource{type, original_source});
+-    LOG_DEBUG(Render_OpenGL, "Compiling {} shader {}...", debug_type, debug_name);
+-    glCompileShader(shader_id);
+ #ifdef __EMSCRIPTEN__
+-    // Querying the compile status would block until the driver finishes; link errors are
+-    // reported (with the shader logs) when the program is finalized instead.
+     if (g_web_shader_mode == 1) {
++        std::string text;
++        text.reserve(preamble.size() + source.size());
++        text.append(preamble).append(source);
++        web_shader_sources.insert_or_assign(
++            shader_id, WebShaderSource{type, original_source, std::move(text)});
+         return shader_id;
+     }
+ #endif
++    glShaderSource(shader_id, static_cast<GLsizei>(src_arr.size()), src_arr.data(), lengths.data());
++    web_shader_sources.insert_or_assign(shader_id, WebShaderSource{type, original_source, {}});
++    LOG_DEBUG(Render_OpenGL, "Compiling {} shader {}...", debug_type, debug_name);
++    glCompileShader(shader_id);
+ 
+     GLint result = GL_FALSE;
+     GLint info_log_length;
+@@ -710,6 +1045,9 @@
+ 
+     for (GLuint shader : shaders) {
+         if (shader != 0) {
++#ifdef __EMSCRIPTEN__
++            EnsureShaderCompiled(shader);
++#endif
+             glAttachShader(program_id, shader);
+         }
+     }
+--- a/third_party/azahar-full/src/video_core/renderer_opengl/gl_shader_util.h
++++ b/third_party/azahar-full/src/video_core/renderer_opengl/gl_shader_util.h
+@@ -33,12 +33,49 @@
+ /// 1 = asynchronous shader compilation (default on web), 0 = synchronous.
+ extern int g_web_shader_mode;
+ 
+-/// Starts linking a program without any blocking status query (KHR_parallel_shader_compile).
+-GLuint LoadProgramDeferred(std::span<const GLuint> shaders);
++/// PocketFold 10.16: true = every draw waits for its program (exact picture, frames can stall).
++extern bool g_web_shader_wait;
++
++/// PocketFold 10.16: totals since the start, for the page's measurements.
++struct WebShaderStats {
++    unsigned linked = 0;        ///< programs the game asked for that were not prepared
++    unsigned skipped_draws = 0; ///< draws left out because their program was not ready
++    unsigned waited = 0;        ///< programs a draw had to wait for
++    unsigned warmup_left = 0;   ///< known programs still to be prepared
++    bool busy = false;          ///< the browser is working on links; reading the picture may wait
++    double wait_ms = 0;         ///< time spent waiting for programs
++    float link_ms = 0;          ///< average time the browser needs for one program
++    float use_ms = 0;           ///< the same for the first draw with a program
++    unsigned configs = 0;       ///< fragment settings the game has used
++    unsigned texts = 0;         ///< different fragment shaders those came down to
++};
++extern WebShaderStats g_web_shader_stats;
++
++/// Starts linking a program without any blocking status query. Returns 0 when the browser is busy
++/// with earlier links and force is not set: ask again in a later frame.
++GLuint LoadProgramDeferred(std::span<const GLuint> shaders, bool force);
++
++/// Whether a new link can be submitted now without queueing behind earlier ones.
++bool WebLinkSlotFree();
++
++/// Whether a finished program may be drawn with for the first time in this frame.
++bool WebFirstUseSlotFree(GLuint program_id);
++
++/// Call once after every emulated frame: collects finished links, continues the warm-up and closes
++/// the batch of links submitted during the frame.
++void WebShaderFrameEnd();
++
++/// Prepares known programs while the game does not run yet. Call it repeatedly, returning to the event
++/// loop in between, until it returns 0 (the number of programs left).
++unsigned WebShaderPrepare();
+ 
+ /// Reads the persisted web shader cache and queues its programs for batched warm-up.
+ void LoadWebShaderProgramCache();
+ 
++/// Leaves out the operands a combiner stage calculates but does not use. The picture stays the same,
++/// and settings that only differ in such operands share one shader.
++std::string TrimFragmentSource(std::string_view text);
++
+ /// Submits a time-boxed batch of queued warm-up links and validates finished ones. Cheap when
+ /// idle; call from the GL thread (e.g. once per draw). While game shaders are linking, no new
+ /// warm-up links are submitted so the game's own shaders get the compiler first.
+--- a/third_party/azahar-full/src/video_core/renderer_opengl/gl_state.cpp
++++ b/third_party/azahar-full/src/video_core/renderer_opengl/gl_state.cpp
+@@ -3,6 +3,7 @@
+ // Refer to the misc/licenses/gplv2.txt file included.
+ 
+ #include "common/common_types.h"
++#include "common/pf_timers.h"
+ #include "video_core/renderer_opengl/gl_state.h"
+ #include "video_core/renderer_opengl/gl_vars.h"
+ 
+@@ -305,6 +306,7 @@
+     }
+     if (draw.draw_framebuffer != cur_state.draw.draw_framebuffer) {
+         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, draw.draw_framebuffer);
++        Common::Pf::g_timers.targets++;
+     }
+ 
+     // Vertex array
+--- a/third_party/azahar-full/src/video_core/renderer_opengl/gl_stream_buffer.cpp
++++ b/third_party/azahar-full/src/video_core/renderer_opengl/gl_stream_buffer.cpp
+@@ -6,6 +6,7 @@
+ #include "common/alignment.h"
+ #include "common/assert.h"
+ #include "common/microprofile.h"
++#include "common/pf_timers.h"
+ #include "video_core/renderer_opengl/gl_driver.h"
+ #include "video_core/renderer_opengl/gl_stream_buffer.h"
+ 
+@@ -131,6 +132,8 @@
+         buffer_pos += size;
+         return;
+     }
++    const Common::Pf::FineScope timer(Common::Pf::Buffers);
++    Common::Pf::g_timers.buffer_bytes += static_cast<double>(size);
+     if (orphan_each_upload) {
+         if (size > 0) {
+             // Power-of-two size buckets let the browser/ANGLE recycle allocations.
+--- a/third_party/azahar-full/src/video_core/renderer_opengl/gl_texture_runtime.cpp
++++ b/third_party/azahar-full/src/video_core/renderer_opengl/gl_texture_runtime.cpp
+@@ -2,6 +2,7 @@
+ // Licensed under GPLv3 or any later version
+ // Refer to the LICENSE.txt file included.
+ 
++#include "common/pf_timers.h"
+ #include "common/scope_exit.h"
+ #include "common/settings.h"
+ #include "video_core/custom_textures/material.h"
+@@ -192,6 +193,8 @@
+ 
+ bool TextureRuntime::Reinterpret(Surface& source, Surface& dest,
+                                  const VideoCore::TextureCopy& copy) {
++    const Common::Pf::Scope timer(Common::Pf::Copies);
++    Common::Pf::g_timers.copies++;
+     const PixelFormat src_format = source.pixel_format;
+     const PixelFormat dst_format = dest.pixel_format;
+ 
+@@ -256,6 +259,7 @@
+ }
+ 
+ void TextureRuntime::ClearTexture(Surface& surface, const VideoCore::TextureClear& clear) {
++    const Common::Pf::Scope timer(Common::Pf::Copies);
+     const DebugScope scope(*this, Common::Vec4f{}, "TextureRuntime::ClearTexture ({}, {}, {}, {})",
+                            clear.value.color.r(), clear.value.color.g(), clear.value.color.b(),
+                            clear.value.color.a());
+@@ -312,6 +316,8 @@
+ 
+ bool TextureRuntime::CopyTextures(Surface& source, Surface& dest,
+                                   std::span<const VideoCore::TextureCopy> copies) {
++    const Common::Pf::Scope timer(Common::Pf::Copies);
++    Common::Pf::g_timers.copies++;
+     const DebugScope scope(*this, Common::Vec4f{}, "TextureRuntime::CopyTexture ({} copies)",
+                            copies.size());
+ 
+@@ -359,6 +365,8 @@
+ 
+ bool TextureRuntime::BlitTextures(Surface& source, Surface& dest,
+                                   const VideoCore::TextureBlit& blit) {
++    const Common::Pf::Scope timer(Common::Pf::Copies);
++    Common::Pf::g_timers.copies++;
+     const DebugScope scope(*this, Common::Vec4f{}, "TextureRuntime::BlitTextures");
+ 
+     // Must resolve images first
+@@ -391,6 +399,7 @@
+ }
+ 
+ void TextureRuntime::GenerateMipmaps(Surface& surface) {
++    const Common::Pf::Scope timer(Common::Pf::Textures);
+     const DebugScope scope(*this, Common::Vec4f{}, "TextureRuntime::GenerateMipmaps");
+ 
+     OpenGLState state = OpenGLState::GetCurState();
+@@ -474,6 +483,8 @@
+ }
+ 
+ GLuint Surface::CopyHandle() noexcept {
++    const Common::Pf::Scope timer(Common::Pf::Copies);
++    Common::Pf::g_timers.copies++;
+     const DebugScope scope(*runtime, Common::Vec4f{}, "Surface::CopyHandle");
+ 
+     if (!copy_texture.handle) {
+@@ -687,6 +698,7 @@
+ }
+ 
+ void Surface::ScaleUp(u32 new_scale, u8 new_sample_count) {
++    const Common::Pf::Scope timer(Common::Pf::Textures);
+     const DebugScope scope(*runtime, Common::Vec4f{},
+                            "Surface::ScaleUp (NewScale:{} NewSamples:{})", new_scale,
+                            new_sample_count);
+@@ -723,6 +735,7 @@
+ }
+ 
+ void Surface::BlitScale(const VideoCore::TextureBlit& blit, bool up_scale) {
++    const Common::Pf::Scope timer(Common::Pf::Copies);
+     const DebugScope scope(*runtime, Common::Vec4f{}, "Surface::BlitScale (UpScale:{})", up_scale);
+ 
+     const u32 fbo_index = FboIndex(type);
+--- a/third_party/azahar-full/src/video_core/renderer_opengl/renderer_opengl.cpp
++++ b/third_party/azahar-full/src/video_core/renderer_opengl/renderer_opengl.cpp
+@@ -4,6 +4,7 @@
+ 
+ #include "common/logging/log.h"
+ #include "common/microprofile.h"
++#include "common/pf_timers.h"
+ #include "common/settings.h"
+ #include "core/core.h"
+ #include "core/frontend/emu_window.h"
+@@ -93,6 +94,7 @@
+ }
+ 
+ void RendererOpenGL::SwapBuffers() {
++    const Common::Pf::Scope timer(Common::Pf::Swap);
+     system.perf_stats->StartSwap();
+     // Maintain the rasterizer's state as a priority
+     OpenGLState prev_state = OpenGLState::GetCurState();

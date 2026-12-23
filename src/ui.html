@@ -1,0 +1,28 @@
+<header><div class="brand"><img src="../pocket-192.png" alt="" width="34" height="34"><div>PocketFold<sup>•</sup><small>Jouw games. Klap open en speel.</small></div></div>
+<nav><a href="?gb">GB</a><a href="?gbc">GBC</a><a href="../index.php">GBA</a><a href="?nes">NES</a><a href="?snes">SNES</a><a href="?nds">DS</a><a href="?3ds">3DS</a><a href="?psp">PSP</a><a href="?vita">PS Vita</a><a href="?lab">Lab</a></nav>
+<div class="local"><svg viewBox="0 0 24 24" width="21" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6zM8 12l3 3 5-6"/></svg><div>Lokale opslag<small>Op dit apparaat</small></div></div></header>
+<main>
+<section id="home">
+<div class="hero"><div><span id="kicker"></span><h1 id="title"></h1><p id="lead"></p></div>
+<svg class="console" viewBox="0 0 280 146" aria-hidden="true">
+<defs><linearGradient id="rim"><stop stop-color="#b48bff"/><stop offset=".54" stop-color="#deb0ec"/><stop offset="1" stop-color="#ffc16b"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#372470"/><stop offset="1" stop-color="#fa9576"/></linearGradient></defs>
+<g fill="#191a31" stroke="url(#rim)" stroke-width="2.6"><rect x="5" y="10" width="270" height="126" rx="43"/><rect x="59" y="21" width="162" height="104" rx="7"/><path d="M29 40h10v10h10v10H39v10H29V60H19V50h10Z"/><circle cx="34" cy="94" r="13"/><circle cx="246" cy="94" r="13" class="rightStick"/><circle cx="245" cy="41" r="5"/><circle cx="245" cy="69" r="5"/><circle cx="231" cy="55" r="5"/><circle cx="259" cy="55" r="5"/></g>
+<rect x="65" y="27" width="150" height="92" rx="4" fill="url(#sky)"/><circle cx="163" cy="69" r="21" fill="#ffce88"/><path d="M65 85l34-29 37 34 15-12 15 9 23-22 26 21v31H65Z" fill="#62438e"/><path d="M65 75l49 21 21-9 28 12 52-20v40H65Z" fill="#251e4b"/><path d="M120 119l40-20-20 1 11-2 16 1-27 20" fill="#d997d9"/></svg></div>
+<div class="heading"><h2>Mijn bibliotheek</h2><button id="menu">PSP-menu</button></div>
+<section class="panel">
+<div class="tools"><button id="open" class="primary">Bestand openen</button><input id="file" type="file" hidden><label class="profile"><span>Profiel</span><select id="mode"></select></label></div>
+<div id="status" role="status"></div>
+<div id="items"></div></section>
+<details id="help"><summary>Bestanden en bediening</summary><p id="tips"></p></details>
+</section>
+<section id="labBox"><div class="heading"><h1>Performance Lab</h1><button id="test">Opnieuw testen</button></div><div id="metrics"></div></section>
+</main>
+<footer><strong>PocketFold</strong> · 10.23<p>Emulatie op je apparaat met <a href="https://github.com/mgba-emu/mgba">mGBA</a>, <a href="https://github.com/libretro/libretro-fceumm">FCEUmm</a>, <a href="https://github.com/snes9xgit/snes9x">Snes9x</a>, <a href="https://ppsspp.org/">PPSSPP</a>, <a href="https://vita3k.org/">Vita3K</a>, <a href="https://melonds.kuribo64.net/">melonDS</a>, <a href="https://github.com/TASEmulators/desmume">DeSmuME</a> en <a href="https://azahar-emu.org/">Azahar</a> via <a href="https://github.com/DomenicoGonnelli/gaemboy-3ds-web">GAEMBOY 3DS Web</a> (GPLv3). De emulators zijn gemaakt door hun eigen ontwikkelteams.</p><a href="../index.php">Terug naar PocketFold</a></footer>
+<section id="play" hidden>
+<div id="top"><div id="picture"></div><div id="message" role="status"></div></div>
+<div id="hands">
+<div class="hinge"><button data-b="l">L</button><output id="stats"></output><button data-b="r">R</button></div>
+<div class="cluster" id="arrows"></div><div class="cluster" id="face"></div>
+<div class="stick" data-stick="0" aria-label="Linkerstick"><i></i></div><div class="stick" data-stick="1" aria-label="Rechterstick"><i></i></div>
+<div class="middle"><div class="sys"><button id="stop">Terug</button><button id="full">Volledig</button></div><button id="sync" disabled>Saves bewaren</button><div id="pad"></div><div class="sys"><button data-b="select">Select</button><button data-b="start">Start</button></div></div>
+</div></section><dialog id="guest"></dialog>

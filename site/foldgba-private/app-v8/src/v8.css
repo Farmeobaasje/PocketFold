@@ -1,0 +1,155 @@
+nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:20px 8px 0}
+nav a,nav button{background:#10233a;color:#fff;text-decoration:none;padding:9px 12px;border:0;box-shadow:none;font:20px Body,monospace;min-height:40px}
+details{margin:0 0 12px}summary{cursor:pointer;background:#e6dfc4;padding:12px}
+#settings input[type=range]{width:43%}#settings label{flex-wrap:wrap}#settings output{font-size:18px}
+#search-rom{width:100%;margin-bottom:14px;padding:10px;font:20px Body,monospace;border:3px solid #10233a}
+#file-result{overflow-wrap:anywhere;margin:12px 0}
+#play-now{margin-top:8px;background:var(--sun)}
+.gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;container-type:inline-size}
+#skins #large{max-width:330px;margin:auto}#skin-title{display:block;margin:10px 0}#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px;max-height:420px;overflow:auto;padding:5px}
+#tiles button{padding:4px;overflow-wrap:anywhere;font-size:18px;align-self:stretch}
+#tiles button[aria-pressed=true],#star[aria-pressed=true]{background:#f7c531}
+#group{width:100%;margin-bottom:10px}
+#sheet .gallery{display:block}#sheet #large{max-width:170px}#sheet #group{margin-top:12px}
+#play-root #fab,#play-root #fab-fast{width:52px;height:44px;min-height:44px;background:transparent!important;box-shadow:none;border:0!important;font:0/1 system-ui}
+#play-root #fab:after,#play-root #fab-fast:after{content:'Opties';font:600 12px/1 system-ui;display:block;padding:7px 6px;border-radius:20px;background:#10233aca;color:#fff;border:1px solid #ffffff60}
+#play-root #fab-fast:after{content:'»';font-size:17px;width:29px;padding:4px}
+#play-root #fab-fast[aria-pressed=true]:after{background:#ffc942;color:#111}
+#play-root[data-layout=fold] #controller{isolation:isolate;touch-action:none}
+#play-root[data-layout=fold] #dpad{width:calc(var(--padsize)*var(--k));height:calc(var(--padsize)*var(--k));left:7%;top:54%;translate:0 -50%}
+#play-root[data-layout=fold] #controller :is([data-button=a],[data-button=b]){width:calc(var(--padsize)*.46*var(--k));height:calc(var(--padsize)*.46*var(--k));padding:0;translate:0 -50%}
+#play-root[data-layout=fold] [data-button=a]{right:6%;top:48%}
+#play-root[data-layout=fold] [data-button=b]{right:calc(6% + var(--padsize)*.53*var(--k));top:61%}
+#play-root[data-layout=fold] #controller :is([data-button=l],[data-button=r]){top:4%;height:clamp(26px,17%,48px);border-radius:8px}
+#play-root[data-layout=fold] #controller :is([data-button=start],[data-button=select]){bottom:4%;height:clamp(26px,14%,40px);width:min(20%,90px);padding:0;border-radius:18px}
+#play-root[data-layout=fold] #screen{box-shadow:0 0 0 3px #10192a;border-radius:3px}
+#play-root[data-layout=fold]::after{pointer-events:none}
+#play-root:fullscreen{width:100vw;height:100dvh}
+#play-root #sheet-slot{color:var(--ink)}#sheet-slot #skin-shop{margin-bottom:28px}
+@media(max-width:680px){main{padding:18px 10px 30px;gap:16px}section{padding:14px}#shelf{grid-row:1}.gallery{display:block}#skins #large{max-width:210px}#group{margin-top:12px}#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#tiles button{font-size:16px}#settings select{padding:4px}#sheet-bar b{font-size:13px}}
+
+#play-root[data-layout=fold] #fab,#play-root[data-layout=fold] #fab-fast{background:transparent!important;border:0!important}
+#play-root[data-layout=fold] #controller button{touch-action:none}
+@media(any-pointer:coarse){#play-root[data-layout=page] #controller{display:block}}
+#sheet-slot #skin-shop,#sheet-slot #settings{color:#10233a}
+#play-root[data-layout=fold] #screen{background:#000}
+#play-root[data-layout=fold] #controller{padding-bottom:env(safe-area-inset-bottom)}
+
+@media(max-height:500px) and (orientation:landscape){#play-root.sheet-open[data-layout=fold] #sheet{top:0}#sheet-bar{min-height:44px}#sheet-bar button{min-height:38px}}
+#play-root[data-layout=fold] #controller :is([data-button=a],[data-button=b]){min-width:40px;min-height:40px}
+
+/* v8.1. Both controls share an axis and remain outside the game. */
+#play-root #fab,#play-root #fab-fast{left:50%;top:calc(50% - 23px);cursor:pointer;touch-action:manipulation}
+#play-root #fab-fast{top:calc(50% + 23px)}
+#play-root[data-layout=fold] :is(#fab,#fab-fast){height:var(--dock-step);min-height:0;left:50%;top:calc(var(--dock-y) - var(--dock-step)/2)}
+#play-root[data-layout=fold] #fab-fast{top:calc(var(--dock-y) + var(--dock-step)/2)}
+#play-root[data-layout=fold] #fab-fast[aria-pressed=true]:after{background:#ffcf56;color:#10233a}
+#play-root[data-layout=fold] #controller{display:block!important}
+#play-root[data-layout=fold] #screen{box-shadow:none;border-radius:0;height:calc(var(--game)*2/3)}
+#play-root[data-layout=fold] #screen canvas{width:100%!important;height:100%!important;object-fit:fill!important}
+#play-root[data-layout=fold] #controller :is([data-button=start],[data-button=select]){bottom:3%;height:clamp(23px,13%,40px)}
+#play-root.pseudo-fullscreen{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;z-index:1000}
+#play-root:is([data-layout=overlay],[data-layout=desktop],[data-layout=stacked]) :is(#fab,#fab-fast){left:calc(100% - 36px)}
+#play-root:is([data-layout=overlay],[data-layout=desktop],[data-layout=stacked]) #fab{top:35px}
+#play-root:is([data-layout=overlay],[data-layout=desktop],[data-layout=stacked]) #fab-fast{top:81px}
+
+#play-root #fab-fast:after{content:attr(data-speed);font:600 13px/1 system-ui;padding:6px 5px;width:auto;min-width:32px}
+#play-root #fab-fast:not([data-speed]):after{content:'»';font-size:17px}
+#play-root #fab-fast:disabled{opacity:.55}
+#play-root #fab-fast[aria-pressed=true]:after{background:#ffcf56;color:#10233a}
+html.fg-playing,html.fg-playing body{overflow:hidden;overscroll-behavior:none}
+html.fg-playing #play-root.pseudo-fullscreen{position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100dvh!important;max-width:none;max-height:none}
+#fold-info{display:block;font:13px/1.5 system-ui;padding:6px 0}
+#play-root #fs-retry{position:absolute;top:max(6px,env(safe-area-inset-top));right:8px;z-index:10;background:#10233aea;color:white;border:1px solid #fff8;border-radius:20px;box-shadow:none;padding:7px 12px;font:600 13px system-ui;min-height:36px;touch-action:manipulation}
+#fs-retry[hidden],#play-root.sheet-open #fs-retry,#play-root[data-layout=page] #fs-retry,#install-app[hidden],#install-help[hidden]{display:none!important}
+#install-help{padding:10px;background:#10233a;color:white;font:16px/1.5 system-ui}
+/* Knopcentra op de vouwlijn van de gekozen skin. */
+#play-root[data-layout=fold] #controller{overflow:visible}
+#play-root[data-layout=fold] #controller :is([data-button=l],[data-button=r]){
+ top:calc(var(--gap) / -2);translate:0 -50%;
+ height:min(44px,calc(var(--top) * .28 + var(--gap) * .14));width:22%;
+ display:grid;place-items:center;line-height:1;padding:0;margin:0;
+ box-sizing:border-box;z-index:2;
+}
+#play-root[data-layout=fold] #controller [data-button=l]{left:5%;right:auto}
+#play-root[data-layout=fold] #controller [data-button=r]{right:5%;left:auto}
+#play-root.sheet-open[data-layout=fold] #controller{pointer-events:none}
+#play-root #fab:after{content:attr(aria-label);white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#play-root[data-layout=page] #screen[data-empty]:empty::before{content:attr(data-empty)}
+.locale{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 16px}
+.locale select{max-width:100%;font:600 16px system-ui}
+#settings label,#site-form label,#quick,#sheet-bar{flex-wrap:wrap;overflow-wrap:anywhere}
+#settings select,#site-form select{max-width:100%;min-width:0}
+#quick button,#sheet-bar button{height:auto;white-space:normal;overflow-wrap:normal;min-width:min(100%,108px)}
+html:not(:lang(nl)) #settings label,html:not(:lang(nl)) #sheet-slot label{font:16px/1.35 system-ui}
+/* One task at a time, retaining the mounted game between views */
+body.home,body.admin{background:#e8eef5;font:16px/1.45 system-ui;color:#10233a}
+.home header,.admin header{padding:18px 12px;border:0;box-shadow:none}
+.home h1,.admin h1{font-size:clamp(22px,5vw,34px);animation:none;text-shadow:2px 2px #c8321f}
+.home header p,.admin header p{font:14px/1.4 system-ui;margin:6px 0 0}
+#tabs,#sheet-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-radius:14px;background:#10233a}
+#tabs{margin:14px auto 0;width:min(calc(100% - 24px),640px)}
+#tabs button,#sheet-tabs button{font:600 clamp(12px,3vw,15px)/1.2 system-ui;min-width:0;padding:6px 1px;min-height:44px;background:transparent;color:#fff;border:0;border-radius:10px;box-shadow:none}
+#tabs [aria-pressed=true],#sheet-tabs [aria-pressed=true]{color:#10233a;background:#ffcf56}
+#workspace,.admin main{display:block;max-width:880px;padding:16px 12px;margin:auto}
+#workspace>section:not(#player),#more section,#sheet-slot section,.admin main section{background:white;border:1px solid #d2dce7;box-shadow:0 3px 8px #112c4810;border-radius:16px;padding:clamp(14px,3vw,24px)}
+#workspace h2,.admin h2{font:750 22px/1.2 system-ui;margin:0 0 12px;letter-spacing:-.4px}
+#count{font:600 14px system-ui;background:#e8eef5;padding:4px 10px;border-radius:16px;vertical-align:middle}
+#status{margin:0 0 10px;font:15px/1.4 system-ui;overflow-wrap:anywhere}
+#status:empty{display:none}
+#more section+section{margin-top:12px}
+#workspace :is(button,select,.file,#manage):not(#controller *,#fab,#fab-fast,.rom-select),.admin :is(button,select,.file){font:600 15px/1.3 system-ui;border:1px solid #bacadb;border-radius:10px;box-shadow:none;min-height:44px;max-width:100%;padding:10px 12px;overflow-wrap:anywhere}
+#workspace #choose,#workspace #sheet-close,#workspace #manage,.admin button.primary{background:#143965;color:white;text-decoration:none}
+#workspace #play-now{background:#ffcf56;color:#10233a;margin:0}
+#shelf>.row{display:inline-flex;vertical-align:middle}
+#file-result,#settings p,#skin-shop p,#backup p,#library-empty{color:#455d74;font:14px/1.5 system-ui}
+#search-rom{border:1px solid #bfcede;border-radius:10px;font:16px system-ui;background:#f6f9fc;padding:12px}
+#library{max-height:52dvh;overflow-y:auto;padding:3px;grid-template-columns:repeat(auto-fill,minmax(min(126px,100%),1fr));gap:12px}
+#workspace .rom-delete{font-size:13px;color:#913338;border:0;background:#fff}
+#settings>small{float:right;color:#586e86;font-size:12px}
+#settings details,#more details{margin:8px 0 0;border-radius:10px;border:1px solid #dce5ef}
+#settings summary,#more summary{padding:14px;color:#143965;font:650 16px/1.3 system-ui;background:#eff4fa;border-radius:10px}
+#settings details[open] summary{background:#dcecff}
+#workspace #settings label{font:15px/1.4 system-ui;border-bottom:1px solid #e8eef5;padding:9px;gap:8px}
+#settings details :is(p,small,#reset-controls){margin:10px}
+#settings input{accent-color:#1764ad}
+#settings input[type=checkbox]{width:24px;height:24px}
+#settings output{font:600 14px system-ui;color:#143965}
+#settings select{max-width:100%;background:#fff;color:#10233a}
+#settings #fold-info{overflow-wrap:anywhere}
+#workspace #settings #reset-controls{max-width:calc(100% - 20px)}
+#skins{border:0;padding:0;min-width:0}
+#tiles{max-height:44dvh}
+#workspace #tiles button{padding:5px;font-size:13px}
+#sheet-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 12px}
+#play-root #sheet{background:#eef4fa;font:15px system-ui}
+#play-root[data-layout=page] #sheet-tabs{display:none}
+#play-root #sheet-bar{background:#eef4fa;color:#10233a}
+#play-root #quick:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px;padding:8px}
+#workspace #quick button{min-width:0}
+#player #sheet-slot section{margin:0 0 12px}
+#player{padding:0;border:0;box-shadow:none;border-radius:12px}
+#player>.row{padding:10px}
+#workspace #player>.row button{flex:1}
+#player #play-root[data-layout=page] #sheet{padding:8px}
+#workspace #play-root[data-layout=page] #quick :is(#restore-full,#exit-play,#rotate,#next-skin){display:none}
+#workspace #play-root:not([data-layout=page]) #sheet-bar{position:sticky;top:0;z-index:5}
+#workspace #sheet-bar button{min-width:0}
+#workspace #sheet #sheet-tabs button{padding:5px 2px;font-size:14px;border:0}
+#workspace #sheet #skins #large{max-width:112px}
+#workspace #sheet #tiles{max-height:none;overflow:visible}
+#workspace #sheet #tiles button{font-size:13px}
+#sheet-slot:empty{display:none}
+@media(max-width:520px){#workspace #settings label:has(input[type=checkbox]){display:grid;grid-template-columns:1fr auto}#settings .locale{clear:both}#workspace #settings input[type=range]{width:46%}#workspace #settings label:has(select) select{max-width:100%}#workspace #sheet #quick{grid-template-columns:1fr 1fr}#workspace #sheet #quick button{font-size:13px}}
+.admin #panel{gap:12px}
+.admin #panel details{margin:0}
+.admin #panel summary{font:650 17px/1.35 system-ui;color:#143965;background:#eff4fa;border-radius:10px;padding:14px}
+.admin #panel details[open] summary{margin-bottom:16px}
+.admin #panel label,.admin #panel h3{font:16px/1.45 system-ui}
+#workspace #sheet [hidden],#workspace [hidden]{display:none!important}
+#workspace #settings .locale{clear:both}
+#workspace #sheet-slot #skin-shop h2,#workspace #sheet-slot #settings h2{display:none}
+#workspace #sheet-slot #skin-shop .gallery{display:grid;grid-template-columns:minmax(0,1fr)}
+#workspace #sheet-slot #skin-shop .gallery>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#workspace #sheet-slot #skin-shop .gallery #large{max-width:72px;margin:0}
+#workspace #sheet-slot #skin-shop #tiles{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}

@@ -1,0 +1,28 @@
+Nintendo 3DS-motor in PocketFold 10.18
+Azahar (GPLv2+) als WebAssembly via GAEMBOY 3DS Web (GPLv3+).
+Broncode: https://github.com/DomenicoGonnelli/gaemboy-3ds-web (commit 6b6285edbf145073247a43fd7cbe7ad1497e483f, gh-pages 0441d8f)
+Azahar: https://github.com/azahar-emu/azahar (commit 11eceda5e0e682a1f44e396bf954a1b9137097ca) met de patches uit azahar-web/patches.
+PocketFold bouwt gaemboy3ds.wasm en gaemboy3ds.js zelf uit die bron, met Emscripten 7.0.5 en dezelfde
+instellingen als azahar-web/scripts/build.sh (zie pf-build.sh; pf-prelude.h is nodig voor de nieuwere
+libc++), plus ENV in EXPORTED_RUNTIME_METHODS en de wijzigingen in pf-engine.patch:
+- het shadergeheugen staat per spel in een eigen bestand (pad via de omgevingsvariabele PF_SHADER_CACHE)
+  en houdt 16 MB / 1024 programma's (10.15);
+- shaderprogramma's worden in kleine groepen gebouwd met een GL-fence erachter, ook in browsers zonder
+  KHR_parallel_shader_compile, en pas opgevraagd als ze klaar zijn; het eerste gebruik van een programma
+  wordt over meer beelden verdeeld; alle bekende programma's worden voor het eerste beeld gebouwd (10.16);
+- --pf-govern verlaagt de klok van de nagebootste processor zolang zijn werk niet in een beeld past, en
+  --shaders=wait laat elk beeld wachten tot zijn programma's klaar zijn (10.16);
+- tellers voor de meting in het menu (gb3ds_pf_stats) (10.16);
+- common/pf_timers.h verdeelt de tijd van elk beeld over de onderdelen van het tekenen, voor de meting (10.18);
+- shaders worden gedeeld op hun tekst in plaats van op alle instellingen van het spel, en regels die een
+  shader niet gebruikt vallen weg, zodat dezelfde shader niet vaker dan een keer wordt gebouwd (10.18).
+gaemboy3ds-archive.js en gaemboy3ds-rommirror.js zijn ongewijzigd.
+PocketFold wijzigt verder:
+- gaemboy3ds-worker.js: versienummers (118), een terugval voor FS.filesystems, beelden die op de
+  schermverversing van het toestel worden gemaakt en direct in de twee schermen van de pagina worden
+  getekend (OffscreenCanvas, scherp opschalen), het shaderbestand per spel, het spel rechtstreeks lezen
+  uit de opslag van de browser, en cijfers voor de meting (functies pf*).
+- gaemboy3ds-audio.js: het geluid houdt de buffer op 64 ms door de afspeelsnelheid met hoogstens 1%
+  bij te regelen; een tekort dooft uit en start opnieuw in plaats van te klikken.
+- gaemboy3ds.js: de naam van het thread-script (thread.php in plaats van gaemboy3ds.js).
+worker.php en thread.php sturen die scripts met de kop Cross-Origin-Embedder-Policy: require-corp.

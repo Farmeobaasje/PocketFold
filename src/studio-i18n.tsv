@@ -1,0 +1,220 @@
+Achtertouch via touchpad	Rear touch via touchpad	Táctil trasero con el touchpad	Rücktouch über Touchpad
+Alleen pakketgegevens. Installeren en spelen vanuit PKG is niet beschikbaar.	Package details only. Installing and playing from PKG is not available.	Solo datos del paquete. Instalar y jugar desde PKG no está disponible.	Nur Paketdaten. Installieren und Spielen aus PKG ist nicht verfügbar.
+ Overgeslagen · 	 Skipped · 	 Omitido · 	 Übersprungen · 
+ bestanden. Direct spelen leest uit de map. Kies na afsluiten de map opnieuw.	 files. Play directly reads from the folder. Pick the folder again after closing.	 archivos. Jugar directo lee de la carpeta. Vuelve a elegir la carpeta al cerrar.	 Dateien. Direkt spielen liest aus dem Ordner. Wähle den Ordner nach dem Beenden erneut.
+ bestanden · 	 files · 	 archivos · 	 Dateien · 
+ heeft geen herkenbare SELF- of ELF-header.	 has no recognisable SELF or ELF header.	 no tiene una cabecera SELF o ELF reconocible.	 hat keinen erkennbaren SELF- oder ELF-Header.
+ is niet meer beschikbaar. Open de map opnieuw.	 is no longer available. Open the folder again.	 ya no está disponible. Vuelve a abrir la carpeta.	 ist nicht mehr verfügbar. Öffne den Ordner erneut.
+ lokaal opgeslagen · 	 saved locally · 	 guardado localmente · 	 lokal gespeichert · 
+ meermaals gevonden	 found more than once	 encontrado varias veces	 mehrfach gefunden
+ ontbreekt of is leeg. Controleer de spelmap.	 is missing or empty. Check the game folder.	 falta o está vacío. Revisa la carpeta del juego.	 fehlt oder ist leer. Prüfe den Spielordner.
+ ontbreekt of is leeg	 is missing or empty	 falta o está vacío	 fehlt oder ist leer
+ staat al in je bibliotheek. Kies Spelen of verwijder eerst de oude installatie. Saves blijven bewaard.	 is already in your library. Choose Play or remove the old install first. Saves are kept.	 ya está en tu biblioteca. Elige Jugar o elimina antes la instalación antigua. Las partidas se conservan.	 ist bereits in deiner Bibliothek. Wähle Spielen oder entferne zuerst die alte Installation. Spielstände bleiben erhalten.
+ verwijderen? Je saves blijven bewaard.	 remove? Your saves are kept.	 ¿eliminar? Tus partidas se conservan.	 entfernen? Deine Spielstände bleiben erhalten.
+ · Je leest rechtstreeks uit de gekozen map. Kies de map na afsluiten opnieuw.	 · Reading directly from the chosen folder. Pick the folder again after closing.	 · Se lee directamente de la carpeta elegida. Vuelve a elegirla al cerrar.	 · Es wird direkt aus dem gewählten Ordner gelesen. Wähle ihn nach dem Beenden erneut.
+ · fase 	 · phase 	 · fase 	 · Phase 
+ · vrij 	 · free 	 · libre 	 · frei 
+. Bekijk het startlog via Terug.	. See the start log via Back.	. Consulta el registro de inicio con Atrás.	. Siehe das Startprotokoll über Zurück.
+-header herkend	 header recognised	 cabecera reconocida	-Header erkannt
+Bestanden beschikbaar maken	Making files available	Preparando archivos	Dateien bereitstellen
+Bloklezen is niet beschikbaar. Probeer Mobiel als je voldoende geheugen hebt.	Block reading is not available. Try Mobile if you have enough memory.	La lectura por bloques no está disponible. Prueba Móvil si tienes memoria suficiente.	Blocklesen ist nicht verfügbar. Versuche Mobil, wenn genug Speicher frei ist.
+De Vita-engine is gestopt. Bekijk het startlog via Terug.	The Vita engine stopped. See the start log via Back.	El motor de Vita se detuvo. Consulta el registro de inicio con Atrás.	Die Vita-Engine wurde beendet. Siehe das Startprotokoll über Zurück.
+De Vita-worker kon niet starten.	The Vita worker could not start.	No se pudo iniciar el worker de Vita.	Der Vita-Worker konnte nicht starten.
+De bestandsgrootte klopt met de header.	The file size matches the header.	El tamaño del archivo coincide con la cabecera.	Die Dateigröße passt zum Header.
+De bestandsgrootte of inhoudsgrens wijkt af.	The file size or content boundary differs.	El tamaño del archivo o el límite de contenido no coincide.	Dateigröße oder Inhaltsgrenze weicht ab.
+De geheugentest tussen twee processen is mislukt. Sluit andere spellen en test opnieuw.	The shared memory test failed. Close other games and test again.	La prueba de memoria entre procesos falló. Cierra otros juegos y vuelve a probar.	Der Speichertest zwischen zwei Prozessen ist fehlgeschlagen. Schließe andere Spiele und teste erneut.
+De inhoud van het archief is beschadigd of onvolledig.	The archive contents are damaged or incomplete.	El contenido del archivo está dañado o incompleto.	Der Archivinhalt ist beschädigt oder unvollständig.
+De speler stopt vóór het laden van de engine. Laat de originele map intact.	The player stops before loading the engine. Keep the original folder intact.	El reproductor se detiene antes de cargar el motor. Deja intacta la carpeta original.	Der Player stoppt vor dem Laden der Engine. Lass den Originalordner unverändert.
+De start duurt lang. Het laden afbreken en opnieuw proberen met Zuinig?	Starting takes long. Cancel loading and try again with Saver?	El inicio tarda mucho. ¿Cancelar la carga y reintentar con Ahorro?	Der Start dauert lange. Laden abbrechen und mit Sparsam erneut versuchen?
+Deze browser mist WebAssembly of Workers.	This browser lacks WebAssembly or Workers.	Este navegador no tiene WebAssembly o Workers.	Diesem Browser fehlen WebAssembly oder Workers.
+Deze systeemsoftware is al aanwezig.	This system software is already present.	Este software del sistema ya está presente.	Diese Systemsoftware ist bereits vorhanden.
+Direct spelen	Play directly	Jugar directo	Direkt spielen
+Dit bestand heeft geen geldige PlayStation PKG-header.	This file has no valid PlayStation PKG header.	Este archivo no tiene una cabecera PKG de PlayStation válida.	Diese Datei hat keinen gültigen PlayStation-PKG-Header.
+Dit bestand is te groot voor deze geheugenmodus.	This file is too large for this memory mode.	Este archivo es demasiado grande para este modo de memoria.	Diese Datei ist zu groß für diesen Speichermodus.
+Dit pakket bevat beveiligingsbestanden. PocketFold ondersteunt alleen ongecodeerde Vita-pakketten.	This package contains protection files. PocketFold only supports unencrypted Vita packages.	Este paquete contiene archivos de protección. PocketFold solo admite paquetes de Vita sin cifrar.	Dieses Paket enthält Schutzdateien. PocketFold unterstützt nur unverschlüsselte Vita-Pakete.
+Dubbel bestand in pakket. Kies één spelmap.	Duplicate file in package. Choose one game folder.	Archivo duplicado en el paquete. Elige una sola carpeta de juego.	Doppelte Datei im Paket. Wähle einen Spielordner.
+Een deel van deze firmware bestaat al. Kies alleen de ontbrekende firmwaremap.	Part of this firmware already exists. Choose only the missing firmware folder.	Parte de este firmware ya existe. Elige solo la carpeta de firmware que falta.	Ein Teil dieser Firmware ist bereits vorhanden. Wähle nur den fehlenden Firmwareordner.
+Een herkende header bevestigt alleen het bestandstype.	A recognised header only confirms the file type.	Una cabecera reconocida solo confirma el tipo de archivo.	Ein erkannter Header bestätigt nur den Dateityp.
+Een videosysteemfunctie ontbreekt.	A video system function is missing.	Falta una función del sistema de vídeo.	Eine Videosystemfunktion fehlt.
+Eerste frame	First frame	Primer fotograma	Erstes Bild
+Engine laden…	Loading engine…	Cargando motor…	Engine wird geladen…
+Er is geen WebGPU-adapter beschikbaar.	No WebGPU adapter is available.	No hay ningún adaptador WebGPU disponible.	Es ist kein WebGPU-Adapter verfügbar.
+Firmwaremappen · 	Firmware folders · 	Carpetas de firmware · 	Firmwareordner · 
+Fout in de speler	Player error	Error en el reproductor	Fehler im Player
+Fout in grafische verwerking, runtime of gastthread	Error in graphics, runtime or guest thread	Error en gráficos, runtime o hilo invitado	Fehler in Grafik, Runtime oder Gastthread
+Frame ontvangen	Frame received	Fotograma recibido	Bild empfangen
+GXM initialiseren	Initialising GXM	Inicializando GXM	GXM initialisieren
+Gastthreads niet beschikbaar	Guest threads not available	Hilos invitados no disponibles	Gastthreads nicht verfügbar
+Gebruik voor firmware een map of ZIP met os0 en vs0.	For firmware, use a folder or ZIP with os0 and vs0.	Para el firmware, usa una carpeta o ZIP con os0 y vs0.	Nutze für Firmware einen Ordner oder ein ZIP mit os0 und vs0.
+Gedeeld geheugen	Shared memory	Memoria compartida	Gemeinsamer Speicher
+Geen OPFS	No OPFS	Sin OPFS	Kein OPFS
+Geen PFS-markering aangetroffen. Uitvoerbaarheid is niet getest.	No PFS marker found. Whether it runs has not been tested.	No se encontró marca PFS. No se ha probado si se ejecuta.	Keine PFS-Markierung gefunden. Ausführbarkeit ist nicht getestet.
+Geen adapter	No adapter	Sin adaptador	Kein Adapter
+Geen firmware gevonden. Importeer zo nodig een map of ZIP met os0 en vs0.	No firmware found. Import a folder or ZIP with os0 and vs0 if needed.	No se encontró firmware. Importa una carpeta o ZIP con os0 y vs0 si hace falta.	Keine Firmware gefunden. Importiere bei Bedarf einen Ordner oder ein ZIP mit os0 und vs0.
+Geen geldig startbestand.	No valid boot file.	No hay archivo de arranque válido.	Keine gültige Startdatei.
+Geen geldige Vita-titelcode in sce_sys/param.sfo.	No valid Vita title ID in sce_sys/param.sfo.	No hay un código de título de Vita válido en sce_sys/param.sfo.	Keine gültige Vita-Titel-ID in sce_sys/param.sfo.
+Geen ingangspunt in het startbestand	No entry point in the boot file	Sin punto de entrada en el archivo de arranque	Kein Einstiegspunkt in der Startdatei
+Geen leesbaar PSP-spel gevonden. Kies PSP/GAME met EBOOT.PBP of een map met ISO, CSO of PBP.	No readable PSP game found. Choose PSP/GAME with EBOOT.PBP or a folder with ISO, CSO or PBP.	No se encontró un juego de PSP legible. Elige PSP/GAME con EBOOT.PBP o una carpeta con ISO, CSO o PBP.	Kein lesbares PSP-Spiel gefunden. Wähle PSP/GAME mit EBOOT.PBP oder einen Ordner mit ISO, CSO oder PBP.
+Geen saves gevonden. Sla eerst in het spel op.	No saves found. Save in the game first.	No se encontraron partidas. Guarda primero en el juego.	Keine Spielstände gefunden. Speichere zuerst im Spiel.
+Geen saves	No saves	Sin partidas	Keine Spielstände
+Geen unieke spelmap gevonden. Kies de map met eboot.bin en sce_sys/param.sfo.	No single game folder found. Choose the folder with eboot.bin and sce_sys/param.sfo.	No se encontró una única carpeta de juego. Elige la carpeta con eboot.bin y sce_sys/param.sfo.	Kein eindeutiger Spielordner gefunden. Wähle den Ordner mit eboot.bin und sce_sys/param.sfo.
+Gestopt vóór beeld (-9) na 	Stopped before picture (-9) after 	Detenido antes de la imagen (-9) tras 	Vor dem Bild gestoppt (-9) nach 
+Grafische stap	Graphics step	Paso gráfico	Grafikschritt
+Herhaalde programmawissel gestopt	Repeated program switch stopped	Cambio de programa repetido detenido	Wiederholter Programmwechsel gestoppt
+Herstel · Eén worker · 	Recovery · One worker · 	Recuperación · Un worker · 	Wiederherstellung · Ein Worker · 
+Het PSP-bestand is niet meer leesbaar. Open het opnieuw met Mobiel.	The PSP file is no longer readable. Open it again with Mobile.	El archivo de PSP ya no se puede leer. Ábrelo de nuevo con Móvil.	Die PSP-Datei ist nicht mehr lesbar. Öffne sie erneut mit Mobil.
+Het volgende startbestand is niet beschikbaar.	The next boot file is not available.	El siguiente archivo de arranque no está disponible.	Die nächste Startdatei ist nicht verfügbar.
+Hoofdthread kon niet worden aangemaakt	Main thread could not be created	No se pudo crear el hilo principal	Hauptthread konnte nicht erstellt werden
+Hoofdthread kon niet starten	Main thread could not start	No se pudo iniciar el hilo principal	Hauptthread konnte nicht starten
+Import gestopt. Controleer de melding boven de bibliotheek.	Import stopped. Check the message above the library.	Importación detenida. Revisa el aviso sobre la biblioteca.	Import gestoppt. Prüfe die Meldung über der Bibliothek.
+Initialisatie van geheugen of audio mislukt	Memory or audio initialisation failed	Falló la inicialización de memoria o audio	Initialisierung von Speicher oder Audio fehlgeschlagen
+JIT actief	JIT active	JIT activo	JIT aktiv
+Kan de PSP-engine niet ophalen.	Cannot fetch the PSP engine.	No se puede descargar el motor de PSP.	Die PSP-Engine kann nicht geladen werden.
+Kernel niet gestart	Kernel not started	Kernel no iniciado	Kernel nicht gestartet
+Kies Map openen en selecteer de hele map waar eboot.bin in staat.	Choose Open folder and select the whole folder that contains eboot.bin.	Elige Abrir carpeta y selecciona la carpeta completa que contiene eboot.bin.	Wähle Ordner öffnen und markiere den ganzen Ordner mit eboot.bin.
+Kies Map openen voor één of meer uitgepakte spellen op je apparaat. Je kunt ook een VPK of ZIP openen.	Choose Open folder for one or more unpacked games on your device. You can also open a VPK or ZIP.	Elige Abrir carpeta para uno o más juegos descomprimidos en tu dispositivo. También puedes abrir un VPK o ZIP.	Wähle Ordner öffnen für ein oder mehrere entpackte Spiele auf deinem Gerät. Du kannst auch ein VPK oder ZIP öffnen.
+Kies PSP/GAME of de map met je ISO- en CSO-bestanden op dit apparaat.	Choose PSP/GAME or the folder with your ISO and CSO files on this device.	Elige PSP/GAME o la carpeta con tus archivos ISO y CSO en este dispositivo.	Wähle PSP/GAME oder den Ordner mit deinen ISO- und CSO-Dateien auf diesem Gerät.
+Kies de bovenliggende map met os0 en vs0 samen.	Choose the parent folder that holds os0 and vs0 together.	Elige la carpeta superior que contiene os0 y vs0 juntos.	Wähle den übergeordneten Ordner mit os0 und vs0 zusammen.
+Kies de hele spelmap met eboot.bin en sce_sys/param.sfo.	Choose the whole game folder with eboot.bin and sce_sys/param.sfo.	Elige la carpeta completa del juego con eboot.bin y sce_sys/param.sfo.	Wähle den ganzen Spielordner mit eboot.bin und sce_sys/param.sfo.
+Kies een VPK, ZIP of een uitgepakte spelmap.	Choose a VPK, ZIP or an unpacked game folder.	Elige un VPK, ZIP o una carpeta de juego descomprimida.	Wähle ein VPK, ZIP oder einen entpackten Spielordner.
+Kies een ander spel.	Choose another game.	Elige otro juego.	Wähle ein anderes Spiel.
+Kies een andere map.	Choose another folder.	Elige otra carpeta.	Wähle einen anderen Ordner.
+Kies een geldig PSP-bestand.	Choose a valid PSP file.	Elige un archivo de PSP válido.	Wähle eine gültige PSP-Datei.
+Kopieer startlog	Copy start log	Copiar registro de inicio	Startprotokoll kopieren
+Laatste aanroep thread 	Last call thread 	Última llamada del hilo 	Letzter Aufruf Thread 
+Laatste gastaanroep	Last guest call	Última llamada invitada	Letzter Gastaufruf
+Laden uit lokale opslag mislukt	Loading from local storage failed	Falló la carga desde el almacenamiento local	Laden aus dem lokalen Speicher fehlgeschlagen
+Licht · frameskip	Light · frameskip	Ligero · salto de fotogramas	Leicht · Frameskip
+LoadExec ontbreekt. Probeer deel I of II rechtstreeks.	LoadExec is missing. Try part I or II directly.	Falta LoadExec. Prueba la parte I o II directamente.	LoadExec fehlt. Versuche Teil I oder II direkt.
+Lokaal bewaren	Keep locally	Guardar localmente	Lokal speichern
+Lokale import · 	Local import · 	Importación local · 	Lokaler Import · 
+Lokale opslag	Local storage	Almacenamiento local	Lokaler Speicher
+Map herkend · 	Folder recognised · 	Carpeta reconocida · 	Ordner erkannt · 
+Map openen	Open folder	Abrir carpeta	Ordner öffnen
+Map sluiten	Close folder	Cerrar carpeta	Ordner schließen
+Meer dan drie programmawissels in één minuut. Terug om opnieuw te starten.	More than three program switches in one minute. Go back to restart.	Más de tres cambios de programa en un minuto. Vuelve atrás para reiniciar.	Mehr als drei Programmwechsel in einer Minute. Zurück zum Neustarten.
+Meerdere spellen gevonden. Kies de map van één spel.	Several games found. Choose the folder of one game.	Se encontraron varios juegos. Elige la carpeta de uno.	Mehrere Spiele gefunden. Wähle den Ordner eines Spiels.
+Meten…	Measuring…	Midiendo…	Messen…
+Mobiel · 1×	Mobile · 1×	Móvil · 1×	Mobil · 1×
+Module kon niet starten of tijdslimiet bereikt	Module could not start or timed out	El módulo no pudo iniciarse o se agotó el tiempo	Modul konnte nicht starten oder Zeitlimit erreicht
+Na 30 s nog geen eerste frame	No first frame after 30 s	Sin primer fotograma tras 30 s	Nach 30 s noch kein erstes Bild
+Nog geen beeld na programmawissel. Bekijk het startlog via Terug.	No picture yet after program switch. See the start log via Back.	Aún sin imagen tras el cambio de programa. Consulta el registro con Atrás.	Noch kein Bild nach Programmwechsel. Siehe das Startprotokoll über Zurück.
+Nog geen beeld. Controleer de firmware en de spelcompatibiliteit.	No picture yet. Check the firmware and game compatibility.	Aún sin imagen. Revisa el firmware y la compatibilidad del juego.	Noch kein Bild. Prüfe Firmware und Spielkompatibilität.
+Nog geen beeld. Probeer een kleiner bestand of een ander profiel.	No picture yet. Try a smaller file or another profile.	Aún sin imagen. Prueba un archivo más pequeño u otro perfil.	Noch kein Bild. Versuche eine kleinere Datei oder ein anderes Profil.
+OPFS-opslag is niet beschikbaar.	OPFS storage is not available.	El almacenamiento OPFS no está disponible.	OPFS-Speicher ist nicht verfügbar.
+OffscreenCanvas ontbreekt.	OffscreenCanvas is missing.	Falta OffscreenCanvas.	OffscreenCanvas fehlt.
+Onbekende afsluitcode	Unknown exit code	Código de salida desconocido	Unbekannter Exit-Code
+Ongeldig pad in het spelpakket.	Invalid path in the game package.	Ruta no válida en el paquete del juego.	Ungültiger Pfad im Spielpaket.
+Ongeldige grootte van param.sfo.	Invalid size of param.sfo.	Tamaño de param.sfo no válido.	Ungültige Größe von param.sfo.
+Ongeldige titelcode.	Invalid title ID.	Código de título no válido.	Ungültige Titel-ID.
+Ontbrekende systeemfuncties	Missing system functions	Funciones del sistema ausentes	Fehlende Systemfunktionen
+Onvoldoende browseropslag. De import is afgebroken.	Not enough browser storage. The import was cancelled.	Almacenamiento del navegador insuficiente. Se canceló la importación.	Nicht genug Browserspeicher. Der Import wurde abgebrochen.
+Onvoldoende vrij werkgeheugen voor dit PSP-bestand van 	Not enough free memory for this PSP file of 	Memoria libre insuficiente para este archivo de PSP de 	Nicht genug freier Arbeitsspeicher für diese PSP-Datei von 
+Onvolledig bestand · 	Incomplete file · 	Archivo incompleto · 	Unvollständige Datei · 
+Onvolledige lezing van het lokale PSP-bestand.	Incomplete read of the local PSP file.	Lectura incompleta del archivo de PSP local.	Unvollständiges Lesen der lokalen PSP-Datei.
+Op dit apparaat · 	On this device · 	En este dispositivo · 	Auf diesem Gerät · 
+Op dit apparaat	On this device	En este dispositivo	Auf diesem Gerät
+Open PSP-spellen onder PSP. Vita gebruikt een spelmap, VPK of ZIP.	Open PSP games under PSP. Vita uses a game folder, VPK or ZIP.	Abre los juegos de PSP en PSP. Vita usa una carpeta de juego, VPK o ZIP.	Öffne PSP-Spiele unter PSP. Vita nutzt einen Spielordner, VPK oder ZIP.
+Open PocketFold via HTTPS.	Open PocketFold over HTTPS.	Abre PocketFold mediante HTTPS.	Öffne PocketFold über HTTPS.
+Open een VPK of ZIP met je spelmap.	Open a VPK or ZIP with your game folder.	Abre un VPK o ZIP con la carpeta de tu juego.	Öffne ein VPK oder ZIP mit deinem Spielordner.
+Open je Vita-spel of importeer je firmwaremappen. Alles blijft in deze browser.	Open your Vita game or import your firmware folders. Everything stays in this browser.	Abre tu juego de Vita o importa tus carpetas de firmware. Todo se queda en este navegador.	Öffne dein Vita-Spiel oder importiere deine Firmwareordner. Alles bleibt in diesem Browser.
+Opnieuw met Zuinig	Retry with Saver	Reintentar con Ahorro	Erneut mit Sparsam
+Opnieuw starten met Zuinig…	Restarting with Saver…	Reiniciando con Ahorro…	Neustart mit Sparsam…
+Opslaan mislukt. Toch sluiten?	Saving failed. Close anyway?	Error al guardar. ¿Cerrar de todos modos?	Speichern fehlgeschlagen. Trotzdem schließen?
+PPSSPP starten…	Starting PPSSPP…	Iniciando PPSSPP…	PPSSPP wird gestartet…
+PSP laden · 	Loading PSP · 	Cargando PSP · 	PSP wird geladen · 
+Pagina-isolatie ontbreekt. Open PSP rechtstreeks in een nieuw tabblad en controleer de COOP- en COEP-headers.	Page isolation is missing. Open PSP directly in a new tab and check the COOP and COEP headers.	Falta el aislamiento de página. Abre PSP directamente en una pestaña nueva y revisa las cabeceras COOP y COEP.	Seitenisolation fehlt. Öffne PSP direkt in einem neuen Tab und prüfe die COOP- und COEP-Header.
+Pak deze ZIP64 uit en kies Map openen.	Unpack this ZIP64 and choose Open folder.	Descomprime este ZIP64 y elige Abrir carpeta.	Entpacke dieses ZIP64 und wähle Ordner öffnen.
+Pakket met beveiligingsbestanden · niet ondersteund in PocketFold	Package with protection files · not supported in PocketFold	Paquete con archivos de protección · no compatible con PocketFold	Paket mit Schutzdateien · in PocketFold nicht unterstützt
+Parallel starten mislukt. Opnieuw met één worker…	Parallel start failed. Retrying with one worker…	Falló el inicio en paralelo. Reintentando con un worker…	Paralleler Start fehlgeschlagen. Erneut mit einem Worker…
+Probeer het profiel Fold als gedeeld geheugen beschikbaar is.	Try the Fold profile if shared memory is available.	Prueba el perfil Fold si hay memoria compartida.	Versuche das Profil Fold, wenn gemeinsamer Speicher verfügbar ist.
+Programma afgebroken of systeemfunctie ontbreekt	Program aborted or system function missing	Programa abortado o falta una función del sistema	Programm abgebrochen oder Systemfunktion fehlt
+Programma afgesloten	Program closed	Programa cerrado	Programm beendet
+Programma laden · 	Loading program · 	Cargando programa · 	Programm wird geladen · 
+Programma starten	Starting program	Iniciando programa	Programm starten
+Runtime geladen	Runtime loaded	Runtime cargado	Runtime geladen
+Saves lokaal bewaard.	Saves kept locally.	Partidas guardadas localmente.	Spielstände lokal gespeichert.
+Scherp · 2×	Sharp · 2×	Nítido · 2×	Scharf · 2×
+Scène verwerken	Processing scene	Procesando escena	Szene verarbeiten
+Selecteer de tekst hierboven	Select the text above	Selecciona el texto de arriba	Markiere den Text oben
+Spel niet herkend. Kies de map met eboot.bin en sce_sys/param.sfo.	Game not recognised. Choose the folder with eboot.bin and sce_sys/param.sfo.	Juego no reconocido. Elige la carpeta con eboot.bin y sce_sys/param.sfo.	Spiel nicht erkannt. Wähle den Ordner mit eboot.bin und sce_sys/param.sfo.
+Spelarchief 	Game archive 	Archivo del juego 	Spielarchiv 
+Spelbestanden controleren…	Checking game files…	Comprobando archivos del juego…	Spieldateien werden geprüft…
+Speler voorbereiden	Preparing player	Preparando reproductor	Player vorbereiten
+Start een deel rechtstreeks · experimenteel	Start a part directly · experimental	Iniciar una parte directamente · experimental	Einen Teil direkt starten · experimentell
+Startbestand kon niet worden geladen	Boot file could not be loaded	No se pudo cargar el archivo de arranque	Startdatei konnte nicht geladen werden
+Startconfiguratie of workerfout	Start configuration or worker error	Error de configuración de inicio o del worker	Startkonfiguration oder Workerfehler
+Systeemsoftware ontbreekt. Sommige spellen hebben os0 en vs0 nodig.	System software is missing. Some games need os0 and vs0.	Falta software del sistema. Algunos juegos necesitan os0 y vs0.	Systemsoftware fehlt. Manche Spiele brauchen os0 und vs0.
+Te veel losse bestanden voor het werkgeheugen van de PSP-speler.	Too many separate files for the PSP player's memory.	Demasiados archivos sueltos para la memoria del reproductor de PSP.	Zu viele einzelne Dateien für den Arbeitsspeicher des PSP-Players.
+Te weinig opslag. Nodig 	Not enough storage. Needed 	Almacenamiento insuficiente. Se necesitan 	Zu wenig Speicher. Benötigt 
+Terug naar de bibliotheek? Niet opgeslagen voortgang gaat verloren.	Back to the library? Unsaved progress will be lost.	¿Volver a la biblioteca? Se perderá el progreso no guardado.	Zurück zur Bibliothek? Nicht gespeicherter Fortschritt geht verloren.
+Vita vereist Memory64.	Vita requires Memory64.	Vita requiere Memory64.	Vita benötigt Memory64.
+Vita3K Web   /   Experimenteel	Vita3K Web   /   Experimental	Vita3K Web   /   Experimental	Vita3K Web   /   Experimentell
+Volledig scherm is niet beschikbaar.	Full screen is not available.	La pantalla completa no está disponible.	Vollbild ist nicht verfügbar.
+Vooraf compileren mislukt	Precompiling failed	Falló la precompilación	Vorkompilieren fehlgeschlagen
+Vrij binnen sitequotum	Free within site quota	Libre dentro de la cuota del sitio	Frei im Website-Kontingent
+WebGPU · één worker	WebGPU · one worker	WebGPU · un worker	WebGPU · ein Worker
+Werkelijke uitvoering	Actual execution	Ejecución real	Tatsächliche Ausführung
+Worker gestopt na 	Worker stopped after 	Worker detenido tras 	Worker gestoppt nach 
+Worker starten	Starting worker	Iniciando worker	Worker starten
+Zuinig · 1×	Saver · 1×	Ahorro · 1×	Sparsam · 1×
+Zuinig · blokken	Saver · blocks	Ahorro · bloques	Sparsam · Blöcke
+adapter gevonden	adapter found	adaptador encontrado	Adapter gefunden
+andere titel	other title	otro título	anderer Titel
+apparaat verloren of wachtrij vastgelopen	device lost or queue stalled	dispositivo perdido o cola bloqueada	Gerät verloren oder Warteschlange hängt
+basisbestanden aangetroffen	base files found	archivos base encontrados	Basisdateien gefunden
+eboot.bin gevonden. Controleer of sce_sys/param.sfo in dezelfde spelmap staat.	eboot.bin found. Check that sce_sys/param.sfo is in the same game folder.	Se encontró eboot.bin. Comprueba que sce_sys/param.sfo esté en la misma carpeta.	eboot.bin gefunden. Prüfe, ob sce_sys/param.sfo im selben Spielordner liegt.
+geen adapter	no adapter	sin adaptador	kein Adapter
+geheugenfout gemeld	memory error reported	error de memoria notificado	Speicherfehler gemeldet
+header niet herkend	header not recognised	cabecera no reconocida	Header nicht erkannt
+langer dan 15 s geen nieuw frame	no new frame for over 15 s	más de 15 s sin fotograma nuevo	länger als 15 s kein neues Bild
+laden mislukt	loading failed	falló la carga	Laden fehlgeschlagen
+niet geladen	not loaded	no cargado	nicht geladen
+niet gevonden · 	not found · 	no encontrado · 	nicht gefunden · 
+niet leesbaar	not readable	no legible	nicht lesbar
+nog niet ontvangen	not received yet	aún no recibido	noch nicht empfangen
+onbekende titelcode	unknown title ID	código de título desconocido	unbekannte Titel-ID
+shader- of pipelinefout gemeld	shader or pipeline error reported	error de shader o pipeline notificado	Shader- oder Pipelinefehler gemeldet
+één worker	one worker	un worker	ein Worker
+. De emulators zijn gemaakt door hun eigen ontwikkelteams.	. The emulators are made by their own development teams.	. Los emuladores los crean sus propios equipos.	. Die Emulatoren stammen von ihren eigenen Entwicklerteams.
+Emulatie op je apparaat met	Emulation on your device with	Emulación en tu dispositivo con	Emulation auf deinem Gerät mit
+Bestand openen	Open file	Abrir archivo	Datei öffnen
+Bestanden en bediening	Files and controls	Archivos y controles	Dateien und Steuerung
+Jouw games. Klap open en speel.	Your games. Unfold and play.	Tus juegos. Despliega y juega.	Deine Spiele. Aufklappen und spielen.
+Linkerstick	Left stick	Stick izquierdo	Linker Stick
+Mijn bibliotheek	My library	Mi biblioteca	Meine Bibliothek
+Opnieuw testen	Test again	Volver a probar	Erneut testen
+PSP-menu	PSP menu	Menú PSP	PSP-Menü
+Profiel	Profile	Perfil	Profil
+Rechterstick	Right stick	Stick derecho	Rechter Stick
+Saves bewaren	Keep saves	Guardar partidas	Spielstände sichern
+Terug naar PocketFold	Back to PocketFold	Volver a PocketFold	Zurück zu PocketFold
+Terug	Back	Atrás	Zurück
+Volledig	Full	Completo	Voll
+Spelen	Play	Jugar	Spielen
+Verwijder	Remove	Eliminar	Entfernen
+Verwijderen	Remove	Eliminar	Entfernen
+Sluiten	Close	Cerrar	Schließen
+Wissen	Clear	Borrar	Löschen
+Gekopieerd	Copied	Copiado	Kopiert
+Voortouch	Front touch	Táctil frontal	Fronttouch
+Achtertouch	Rear touch	Táctil trasero	Rücktouch
+Opslaan	Save	Guardar	Speichern
+WebGL 2 ontbreekt.	WebGL 2 is missing.	Falta WebGL 2.	WebGL 2 fehlt.
+ · Vita-mapcontrole	 · Vita folder check	 · Comprobación de carpeta Vita	 · Vita-Ordnerprüfung
+Kies een ongecodeerde spelmap, VPK of ZIP met eboot.bin en sce_sys/param.sfo. Voor systeemsoftware kies je een map of ZIP met os0 en vs0 samen. Voor lettertypen kies je sa0. Bij PKG lees je alleen de pakketgegevens. Installatie van PKG, PUP en beveiligde pakketten wordt niet ondersteund. Fold gebruikt parallelle verwerking met een kleine leescache en één grafische opdrachtgroep tegelijk. Zuinig gebruikt één worker, een kleinere leescache en minder grafische opdrachten tegelijk. Raak het beeld aan voor voortouch. Het touchpad onderaan bedient standaard de achterkant.	Choose an unencrypted game folder, VPK or ZIP with eboot.bin and sce_sys/param.sfo. For system software, choose a folder or ZIP with os0 and vs0 together. For fonts, choose sa0. For PKG only the package details are read. Installing PKG, PUP and protected packages is not supported. Fold uses parallel processing with a small read cache and one graphics batch at a time. Saver uses one worker, a smaller read cache and fewer graphics commands at a time. Touch the picture for front touch. The touchpad at the bottom controls the rear by default.	Elige una carpeta de juego sin cifrar, VPK o ZIP con eboot.bin y sce_sys/param.sfo. Para el software del sistema, elige una carpeta o ZIP con os0 y vs0 juntos. Para las fuentes, elige sa0. Con PKG solo se leen los datos del paquete. No se admite instalar PKG, PUP ni paquetes protegidos. Fold usa procesamiento en paralelo con una caché de lectura pequeña y un grupo gráfico a la vez. Ahorro usa un worker, una caché más pequeña y menos órdenes gráficas a la vez. Toca la imagen para el táctil frontal. El touchpad de abajo controla por defecto la parte trasera.	Wähle einen unverschlüsselten Spielordner, ein VPK oder ZIP mit eboot.bin und sce_sys/param.sfo. Für Systemsoftware wähle einen Ordner oder ein ZIP mit os0 und vs0 zusammen. Für Schriften wähle sa0. Bei PKG werden nur die Paketdaten gelesen. Installieren von PKG, PUP und geschützten Paketen wird nicht unterstützt. Fold nutzt parallele Verarbeitung mit kleinem Lesecache und einer Grafikgruppe gleichzeitig. Sparsam nutzt einen Worker, einen kleineren Lesecache und weniger Grafikbefehle gleichzeitig. Tippe auf das Bild für Fronttouch. Das Touchpad unten steuert standardmäßig die Rückseite.
+Map openen toont de spellen op je telefoon. Kies de bovenliggende map van je spellen of één spelmap met EBOOT.PBP. Bijbehorende bestanden blijven bij het spel. Gebruik een eigen ISO, CSO, PBP, ELF of PRX. Bij Zuinig leest PSP lokale blokken met een cache van 16 MiB. Dit kan haperen bij veel leesacties. De overige profielen laden het hele spel in het geheugen. De rechterstick bedient de richtingsknoppen. Kies bij voorkeur een klein bestand. Bewaar eerst in het spel en tik dan op Saves bewaren.	Open folder shows the games on your phone. Choose the parent folder of your games or one game folder with EBOOT.PBP. Related files stay with the game. Use your own ISO, CSO, PBP, ELF or PRX. With Saver, PSP reads local blocks with a 16 MiB cache. This may stutter with heavy reading. The other profiles load the whole game into memory. The right stick controls the d-pad. Prefer a small file. Save in the game first, then tap Keep saves.	Abrir carpeta muestra los juegos de tu teléfono. Elige la carpeta superior de tus juegos o una carpeta con EBOOT.PBP. Los archivos asociados se quedan con el juego. Usa tu propio ISO, CSO, PBP, ELF o PRX. Con Ahorro, PSP lee bloques locales con una caché de 16 MiB. Puede dar tirones con muchas lecturas. Los demás perfiles cargan el juego entero en memoria. El stick derecho controla la cruceta. Mejor elige un archivo pequeño. Guarda primero en el juego y luego toca Guardar partidas.	Ordner öffnen zeigt die Spiele auf deinem Telefon. Wähle den übergeordneten Ordner deiner Spiele oder einen Spielordner mit EBOOT.PBP. Zugehörige Dateien bleiben beim Spiel. Nutze eigene ISO-, CSO-, PBP-, ELF- oder PRX-Dateien. Bei Sparsam liest PSP lokale Blöcke mit 16 MiB Cache. Das kann bei vielen Lesezugriffen ruckeln. Die anderen Profile laden das ganze Spiel in den Speicher. Der rechte Stick steuert das Steuerkreuz. Wähle möglichst eine kleine Datei. Speichere zuerst im Spiel und tippe dann auf Spielstände sichern.
+Experimenteel	Experimental	Experimental	Experimentell
+Actief	Active	Activo	Aktiv
+Apparaat	Device	Dispositivo	Gerät
+Beschikbaar	Available	Disponible	Verfügbar
+Ontbreekt	Missing	Falta	Fehlt
+ontbreekt	missing	falta	fehlt
+Browserbeeld	Browser display	Pantalla del navegador	Browseranzeige
+Pagina-isolatie	Page isolation	Aislamiento de página	Seitenisolation
+Geheugen	Memory	Memoria	Speicher
+Beeld	Picture	Imagen	Bild
+Vita-startlog	Vita start log	Registro de inicio de Vita	Vita-Startprotokoll
+en	and	y	und
+Fold · parallel 1×	Fold · parallel 1×	Fold · paralelo 1×	Fold · parallel 1×
+WebGPU · parallel	WebGPU · parallel	WebGPU · paralelo	WebGPU · parallel

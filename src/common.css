@@ -1,0 +1,37 @@
+html.pf106{width:100%!important;max-width:none!important;margin:0!important;overflow-x:clip;scroll-padding-top:var(--bar-height,130px);background:#090b12}
+html.pf106 body:not(.playing){width:100%!important;min-width:0!important;max-width:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;box-sizing:border-box!important;margin:0!important;padding:0!important;background:radial-gradient(ellipse 32% 45% at 82% 29%,#372c674a,transparent 90%),radial-gradient(ellipse 34% 50% at 14% 75%,#30245855,transparent 90%),#090b12!important}
+html.pf106 body>header,html.pf106 body>nav,html.pf106 #tabs,html.pf106 [data-old-pf],html.pf106 #pf105-nav,html.pf106 body.playing #pf106-header,html.fg-playing #pf106-header,html.pf106 body:has(.pseudo-fullscreen) #pf106-header{display:none!important}
+html.pf106 #pf106-header{display:block;position:sticky;top:0;z-index:90;flex:0 0 auto;align-self:stretch;width:100%;margin:0;padding:0;order:-100}
+html.pf106 body:not(.playing)>main,html.pf106 body.home:not(.playing)>#workspace{box-sizing:border-box!important;flex:1 0 auto!important;align-self:center!important;width:min(812px,94%)!important;max-width:none!important;min-width:0!important;margin:0 auto!important;padding:clamp(18px,3vw,34px) 0!important}
+html.pf106 #workspace>#shelf,html.pf106 #home,html.pf106 #labBox{margin:0!important;padding:0!important;width:100%;min-width:0}
+html.pf106 #labBox .heading{margin-top:0}
+html.pf106 #workspace>#status:empty{display:none}
+html.pf106 #pf105-off[hidden]{display:none!important}
+html.pf106 #pf105-pref{scroll-margin:10px}
+html.pf106{--banner-h:184px;--banner-gap:26px}
+html.pf106 #workspace #shelf #featured,html.pf106 body main .pf-banner{
+ box-sizing:border-box!important;width:100%!important;height:var(--banner-h)!important;min-height:var(--banner-h)!important;margin:0 0 var(--banner-gap)!important;border-radius:16px!important
+}
+html.pf106 body main .pf-banner{display:flex;position:relative;align-items:center;justify-content:space-between;gap:14px;padding:26px 30px;background:radial-gradient(ellipse at 92% 112%,#de8f4a54,transparent 50%),linear-gradient(128deg,#1a1834,#423171 66%,#382843);border:1px solid #ffffff20;box-shadow:0 10px 38px #0002;color:#fff;font:14px/1.45 system-ui;text-align:left}
+html.pf106 #workspace #shelf:has(#featured:not([hidden])) #pf-empty,html.pf106[data-pf105-off=yes] #workspace #shelf #pf-empty{display:none!important}
+html.pf106 body main .pf-banner>div{min-width:0;flex:1}
+html.pf106 body main .pf-banner>div>span{display:inline-block;font:500 12px/1.45 system-ui;background:#ffbc5a15;color:#ffca80;padding:3px 9px;border-radius:7px;margin:0 0 6px}
+html.pf106 body main .pf-banner h1{font:750 clamp(24px,4vw,32px)/1.24 system-ui;letter-spacing:-.7px;color:white;margin:0}
+html.pf106 body main .pf-banner p{font:400 14px/1.45 system-ui;color:#dfdbef;margin:6px 0 0;max-width:440px}
+html.pf106 body main .pf-banner svg.console{position:static;width:32%;height:auto;max-height:128px;flex-shrink:0;filter:drop-shadow(0 10px 11px #120d26a0)}
+html.pf106 #workspace #shelf>h2,html.pf106 #labBox .heading,html.pf106 #home .heading{display:flex;align-items:center;height:44px;margin:0 0 12px!important;gap:10px;font:700 19px/1.2 system-ui}
+@media(max-width:720px){
+ html.pf106{--banner-h:168px;--banner-gap:14px}
+ html.pf106 body main .pf-banner{padding:16px;gap:8px}
+ html.pf106 body main .pf-banner h1{font-size:clamp(18px,5vw,24px)}
+ html.pf106 body main .pf-banner>div>span{font-size:10px}
+ html.pf106 body main .pf-banner p{font-size:13px}
+ html.pf106 body main .pf-banner svg.console{width:26%}
+ html.pf106 #workspace #shelf #featured{display:grid;grid-template-columns:28% minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:6px 12px;padding:12px}
+ html.pf106 #workspace #shelf #preview-art{width:100%;grid-row:1/3}
+ html.pf106 #workspace #shelf #preview-art .art{height:auto;max-height:120px}
+ html.pf106 #workspace #shelf #featured-name{-webkit-line-clamp:2;font-size:17px;margin:3px 0}
+ html.pf106 #workspace #shelf #played{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html.pf106 #workspace #shelf #play-now{justify-self:start;grid-column:2}
+}
+html.pf106 body main .pf-banner h1{text-shadow:none!important}

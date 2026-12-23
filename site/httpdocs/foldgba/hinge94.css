@@ -1,0 +1,14 @@
+#play-root{--edge-a:env(viewport-segment-bottom 0 0, -1px);--edge-b:env(viewport-segment-top 0 1, -1px)}
+#play-root:not([data-layout=fold]) #cal-open,#play-root #cal-panel[hidden],#play-root #cal-line[hidden],#play-root[data-calibrating=yes] #sheet{display:none!important}
+#play-root #cal-line{position:absolute;left:0;right:0;top:calc(var(--top) + var(--gap)/2);height:2px;translate:0 -50%;background:#ffdf49;box-shadow:0 0 0 1px #111,0 0 9px #fc3;z-index:11;pointer-events:none}
+#workspace #play-root #cal-panel{position:absolute;z-index:12;left:50%;transform:translateX(-50%);bottom:max(4px,env(safe-area-inset-bottom));width:min(94%,480px);max-height:calc(var(--bottom) - 8px);overflow:auto;border:1px solid #a48ef9;border-radius:14px;padding:10px;background:#111628f5;color:white;box-shadow:0 5px 24px #0008;font:500 14px/1.35 system-ui}
+#cal-panel>div{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+#cal-panel #cal-range{flex:1;min-width:60px;width:50%;accent-color:#b393ff;height:40px}
+#workspace #cal-panel button{padding:7px;min-width:42px;min-height:40px;font:600 14px system-ui}
+#workspace #cal-panel #cal-save{background:#7247d5}
+#cal-panel output{min-width:48px;color:#ffdf49}
+#cal-panel p{margin:0 0 6px}
+#play-root[data-layout=fold][data-profile=""]::before{height:var(--top);background-size:100% calc(var(--top)*926/459)}
+#play-root[data-layout=fold][data-profile=""]::after{top:calc(var(--top) + var(--gap));height:var(--bottom);background-size:100% calc(var(--bottom)*926/467)}
+#play-root[data-layout=fold][data-profile=""] #controller :is([data-button=l],[data-button=r]){top:0;height:min(44px,calc(var(--top)*.28))}
+#play-root[data-layout=fold][data-profile=""][data-gap=yes] #controller :is([data-button=l],[data-button=r]){translate:0 0;height:min(32px,calc(var(--bottom)*.16))}

@@ -41,8 +41,13 @@ Upload the same two folders again and replace the files. Keep these files in `fo
 - `state.json`: settings and the hashed password
 - `stats.json`: the visitor counter
 - `skin-…`: a skin you uploaded
+- `eigen`: files only you can see, if you made that folder
 
 Never publish these files.
+
+## Files only you can see
+
+Do you have skins that you do not want to show to visitors? Build PocketFold with those skins in `extra/` (see [Development](development.md)). Put the files in `dist/foldgba-private/app-v8/src` that differ from a build without them in `foldgba-private/eigen/src`. While you are signed in as admin, PocketFold uses those files instead of the normal ones.
 
 ## Forgot the password
 

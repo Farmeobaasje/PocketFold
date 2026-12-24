@@ -19,6 +19,8 @@
 
 PocketFold plays your own retro games in the browser. Half-fold a foldable phone and it becomes a handheld: the game above the fold, the buttons below it. It also works on a regular phone, a tablet and a computer.
 
+**PocketFold is vibecoded:** built by describing what it should do, letting AI write the code, and testing the result on real devices. The emulators inside are the work of [their own teams](#credits-and-licenses).
+
 <p align="center">
   <img src="docs/images/demo.webp" alt="Star Chime being played on a foldable and on a phone" width="864">
   <br>

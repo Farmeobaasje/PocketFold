@@ -1,5 +1,11 @@
 # Changelog
 
+## 10.26 (2026-12-24)
+
+- PocketFold now starts in the language of your browser, or in English. Your own choice stays.
+- Link to GitHub under **More**. After a few minutes of play, a small card asks once for a star; close it and it does not come back.
+- Web server: files in `foldgba-private/eigen/` are only visible to the signed-in admin, for example skins for your own use.
+
 ## 10.25 (2026-12-23)
 
 - The GBA game Star Chime is included and ready in the library.

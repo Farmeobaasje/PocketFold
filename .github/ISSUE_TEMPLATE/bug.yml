@@ -43,4 +43,4 @@ body:
     attributes:
       label: PocketFold version
       description: Shown at the top of the Options page.
-      placeholder: "10.25"
+      placeholder: "10.26"

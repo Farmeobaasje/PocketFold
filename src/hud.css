@@ -113,3 +113,9 @@ html.fg-playing #play-root.pseudo-fullscreen:is([data-profile=""],:not([data-pro
 /* In de GBA-banner staat geen plaatje, dus de spelnaam krijgt de hele breedte. */
 html.pf110 #workspace #shelf #gba-banner #featured:not([hidden]){grid-template-columns:minmax(0,1fr);align-content:center}
 html.pf110 #workspace #shelf #gba-banner #play-now{grid-column:1}
+html.pf110 .pf126-kaart{flex-wrap:wrap}
+html.pf110 .pf126-kaart>div{flex:1 1 220px;min-width:0}
+html.pf110 .pf126-kaart small{display:block;margin-top:4px}
+html.pf110 body .pf126-kaart :is(.pf126-ster,.pf126-weg){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #243241!important;border-radius:12px!important;background:#121b24!important;color:#e6eef5!important;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:none!important}
+html.pf110 body .pf126-kaart .pf126-ster{border-color:#2ee7ff99!important;color:#e9fdff!important}
+html.pf110 body .pf126-kaart :is(.pf126-ster,.pf126-weg):focus-visible{outline:2px solid #2ee7ff;outline-offset:2px}

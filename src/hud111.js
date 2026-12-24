@@ -71,7 +71,7 @@
    const full=id('auto-full');
    if(full)row(()=>t('Volledig scherm','Full screen','Pantalla completa','Vollbild'),sw(()=>full.checked,v=>{full.checked=v;fire(full)}));
    const hp=id('haptics');
-   if(hp)row(()=>t('Trillen','Vibration','Vibración','Vibration'),sel(()=>[...hp.options].map(o=>[o.value,o.textContent]),()=>hp.value,v=>{hp.value=v;fire(hp)}));
+   if(hp)row(()=>t('Trillen','Vibration','Vibración','Vibration'),sel(()=>[...hp.options].map(o=>[o.value,window.foldText?.(o.textContent)||o.textContent]),()=>hp.value,v=>{hp.value=v;fire(hp)}));
   }else if(page!=='lab'){
    if(page==='vita'){
     const rear=()=>[...document.querySelectorAll('#home label')].map(l=>l.querySelector('input[type=checkbox]')).find(Boolean);

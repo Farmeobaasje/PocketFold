@@ -1,4 +1,4 @@
-// PocketFold 10.25 · GB, GBC, NES, SNES, DS and 3DS pages. Runs inside the studio shell (pf10/?gb, pf10/?nds and so on).
+// PocketFold 10.26 · GB, GBC, NES, SNES, DS and 3DS pages. Runs inside the studio shell (pf10/?gb, pf10/?nds and so on).
 // 10.19: GB, GBC (mGBA), NES (FCEUmm) and SNES (Snes9x) use the same EmulatorJS as DS; see hh/retro.js and hh/upscale.js.
 // DS: melonDS or DeSmuME through the EmulatorJS that already serves the GBA page.
 // 3DS: the GAEMBOY build of Azahar (GPLv3) in a worker; the game file is read in blocks.
@@ -6,7 +6,7 @@
 // canvas; PocketFold copies the top screen above the fold and the touchscreen below it, between the
 // controls that are drawn on the artwork.
 const VERSION = '118'; // version of the 3DS engine files (server/3ds), unchanged since 10.18
-const RELEASE = '10.25';
+const RELEASE = '10.26';
 const $ = (id) => document.getElementById(id);
 let lang = 'nl';
 try { lang = localStorage.getItem('foldgba-language') || 'nl'; } catch {}

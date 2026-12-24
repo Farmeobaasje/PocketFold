@@ -121,6 +121,7 @@ $status = 200; $out = null; $image = null;
 try {
     if (!is_dir($dir) || !is_readable($dir) || !is_writable($dir)) fail(503, 'De privémap van PocketFold ontbreekt of is niet schrijfbaar.');
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($method === 'HEAD') $method = 'GET'; // sommige linkvoorbeelden vragen eerst alleen de kop op
     $route = defined('FOLD_PAGE') ? 'page' : (defined('FOLD_ADMIN') ? 'admin' : ($_GET['route'] ?? ''));
     if (!is_string($route)) fail(400, 'Ongeldige aanvraag.');
     if ($method === 'POST') {
@@ -177,6 +178,8 @@ try {
             $name = $_GET['name'] ?? '';
             if (!is_string($name) || !preg_match('~^(?:(?:src|vendor)/[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*(?:[.][a-zA-Z0-9_-]+)*|test-rom[.]gba|FONT-LICENSES[.]txt)$~D',$name)) fail(404,'Niet gevonden.');
             $file=$dir.'/app-v8/'.$name;
+            // Bestanden in foldgba-private/eigen/ ziet alleen de ingelogde beheerder, bijvoorbeeld skins voor eigen gebruik.
+            if ($logged && is_file($dir.'/eigen/'.$name)) $file=$dir.'/eigen/'.$name;
             $mime=['mjs'=>'application/javascript','js'=>'application/javascript','css'=>'text/css','webp'=>'image/webp','woff2'=>'font/woff2','json'=>'application/json','txt'=>'text/plain','data'=>'application/octet-stream','gba'=>'application/octet-stream',''=>'text/plain'][pathinfo($name,PATHINFO_EXTENSION)] ?? 'application/octet-stream';
             break;
         case 'GET site':

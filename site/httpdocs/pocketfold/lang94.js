@@ -1512,6 +1512,8 @@ const dict={
  ]
 };
 const langs=['nl','en','es','de'],key='foldgba-language',doc=document;
+// 10.26: bij het eerste bezoek de taal van de browser. Kent PocketFold die niet, dan Engels. Een eigen keuze blijft staan.
+try{if(!localStorage.getItem('foldgba-language'))localStorage.setItem('foldgba-language',(navigator.languages||[navigator.language]).map(l=>String(l).slice(0,2).toLowerCase()).find(l=>['nl','en','es','de'].includes(l))||'en')}catch{}
 let lang='nl';
 try{const saved=localStorage.getItem(key);if(langs.includes(saved))lang=saved}catch{}
 doc.documentElement.lang=lang;

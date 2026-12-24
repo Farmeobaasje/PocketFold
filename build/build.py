@@ -37,19 +37,19 @@ assert s.count(a)==1;s=s.replace(a,"")
 s=s[:s.index('  const nav=document.createElement')]+s[s.index('  show=()=>{document'):]
 s=s.replace('  show=()=>{document','  if(shelf)shelf.prepend(off);\n  show=()=>{document')
 s=s[:s.index(' function links(){')]+Path('logic.js').read_text().replace('MARKUP',json.dumps(Path('nav.html').read_text(),ensure_ascii=False))+s[s.index(' function update(){'):]
-s=s.replace('if(!studio)new MutationObserver(ms=>','new MutationObserver(ms=>').replace('PocketFold 10.5','PocketFold 10.25')
-s=s.replace(" update();\n new MutationObserver",Path("feedback.js").read_text()+(Path("hud.js").read_text().replace("SKINS_PAGE",(Path("portret.js").read_text()+Path("skins-page.js").read_text()).replace("PORTRET_LIST",json.dumps(portret,ensure_ascii=False)).replace("SKIN_NAMES",json.dumps(names,ensure_ascii=False)))+Path("hud111.js").read_text()).replace("MASCOT_LIST",json.dumps(json.loads(mascots.read_text()),ensure_ascii=False)).replace("I18N_DICT",json.dumps({r[0]:r[1:] for r in (l.split("\t") for l in Path("studio-i18n.tsv").read_text().split("\n") if l)},ensure_ascii=False))+" update();\n new MutationObserver")
+s=s.replace('if(!studio)new MutationObserver(ms=>','new MutationObserver(ms=>').replace('PocketFold 10.5','PocketFold 10.26')
+s=s.replace(" update();\n new MutationObserver",Path("feedback.js").read_text()+(Path("hud.js").read_text().replace("SKINS_PAGE",(Path("portret.js").read_text()+Path("skins-page.js").read_text()).replace("PORTRET_LIST",json.dumps(portret,ensure_ascii=False)).replace("SKIN_NAMES",json.dumps(names,ensure_ascii=False)))+Path("hud111.js").read_text()+Path("ster.js").read_text()).replace("MASCOT_LIST",json.dumps(json.loads(mascots.read_text()),ensure_ascii=False)).replace("I18N_DICT",json.dumps({r[0]:r[1:] for r in (l.split("\t") for l in Path("studio-i18n.tsv").read_text().split("\n") if l)},ensure_ascii=False))+" update();\n new MutationObserver")
 assert "buzz-" in s
 preferences=(Path("screen.js").read_text()+Path("plaat.js").read_text()+"(function(){\n"+Path("vibration.js").read_text()+s+"\n})();\n"+Path("mascot.js").read_text())
 
 # ---- speler voor PSP en Vita, en de module voor GB t/m 3DS
 def portret_for(kinds):
  return {'maten':{k:v for k,v in portret['maten'].items() if k=='alle' or k in kinds},**{k:portret[k] for k in kinds}}
-s=Path('base/player.mjs').read_text().replace('PocketFold 10.4','PocketFold 10.25').replace('metric("PocketFold", "10.4")','metric("PocketFold", "10.25")')
+s=Path('base/player.mjs').read_text().replace('PocketFold 10.4','PocketFold 10.26').replace('metric("PocketFold", "10.4")','metric("PocketFold", "10.26")')
 i=s.index('function adjust()');j=s.index('addEventListener("resize", adjust);',i)
 s=s[:i]+Path('adjust.js').read_text().replace('PORTRET_LIST',json.dumps(portret_for(('psp','vita')),ensure_ascii=False))+s[j:]
 shell="""
-// PocketFold 10.25. The three authenticated player routes share a single shell.
+// PocketFold 10.26. The three authenticated player routes share a single shell.
 for(const sheet of document.styleSheets) sheet.disabled=true;
 const pfStyle=document.createElement('style');
 pfStyle.textContent=CSSCODE;
@@ -71,9 +71,9 @@ anchor='document\n  .querySelector(\'nav a[href="?\' + kind + \'"]\')'
 assert s.count(anchor)==1,'anchor'
 s=s.replace(anchor,'if(!pfHand){\n'+anchor)
 s=s.replace('let frameCount = 0,','if(vita)$("mode").value="fold";\nlet frameCount = 0,')
-t='document.title = "PocketFold 10.25 · " + (vita ? "PS Vita" : kind.toUpperCase());'
+t='document.title = "PocketFold 10.26 · " + (vita ? "PS Vita" : kind.toUpperCase());'
 assert s.count(t)==1,'title'
-s=s.replace(t,'document.title = "PocketFold 10.25 · " + (vita ? "PS Vita" : kind === "nds" ? "DS" : kind.toUpperCase());')
+s=s.replace(t,'document.title = "PocketFold 10.26 · " + (vita ? "PS Vita" : kind === "nds" ? "DS" : kind.toUpperCase());')
 s=s.replace('el.firstChild.style.transform','el.firstElementChild.style.transform')
 i=s.index('  for (const el of document.querySelectorAll("[data-b],.stick"))')
 j=s.index('  if (touch)',i)
@@ -92,7 +92,7 @@ b='  window.Module = {'
 assert s.count(b)==1,'module'
 s=s.replace(b,Path('psp-pace.js').read_text()+b)
 s+='\n}\n'+preferences
-player=s
+player=Path('taal.js').read_text()+s
 # 10.13+: GB-, GBC-, NES-, SNES-, DS- en 3DS-pagina als los module (formats + pagina)
 f=Path('hh/formats.js').read_text().replace('export class','class').replace('export async function','async function').replace('export function','function')
 m=Path('hh/main.js').read_text()
@@ -102,7 +102,7 @@ u=Path('hh/upscale.js').read_text();assert u.count('SCALEFX_SOURCES')==1
 r=Path('hh/retro.js').read_text();assert r.count('SKIN_LIST')==1
 u=u.replace('SCALEFX_SOURCES',fx)
 r=r.replace('SKIN_LIST',json.dumps({**skins,'portret':portret_for(('gb','nes','snes','nds','3ds'))},ensure_ascii=False,separators=(',',':')))
-handheld=('// PocketFold 10.25 · GB, GBC, NES, SNES, DS en 3DS\n'+Path('screen.js').read_text()+Path('plaat.js').read_text()+f+'\n'+u+'\n'+r+'\n'+m)
+handheld=('// PocketFold 10.26 · GB, GBC, NES, SNES, DS en 3DS\n'+Path('screen.js').read_text()+Path('plaat.js').read_text()+f+'\n'+u+'\n'+r+'\n'+m)
 
 # ---- samenstellen
 dist=root/'dist'

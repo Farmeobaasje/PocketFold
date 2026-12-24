@@ -1,4 +1,4 @@
-# PocketFold downloads, version 10.25
+# PocketFold downloads, version 10.26
 
 - **[PocketFold-Portable.zip](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Portable.zip)**: for Windows, without installation. [How to start](https://github.com/Farmeobaasje/PocketFold/blob/main/docs/install-computer.md)
 - **[PocketFold-Computer.zip](https://github.com/Farmeobaasje/PocketFold/raw/download/PocketFold-Computer.zip)**: for Mac and Linux, and the Windows installer. [How to install](https://github.com/Farmeobaasje/PocketFold/blob/main/docs/install-computer.md)
